@@ -9,6 +9,9 @@ on:
   # leaves main without a push run. This lets main be re-verified on demand.
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   # One leg per WordPress version we claim to support. `floor` is the oldest
   # supported branch, declared once in package.json as wordpress.requiresAtLeast
@@ -27,10 +30,12 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup Node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 26
           cache: 'npm'
@@ -60,7 +65,12 @@ jobs:
                 })')
           fi
 
-          test -n "$VERSION"
+          # Goes into $GITHUB_ENV and a URL; refuse anything but a version.
+          if ! [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+){1,2}$ ]]; then
+            echo "::error::refusing WordPress version '${VERSION}'"
+            exit 1
+          fi
+
           # Both legs name an explicit zip. The reference implementation leaves
           # this empty on the latest leg and lets wp-env resolve core itself, but
           # that path goes through the WordPress/WordPress git mirror: on
@@ -71,8 +81,8 @@ jobs:
           # merges environment-variable overrides last, and sets coreSource on
           # both the development and tests environments - see
           # lib/config/parse-config.js), which is what lets either leg run.
-          echo "version=${VERSION}" >> $GITHUB_OUTPUT
-          echo "WP_ENV_CORE=https://wordpress.org/wordpress-${VERSION}.zip" >> $GITHUB_ENV
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "WP_ENV_CORE=https://wordpress.org/wordpress-${VERSION}.zip" >> "$GITHUB_ENV"
           echo "Leg '${{ matrix.channel }}' targets WordPress ${VERSION}"
 
       - name: Build blocks
@@ -100,6 +110,8 @@ jobs:
           done
 
       - name: Verify wp-env installed the version this leg targets
+        env:
+          WANTED: ${{ steps.wp.outputs.version }}
         run: |
           set -euo pipefail
           # The release workflows stamp 'requires' and 'tested' from these same
@@ -108,7 +120,6 @@ jobs:
           # Note the run container is tests-cli, not tests.
           RAW=$(npx @wordpress/env run tests-cli wp core version 2>&1 | tr -d '\r')
           ACTUAL=$(printf '%s\n' "$RAW" | grep -oE '^[0-9]+\.[0-9]+(\.[0-9]+)?$' | head -1 || true)
-          WANTED="${{ steps.wp.outputs.version }}"
 
           if [ -z "$ACTUAL" ]; then
             echo "::error::could not read the WordPress version from wp-env. Raw output:"
@@ -137,7 +148,7 @@ jobs:
       # Always collect reports (helpful on failures)
       - name: Upload Playwright report
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: playwright-report-${{ matrix.channel }}
           path: playwright-report
@@ -146,7 +157,7 @@ jobs:
 
       - name: Upload Playwright traces/videos
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: playwright-test-results-${{ matrix.channel }}
           path: test-results
