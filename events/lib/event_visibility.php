@@ -87,6 +87,55 @@ class EventVisibility {
     return $title;
   }
 
+  // Fields that identify the event behind a masked PRIVATE row: the slug and
+  // permalink repeat the title, the rest is the event's own content.
+  const MASKED_ROW_FIELDS = array('post_name', 'guid', 'notes', 'post_excerpt', 'featured_image', 'featured_image_id', 'post_author');
+
+  static function isMaskedRow($row): bool {
+    $status = is_array($row) ? ($row['status'] ?? null) : ($row->status ?? null);
+    return $status === self::STATUS_PRIVATE && self::shouldMaskPrivate();
+  }
+
+  /** Blank everything on a masked PRIVATE row that would reveal the event. */
+  static function maskRow(array $row): array {
+    if (!self::isMaskedRow($row)) {
+      return $row;
+    }
+    foreach (self::MASKED_ROW_FIELDS as $field) {
+      if (array_key_exists($field, $row)) {
+        $row[$field] = '';
+      }
+    }
+    if (array_key_exists('post_title', $row)) {
+      $row['post_title'] = self::maskedTitle();
+    }
+    return $row;
+  }
+
+  static function maskRows($rows) {
+    return is_array($rows) ? array_map(array(self::class, 'maskRow'), $rows) : $rows;
+  }
+
+  static function hasPublicDate(int $post_id): bool {
+    global $wpdb;
+    $table = $wpdb->prefix . 'event_dates';
+    return (bool) $wpdb->get_var($wpdb->prepare(
+      "SELECT 1 FROM $table WHERE post_id = %d AND status = %s LIMIT 1",
+      $post_id,
+      self::STATUS_PUBLIC
+    ));
+  }
+
+  /**
+   * An event without a PUBLIC date is private as a whole: visitors (the same
+   * not-logged-in rule as title masking) may not read it, editors of the post may.
+   */
+  static function visitorMayReadEvent(int $post_id): bool {
+    return !self::shouldMaskPrivate()
+      || current_user_can('edit_post', $post_id)
+      || self::hasPublicDate($post_id);
+  }
+
   /** Keep only the date rows the current viewer may see (PHP-side filter). */
   static function filterVisibleRows(array $rows): array {
     if (self::canSeeAllStatuses()) {

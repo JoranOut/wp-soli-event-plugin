@@ -34,6 +34,11 @@ source of truth. Do not re-implement status filtering or title masking inline; e
   editors (they manage those in wp-admin / the create-event block, and read them via `GET /events/{id}`).
 - **PRIVATE title masking is login-aware:** masked to `private` for not-logged-in visitors; shown in full to
   any logged-in user. Implemented via `EventVisibility::titleSelectExpr()` (SQL) and `maskTitle()` (PHP).
+  A masked row also loses everything else that names the event: `EventVisibility::maskRow()` blanks
+  `post_name` (the slug repeats the title), `guid`, `notes`, `post_excerpt`, the featured image and
+  `post_author`. Rooms, location and times stay, because the calendar and the reservation strip need them.
+  The list and calendar render no link for a row without `guid`; next-concert and concert-hero render no
+  link, excerpt or orchestra for a masked concert.
 - **Time:** list / concert-hero / next-concert / event-dates show future dates; calendar / archive / search
   show any date in range (past included for the calendar).
 - **Archive + site search** additionally require the event to have **≥1 PUBLIC future date** (non-editors);
@@ -42,7 +47,10 @@ source of truth. Do not re-implement status filtering or title masking inline; e
 ### Single event page
 
 A not-logged-in visitor opening an event with **no PUBLIC date** gets **HTTP 403**
-(`template_redirect` guard in `single_event_template.php`). Logged-in users may view it.
+(`template_redirect` guard in `single_event_template.php`). Logged-in users may view it. The core REST
+controller applies the same rule (`rest_prepare_soli_event` in `post_type.php`), so
+`/wp/v2/soli_event/{id}` answers 401 to visitors for such an event. Both go through
+`EventVisibility::visitorMayReadEvent()`.
 
 ### iCal feed — `/ical`
 
@@ -305,10 +313,19 @@ and it is the default on both sides so a caller that omits the rate cannot silen
 
 ### Editing / admin surfaces (role-aware exception)
 
-- `GET /events/{id}` (used by the create-event block) returns rows filtered by viewer via
-  `EventVisibility::filterVisibleRows()`: **editors see every status**, others see PUBLIC + PRIVATE only.
+- `GET /events/{id}` (used by the create-event block) answers only for a `soli_event` that is published or
+  that the caller may `edit_post` (401/403 otherwise, 404 for an unknown id or another post type). Rows are
+  filtered by viewer via `EventVisibility::filterVisibleRows()`: **editors see every status**, others see
+  PUBLIC + PRIVATE only, with PRIVATE rows masked for visitors.
 - `admin_notes` is returned/writable only with the `soli_event_admin_notes` capability (admins).
-- Write endpoints `POST /events/{id}` and `POST /location` (create), and `/location/search`, require `edit_posts`;
+- `POST /events/{id}` requires `edit_post` on that `soli_event` (so contributors and authors only reach their
+  own events) and refuses a body that is not an array of dates with a known status (400). Both write paths,
+  this route and the `soli_event_dates` transport meta, ignore a date `id` that belongs to another event.
+- `GET /events/future/{page}/{n}` clamps `page` to at least 1 and `n` to 1-100; `GET /events` refuses a
+  reversed range or one longer than 366 days (400).
+- The Events Calendar migration on the settings page runs through nonced `admin_post_` handlers
+  (`manage_options`).
+- `POST /location` (create) and `/location/search` require `edit_posts`;
   `POST /location/{id}` (update) requires `edit_others_posts` - see the Locations bullet below.
 - The admin events list (`edit.php?post_type=soli_event`) shows all statuses to editors; its Future/All
   dropdown is a convenience filter (bypassed when a search term is active).

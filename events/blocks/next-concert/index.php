@@ -66,9 +66,11 @@ class SoliBlockNextConcert {
     $start_ts = strtotime($concert['start_date']);
     // Weekday + day + month, no year - matches the aside card in the design.
     $date_label = date_i18n('l j F', $start_ts);
-    $post_title = \Soli\Events\EventVisibility::maskTitle($concert['status'] ?? null, $concert['post_title']);
-    $title      = sprintf('%s - %s', $post_title, $date_label);
-    $permalink  = get_permalink($concert['post_id']);
+    $masked     = \Soli\Events\EventVisibility::isMaskedRow($concert);
+    $concert    = \Soli\Events\EventVisibility::maskRow($concert);
+    $title      = sprintf('%s - %s', $concert['post_title'], $date_label);
+    // The permalink slug repeats the real title of a masked event.
+    $permalink  = $masked ? '' : get_permalink($concert['post_id']);
 
     $wrapper = get_block_wrapper_attributes(array('class' => 'soli-next-concert'));
 

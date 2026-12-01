@@ -1,5 +1,6 @@
 import { test, expect } from '@wordpress/e2e-test-utils-playwright';
 import { createSingleEvent, createPageWithBlocks, uniqueTitle } from './helpers';
+import { apiFor, pageFor } from './fixtures/roles';
 
 test.describe('Concert Hero Block', () => {
     // Tests share one WordPress instance and run concurrently. The hero always
@@ -8,7 +9,8 @@ test.describe('Concert Hero Block', () => {
     // tests' concerts. Instead each test guarantees at least one PUBLIC concert
     // exists, then asserts on the block's structure and real-data shape - the
     // registration + render_callback + query wiring that could actually regress.
-    test.describe.configure({ mode: 'parallel' });
+    // One worker, in order: the masking test below briefly makes its own concert the global next one.
+    test.describe.configure({ mode: 'default' });
 
     test('renders the next concert on the frontend', async ({ admin, page, editor }) => {
         // Guarantee a concert exists so the hero is populated (createSingleEvent
@@ -103,5 +105,57 @@ test.describe('Concert Hero Block', () => {
         await expect(secondary).toBeVisible();
         await expect(secondary).toHaveText(/Become a member of Soli/);
         await expect(secondary).toHaveAttribute('href', /vereniging/);
+    });
+
+    test('concert-hero shows no excerpt, orchestra or link for a masked concert', async ({ admin, editor, page, browser }) => {
+        // The hero shows the globally next concert, so make a PRIVATE concert that is running now:
+        // it sorts before every future concert other specs create. Removed again at the end.
+        const local = (offsetMs: number) =>
+            new Date(Date.now() + offsetMs).toLocaleString('sv-SE', { timeZone: 'Europe/Amsterdam' });
+        const api = await apiFor('admin');
+        const ork = (await (await api.get('/wp-json/wp/v2/categories?slug=viz-ork-a')).json())[0]?.id;
+        const heroSlug = `viz-hero-secret-${Math.random().toString(36).slice(2, 8)}`;
+        const created = await api.post('/wp-json/wp/v2/soli_event', {
+            data: {
+                title: 'VIZ-hero-secret',
+                slug: heroSlug,
+                excerpt: 'hero-secret-excerpt',
+                status: 'publish',
+                categories: [ork],
+            },
+        });
+        const heroId = (await created.json()).id;
+        try {
+            const dates = await api.post(`/wp-json/soli_event/v1/events/${heroId}`, {
+                data: [
+                    {
+                        start_date: local(-60 * 60 * 1000),
+                        end_date: local(3 * 60 * 60 * 1000),
+                        status: 'PRIVATE',
+                        is_concert: true,
+                        notes: '',
+                    },
+                ],
+            });
+            expect(dates.ok()).toBeTruthy();
+
+            await admin.createNewPost({ postType: 'page', title: `Hero mask ${Math.random().toString(36).slice(2, 8)}` });
+            await editor.insertBlock({ name: 'soli/concert-hero' });
+            await editor.publishPost();
+            const url = await page.evaluate(() => (window as any).wp.data.select('core/editor').getPermalink());
+
+            const { context, page: view } = await pageFor(browser, 'anonymous');
+            await view.goto(url);
+            await expect(view.locator('.soli-concert-hero__title')).toHaveText('private');
+            await expect(view.locator('.soli-concert-hero__lead')).toHaveCount(0);
+            await expect(view.locator('.soli-concert-hero__card')).not.toContainText('Orchestra');
+            const html = await view.content();
+            expect(html).not.toContain('hero-secret-excerpt');
+            expect(html).not.toContain(heroSlug);
+            await context.close();
+        } finally {
+            await api.delete(`/wp-json/wp/v2/soli_event/${heroId}?force=true`);
+            await api.dispose();
+        }
     });
 });

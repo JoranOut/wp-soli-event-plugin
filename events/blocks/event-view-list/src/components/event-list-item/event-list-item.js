@@ -36,7 +36,9 @@ export default function EventListItem({event}) {
             <div className="event-list-date">{startDate.format("dd DD.MM.YY")}</div>
             <div className="event-list-content">
                 <p className="event-list-title">
-                    <a className="soli-rowlink" href={event.url}>{event.title}</a>
+                    {event.url
+                        ? <a className="soli-rowlink" href={event.url}>{event.title}</a>
+                        : event.title}
                 </p>
                 {description && <p className="event-list-description">{description}</p>}
             </div>

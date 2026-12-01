@@ -92,7 +92,9 @@ export default function EventDetailPopUp(props) {
                                 : null;
                         })()}
                         <div className="popup-links">
-                            <a className="popup-link" href={props.event.url}>{__('View event →', 'soli-event')}</a>
+                            {props.event.url && (
+                                <a className="popup-link" href={props.event.url}>{__('View event →', 'soli-event')}</a>
+                            )}
                             {props.editUrl && props.event.extendedProps?.canEdit && (
                                 <a className="popup-link popup-edit-link" href={editLink(props.editUrl, props.event)}>
                                     {__('Edit', 'soli-event')}
