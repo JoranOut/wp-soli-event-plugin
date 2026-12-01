@@ -334,3 +334,6 @@ e2e/.auth/
 
 # Playwright MCP scratch output (snapshots/console logs)
 .playwright-mcp/
+
+# Release packages are built by CI and attached to GitHub releases, never committed.
+/*.zip

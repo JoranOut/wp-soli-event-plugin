@@ -2,87 +2,79 @@ const fs = require('fs');
 const path = require('path');
 const { ZipArchive } = require('archiver');
 
-// Step 1: Delete any existing .zip files in the main directory
-const files = fs.readdirSync(__dirname);
-files.forEach(file => {
-    if (path.extname(file) === '.zip') {
+// What ships, relative to the repo root. Anything not listed stays out of the
+// zip. Every block under events/blocks/ must have an index.php and a build/.
+const BLOCKS_DIR = 'events/blocks';
+const blocks = fs.readdirSync(path.join(__dirname, BLOCKS_DIR), { withFileTypes: true })
+    .filter(entry => entry.isDirectory())
+    .map(entry => `${BLOCKS_DIR}/${entry.name}`);
+
+const REQUIRED = [
+    'soli-event-plugin.php',
+    'updater.php',
+    'README.md',
+    'events/events.php',
+    'events/inc/values.php',
+    'events/lib',
+    'languages',
+    ...blocks.flatMap(block => [`${block}/index.php`, `${block}/build`]),
+];
+const OPTIONAL = [
+    'uninstall.php',
+    'LICENSE',
+];
+
+// Never shipped, even inside a listed folder.
+const IGNORE = ['**/.DS_Store', '**/*.map', '**/node_modules/**'];
+
+fs.readdirSync(__dirname)
+    .filter(file => path.extname(file) === '.zip')
+    .forEach(file => {
         fs.unlinkSync(path.join(__dirname, file));
         console.log(`Deleted existing zip file: ${file}`);
-    }
-});
+    });
 
-// Step 2a: Read the README.md file
-// NOTE: the tracked filename is README.md. Reading 'readme.md' only works on a
-// case-insensitive filesystem (macOS) and throws ENOENT on the Linux runners
-// used by release.yml / nightly.yml.
+// Case matters on Linux CI runners: README.md, not readme.md.
 const readmeContent = fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8');
-
-// Step 2b: Extract Plugin Name and Current Version using regex
 const pluginNameMatch = readmeContent.match(/~Plugin Name:\s*(.+?)~/);
-
 if (!pluginNameMatch) {
-    throw new Error('Could not find Plugin Name or Current Version in README.md');
+    throw new Error('Could not find ~Plugin Name: ...~ in README.md');
+}
+const zipFileName = `${pluginNameMatch[1].trim()}.zip`;
+
+const missing = REQUIRED.filter(entry => !fs.existsSync(path.join(__dirname, entry)));
+if (missing.length) {
+    throw new Error(`Missing required package entries (did the build run?): ${missing.join(', ')}`);
 }
 
-const pluginName = pluginNameMatch[1].trim();
-
-const zipFileName = `${pluginName}.zip`;
-const outputFilePath = path.join(__dirname, zipFileName);
-
-const output = fs.createWriteStream(outputFilePath);
+const output = fs.createWriteStream(path.join(__dirname, zipFileName));
 const archive = new ZipArchive({ zlib: { level: 9 } });
 
-// Log result
 output.on('close', () => {
-    console.log('---------------------------------');
-    console.log('BUILD SUCCESSFUL');
-    console.log(`${archive.pointer()} total bytes`);
-    console.log(`${zipFileName} has been created`);
-    console.log('---------------------------------');
-    console.log('Archive has been finalized and the output file descriptor has closed.');
+    console.log(`${zipFileName}: ${archive.pointer()} bytes`);
 });
-
-archive.on('error', function(err) {
+archive.on('error', err => {
     throw err;
 });
-
-output.on('close', function() {
-    console.log(`${archive.pointer()} total bytes`);
+archive.on('warning', err => {
+    throw err;
 });
-
-archive.on('entry', function(entry) {
+archive.on('entry', entry => {
     console.log(`Archiving file: ${entry.name}`);
-});
-
-archive.on('progress', function(progress) {
-    console.log(`Progress: ${progress.entries.processed} files processed, ${progress.fs.processedBytes} bytes written`);
 });
 
 archive.pipe(output);
 
-// Zip ignore
-archive.glob('**/*', {
-    cwd: __dirname,
-    ignore: [
-        'node_modules/**',
-        '**/node_modules/**',
-        'package.json',
-        'package-lock.json',
-        '**/package.json',
-        '**/package-lock.json',
-        '**/src/**',
-        '**/webpack.config.js',
-        '.wp-env.json',
-        '.gitignore',
-        '*.zip',
-        'publish.js',
-        'bin/**',
-        'e2e/**',
-        'test-results/**',
-        'playwright-report/**',
-        'playwright.config.js',
-        'artefacts/**',
-    ]
-});
+for (const entry of [...REQUIRED, ...OPTIONAL]) {
+    const full = path.join(__dirname, entry);
+    if (!fs.existsSync(full)) {
+        continue;
+    }
+    if (fs.statSync(full).isDirectory()) {
+        archive.glob('**/*', { cwd: full, ignore: IGNORE, nodir: true }, { prefix: entry });
+    } else {
+        archive.file(full, { name: entry });
+    }
+}
 
 archive.finalize();
