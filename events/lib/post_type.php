@@ -57,6 +57,27 @@ function soli_events_register_post_type() {
 
 add_action('init', 'Soli\Events\soli_events_register_post_type', 0);
 
+// The core REST controller follows the single page: a visitor gets no event without a PUBLIC date.
+// Collections already need a PUBLIC future date for non-editors (post_type_query.php).
+function soli_events_rest_guard_private($response, $handler, $request) {
+  if ($response !== null || !in_array($request->get_method(), array('GET', 'HEAD'), true)) {
+    return $response;
+  }
+  if (!preg_match('#^/wp/v2/soli_event/(\d+)$#', $request->get_route(), $m)) {
+    return $response;
+  }
+  $post = get_post((int) $m[1]);
+  if ($post && $post->post_type === 'soli_event' && !EventVisibility::visitorMayReadEvent((int) $post->ID)) {
+    return new \WP_Error(
+      'rest_forbidden',
+      __('This event is private.', 'soli-event'),
+      array('status' => rest_authorization_required_code())
+    );
+  }
+  return $response;
+}
+add_filter('rest_request_before_callbacks', 'Soli\Events\soli_events_rest_guard_private', 10, 3);
+
 function modify_post_type_args( $args, $post_type ) {
   if ( 'soli_event' === $post_type) {
     $args['template'] = array(

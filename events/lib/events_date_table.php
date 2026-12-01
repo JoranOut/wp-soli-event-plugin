@@ -266,7 +266,7 @@ class EventsDatesTableHandler {
     if (empty($dates)) {
       return null;
     }
-    return $this->appendExcerpt($dates);
+    return EventVisibility::maskRows($this->appendFeaturedImage($this->appendExcerpt($dates)));
   }
 
   function loadEventDatesFromDb($event_id) {
@@ -337,7 +337,7 @@ class EventsDatesTableHandler {
       return null;
     }
 
-    return $this->appendCategoryIds($this->loadAllBetweenDatesEventDatesFromDb($from, $to));
+    return EventVisibility::maskRows($this->appendCategoryIds($this->loadAllBetweenDatesEventDatesFromDb($from, $to)));
   }
 
   // Adds category_ids (int[]) per date row, for the calendar's category filter.
@@ -450,6 +450,11 @@ class EventsDatesTableHandler {
       'is_concert'  => $date->is_concert ? 1 : 0,
     );
 
+    if (!empty($date->id) && !$this->dateBelongsToEvent($event_id, $date->id)) {
+      // An id from another event must never overwrite that event's row.
+      return false;
+    }
+
     if (empty($date->id)) {
       // A brand new date can only be created by a user editing the event, so
       // admin_notes may be set directly (it is capability-gated on read anyway).
@@ -465,14 +470,21 @@ class EventsDatesTableHandler {
       $data['admin_notes'] = $date->admin_notes ?? null;
     } else {
       $data['admin_notes'] = $this->wpdb->get_var(
-        $this->wpdb->prepare("SELECT admin_notes FROM $this->event_dates_table WHERE id = %d", $date->id)
+        $this->wpdb->prepare("SELECT admin_notes FROM $this->event_dates_table WHERE id = %d AND post_id = %d", $date->id, $event_id)
       );
     }
 
     $this->keepExternalCancellation($date, $data);
 
-    $this->wpdb->update($this->event_dates_table, $data, array('id' => $date->id));
+    $this->wpdb->update($this->event_dates_table, $data, array('id' => $date->id, 'post_id' => $event_id));
     return $date->id;
+  }
+
+  private function dateBelongsToEvent($event_id, $date_id): bool {
+    return (bool) $this->wpdb->get_var($this->wpdb->prepare(
+      "SELECT 1 FROM $this->event_dates_table WHERE id = %d AND post_id = %d",
+      $date_id, $event_id
+    ));
   }
 
   /**
@@ -533,7 +545,14 @@ class EventsDatesTableHandler {
     return (int) $this->wpdb->query($this->wpdb->prepare($sql, $date_id, $post_id));
   }
 
+  static function validDatesPayload($dates): bool {
+    return (new self())->validateDates($dates);
+  }
+
   function validateDates($dates): bool {
+    if (!is_array($dates)) {
+      return false;
+    }
     foreach ($dates as $date) {
       if (!$this->validateDate($date)) {
         return false;
@@ -543,9 +562,15 @@ class EventsDatesTableHandler {
   }
 
   function validateDate($date): bool {
-    return isset($date)
-      && is_string($date->start_date)
-      && is_string($date->end_date);
+    return is_object($date)
+      && is_string($date->start_date ?? null)
+      && is_string($date->end_date ?? null)
+      && $this->validStatus($date->status ?? null);
+  }
+
+  // Legacy rows can carry an empty status; the editor round-trips it, and no public feed shows it.
+  private function validStatus($status): bool {
+    return $status === null || $status === '' || in_array($status, EventVisibility::ALL_STATUSES, true);
   }
 
   private function castIsConcertToBoolean($results) {
@@ -567,6 +592,18 @@ class EventsDatesTableHandler {
       $permalink = $post_id ? get_permalink((int) $post_id) : false;
       $base = $permalink ?: html_entity_decode($date['guid']);
       $date['guid'] = add_query_arg('event', (int) $date['id'], $base);
+      return $date;
+    }, $results);
+  }
+
+  private function appendFeaturedImage($results) {
+    return array_map(function($date) {
+      if (!empty($date['featured_image_id'])) {
+        $img = wp_get_attachment_image_src((int) $date['featured_image_id'], 'thumbnail');
+        if ($img) {
+          $date['featured_image'] = $img[0];
+        }
+      }
       return $date;
     }, $results);
   }

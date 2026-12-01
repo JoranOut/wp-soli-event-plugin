@@ -65,12 +65,13 @@ class SoliBlockConcertHero {
     $full_date  = ucfirst(date_i18n('l j F Y', $start_ts));
     $start_time = date_i18n('H:i', $start_ts);
 
-    $title    = \Soli\Events\EventVisibility::maskTitle($concert['status'] ?? null, $concert['post_title']);
-    // Link the card to the event page, but never for a masked PRIVATE title:
-    // the permalink slug would leak the event name, and anonymous visitors get
-    // a 403 on events without a PUBLIC date.
+    $masked  = \Soli\Events\EventVisibility::isMaskedRow($concert);
+    $concert = \Soli\Events\EventVisibility::maskRow($concert);
+    $title   = $concert['post_title'];
+    // No link for a masked event: the permalink slug repeats its title, and
+    // anonymous visitors get a 403 on events without a PUBLIC date.
     $event_url = '';
-    if (!empty($concert['post_id']) && $title === $concert['post_title']) {
+    if (!empty($concert['post_id']) && !$masked) {
       $event_url = get_permalink((int) $concert['post_id']);
     }
     // Two-tone display: leading words in paper, the last word italic + gold.
@@ -101,7 +102,7 @@ class SoliBlockConcertHero {
     // The orchestra(s) performing: the event's categories under the
     // 'orkesten' parent. Other categories are not orchestras and stay hidden.
     $orchestra = '';
-    if (!empty($concert['post_id'])) {
+    if (!empty($concert['post_id']) && !$masked) {
       $terms = get_the_terms((int) $concert['post_id'], 'category');
       if ($terms && !is_wp_error($terms)) {
         $terms = \Soli\Events\OrkestenCategories::filterTerms($terms);

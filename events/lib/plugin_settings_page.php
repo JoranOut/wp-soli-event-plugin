@@ -30,19 +30,61 @@ function soli_event_render_settings_page() {
     // Migration section
     echo '<hr>';
     echo '<h2>' . esc_html__('Migration from The Events Calendar', 'soli-event') . '</h2>';
-    echo '<form method="post">';
-    submit_button(__('Start Migration', 'soli-event'), '', 'soli_event_start_migration');
-    echo '</form>';
-
-    // Migration feedback
-    if ( isset($_POST['soli_event_start_migration']) ) {
-        soli_event_handle_migration_step_1();
-    }
-
-    if ( isset($_POST['soli_event_continue_migration']) ) {
-        soli_event_handle_migration();
+    $step = isset($_GET['soli_event_migration']) ? sanitize_key($_GET['soli_event_migration']) : '';
+    if ($step === 'preview') {
+        soli_event_render_migration_preview();
+    } elseif ($step === 'done') {
+        soli_event_render_migration_report();
+    } else {
+        soli_event_render_migration_form('soli_event_preview_migration', __('Start Migration', 'soli-event'));
     }
     echo '</div>';
+}
+
+function soli_event_render_migration_form($action, $label) {
+    echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
+    echo '<input type="hidden" name="action" value="' . esc_attr($action) . '">';
+    wp_nonce_field($action);
+    submit_button($label, '', 'submit', false);
+    echo '</form>';
+}
+
+function soli_event_migration_redirect($step) {
+    wp_safe_redirect(add_query_arg(
+        array('page' => 'soli_event_settings', 'soli_event_migration' => $step),
+        admin_url('options-general.php')
+    ));
+    exit;
+}
+
+function soli_event_migration_guard($action) {
+    if (!current_user_can('manage_options')) {
+        wp_die(esc_html__('You are not allowed to do this.', 'soli-event'), 403);
+    }
+    check_admin_referer($action);
+}
+
+add_action('admin_post_soli_event_preview_migration', '\Soli\Events\soli_event_handle_preview_migration');
+function soli_event_handle_preview_migration() {
+    soli_event_migration_guard('soli_event_preview_migration');
+    soli_event_migration_redirect('preview');
+}
+
+add_action('admin_post_soli_event_run_migration', '\Soli\Events\soli_event_handle_run_migration');
+function soli_event_handle_run_migration() {
+    soli_event_migration_guard('soli_event_run_migration');
+    $report = soli_event_handle_migration();
+    set_transient('soli_event_migration_report_' . get_current_user_id(), $report, HOUR_IN_SECONDS);
+    soli_event_migration_redirect('done');
+}
+
+function soli_event_render_migration_report() {
+    $key = 'soli_event_migration_report_' . get_current_user_id();
+    $report = get_transient($key);
+    delete_transient($key);
+    foreach ((array) $report as $line) {
+        echo '<p>' . esc_html($line) . '</p>';
+    }
 }
 
 function soli_event_render_building_feed_section() {
@@ -85,7 +127,7 @@ function soli_event_plugin_add_settings_link($links) {
     return $links;
 }
 
-function soli_event_handle_migration_step_1() {
+function soli_event_render_migration_preview() {
     global $wpdb;
     $events = $wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'tribe_events' AND post_status = 'publish'");
     $venues = $wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'tribe_venue' AND post_status = 'publish'");
@@ -94,32 +136,29 @@ function soli_event_handle_migration_step_1() {
         '<b>' . esc_html($events) . '</b>',
         '<b>' . esc_html($venues) . '</b>'
     ) . '</p>';
-    echo '<form method="post">';
-    submit_button(__('Continue Migration', 'soli-event'), '', 'soli_event_continue_migration');
-    echo '</form>';
-    if ( isset($_POST['soli_event_continue_migration']) ) {
-        soli_event_handle_migration();
-    }
+    soli_event_render_migration_form('soli_event_run_migration', __('Continue Migration', 'soli-event'));
 }
 
-function soli_event_handle_migration() {
+/** Runs the migration and returns one plain-text line per migrated event. */
+function soli_event_handle_migration(): array {
     global $wpdb;
     $events = $wpdb->get_results("SELECT * FROM {$wpdb->posts} WHERE post_type = 'tribe_events' AND post_status = 'publish'");
     $total = count($events);
     $i = 0;
+    $report = array();
     foreach ($events as $event) {
         $i++;
         $new_post_id = soli_event_handle_single_migration($event);
-        echo '<p>' . sprintf(
-            esc_html__('Migrated event ID %1$s, %2$s to new post ID %3$s (%4$s)', 'soli-event'),
-            esc_html($event->ID),
-            esc_html($event->post_title),
-            esc_html($new_post_id),
-            esc_html("{$i}/{$total}")
-        ) . '</p>';
-        flush();
+        $report[] = sprintf(
+            __('Migrated event ID %1$s, %2$s to new post ID %3$s (%4$s)', 'soli-event'),
+            $event->ID,
+            $event->post_title,
+            $new_post_id,
+            "{$i}/{$total}"
+        );
     }
-    echo '<p>' . esc_html__('Migration complete.', 'soli-event') . '</p>';
+    $report[] = __('Migration complete.', 'soli-event');
+    return $report;
 }
 
 /**

@@ -42,6 +42,29 @@ function buildGETOrkestenCategories() {
   ));
 }
 
+// Longest span GET /events answers in one request. The calendar asks for six weeks at most.
+const SOLI_EVENT_MAX_RANGE_DAYS = 366;
+const SOLI_EVENT_MAX_ITEMS_PER_PAGE = 100;
+
+function soli_event_rest_invalid_argument() {
+  return new WP_Error('rest_invalid_param', __('Invalid request arguments.', 'soli-event'), array('status' => 400));
+}
+
+/** Permission callback for routes that take a soli_event {id}. */
+function soli_event_rest_event_permission($id, bool $write) {
+  $post = get_post((int) $id);
+  if (!$post || $post->post_type !== 'soli_event') {
+    return new WP_Error('rest_post_invalid_id', __('Invalid event ID.', 'soli-event'), array('status' => 404));
+  }
+  if (current_user_can('edit_post', $post->ID)) {
+    return true;
+  }
+  if (!$write && $post->post_status === 'publish') {
+    return true;
+  }
+  return new WP_Error('rest_forbidden', __('Sorry, you are not allowed to do that.', 'soli-event'), array('status' => rest_authorization_required_code()));
+}
+
 function buildGETEventsBetweenDates() {
   register_rest_route('soli_event/v1', '/events', array(
     'methods' => 'GET',
@@ -51,10 +74,12 @@ function buildGETEventsBetweenDates() {
         $startDate = validateDate($request->get_param('start_date'));
         $endDate = validateDate($request->get_param('end_date'));
       } catch (Exception $e) {
-        return new WP_REST_Response(array(
-          'code' => WP_REST_Server::INVALID_ARGUMENT,
-          'message' => __('Invalid request arguments.', 'soli-event'),
-        ), 400);
+        return soli_event_rest_invalid_argument();
+      }
+
+      if ($startDate && $endDate
+          && ($endDate < $startDate || $startDate->diff($endDate)->days > SOLI_EVENT_MAX_RANGE_DAYS)) {
+        return soli_event_rest_invalid_argument();
       }
 
       $eventHandler = new \Soli\Events\EventsDatesTableHandler();
@@ -73,14 +98,16 @@ function buildGETEventsBetweenDates() {
 function buildGETEventDatesFromEvent() {
   register_rest_route('soli_event/v1', '/events/(?P<id>\d+)', array(
     'methods' => 'GET',
-    'permission_callback' => '__return_true', // *always set a permission callback
+    'permission_callback' => function ($request) {
+      return soli_event_rest_event_permission($request['id'], false);
+    },
     'callback' => function ($request) {
       $eventHandler = new \Soli\Events\EventsDatesTableHandler();
       $dates = $eventHandler->getDatesFromEvent($request['id']);
       // Filter workflow-state dates for non-editors (F2): anonymous/subscriber
       // only see PUBLIC/PRIVATE; editors see everything.
       if (is_array($dates)) {
-        $dates = \Soli\Events\EventVisibility::filterVisibleRows($dates);
+        $dates = \Soli\Events\EventVisibility::maskRows(\Soli\Events\EventVisibility::filterVisibleRows($dates));
       }
       $response = new WP_REST_Response($dates);
       filterAdminNotesFromDatesIfNoPermission($response);
@@ -98,13 +125,23 @@ function buildGETFutureEventsByPageAndItemsPerPage() {
   register_rest_route('soli_event/v1', '/events/future/(?P<page>\d+)/(?P<itemsPerPage>\d+)', array(
     'methods' => 'GET',
     'permission_callback' => '__return_true', // *always set a permission callback
+    'args' => array(
+      'page' => array(
+        'sanitize_callback' => function ($value) {
+          return max(1, (int) $value);
+        },
+      ),
+      'itemsPerPage' => array(
+        'sanitize_callback' => function ($value) {
+          return min(SOLI_EVENT_MAX_ITEMS_PER_PAGE, max(1, (int) $value));
+        },
+      ),
+    ),
     'callback' => function ($request) {
       $eventHandler = new \Soli\Events\EventsDatesTableHandler();
       $events = $eventHandler->getFutureDatesPerPageFromEvent($request['page'], $request['itemsPerPage']);
       $totalEvents = $eventHandler->getTotalFutureEvents();
       $totalPages = ceil($totalEvents / $request['itemsPerPage']);
-
-      insertFeaturedImage($events);
 
       $response = new WP_REST_Response(array(
         'events' => $events,
@@ -142,11 +179,14 @@ function buildGETFutureEventsByPageAndItemsPerPage() {
 function buildPOSTEventDates() {
   register_rest_route('soli_event/v1', '/events/(?P<id>\d+)', array(
     'methods' => 'POST',
-    'permission_callback' => function () {
-      return current_user_can('edit_posts');
-    }, // *always set a permission callback
+    'permission_callback' => function ($request) {
+      return soli_event_rest_event_permission($request['id'], true);
+    },
     'callback' => function ($request) {
       $body = json_decode($request->get_body());
+      if (!\Soli\Events\EventsDatesTableHandler::validDatesPayload($body)) {
+        return soli_event_rest_invalid_argument();
+      }
       // Shared write path with the post-save transport meta, so changes made
       // through this endpoint land in the change log too.
       $dates = \Soli\Events\soli_event_apply_dates($request['id'], $body);
@@ -199,38 +239,6 @@ function validateMonth($date): DateTime {
     // The date string is invalid.
     throw new Exception();
   }
-}
-
-function insertFeaturedImage(&$dates) {
-  if (!isset($dates)) {
-    return;
-  }
-  foreach ($dates as &$date) {
-    if (isset($date['featured_image_id'])) {
-      $img = wp_get_attachment_image_src($date['featured_image_id'], 'thumbnail');
-      if (isset($img)) {
-        $date['featured_image'] = $img[0];
-      }
-    }
-  }
-}
-
-
-function validateStatii($dates): bool {
-  if (!isset($dates)) {
-    return true;
-  }
-  foreach ($dates as &$date) {
-    if (!validateStatii($date["status"])) {
-      return false;
-    }
-  }
-  return true;
-}
-
-function validateStatus($status): bool {
-  $statii = array("PLANNED", "OPTION", "PENDING_APPROVAL", "PUBLIC", "PRIVATE", "CANCELLED");
-  return in_array($status, $statii);
 }
 
 function filterAdminNotesFromDatesIfNoPermission($response) {

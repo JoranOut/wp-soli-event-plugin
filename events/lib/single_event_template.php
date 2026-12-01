@@ -28,20 +28,12 @@ function soli_events_guard_private_single() {
     return;
   }
 
-  global $wpdb;
   $post_id = get_queried_object_id();
   if (!$post_id) {
     return;
   }
 
-  $dates_table = $wpdb->prefix . 'event_dates';
-  $public_dates = (int) $wpdb->get_var($wpdb->prepare(
-    "SELECT COUNT(*) FROM $dates_table WHERE post_id = %d AND status = %s",
-    $post_id,
-    EventVisibility::STATUS_PUBLIC
-  ));
-
-  if ($public_dates === 0) {
+  if (!EventVisibility::visitorMayReadEvent($post_id)) {
     wp_die(
       esc_html__('This event is private.', 'soli-event'),
       esc_html__('Forbidden', 'soli-event'),
