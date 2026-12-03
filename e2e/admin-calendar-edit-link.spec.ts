@@ -109,9 +109,9 @@ test.describe('Calendar View edit link', () => {
         await expect(row).toBeVisible({ timeout: BLOCK_LOAD_TIMEOUT });
         await expect(row).toHaveClass(/highlighted/);
         expect(await visibleIds(canvas)).toEqual(rows.slice(index, index + 20).map((r) => String(r.id)));
-        // The picker reads "D MMMM, YYYY" in Dutch; day and year are locale-independent.
+        // The picker reads "DD MMMM, YYYY" in Dutch (MUI pads the day); day and year are locale-independent.
         const goTo = await canvas.locator('.date-list-goto input').inputValue();
-        expect(goTo.startsWith(`${format(targetDay, 'd')} `)).toBe(true);
+        expect(parseInt(goTo, 10), goTo).toBe(targetDay.getDate());
         expect(goTo).toContain(format(targetDay, 'yyyy'));
     });
 

@@ -7,6 +7,7 @@ divsToUpdate.forEach(function(div) {
     render(<ListView
                 eventsPerPage={div.getAttribute('data-events_per_page') || 10}
                 showNavigation={div.getAttribute('data-navigation') === 'true'}
+                onlyConcerts={div.getAttribute('data-only_concerts') === 'true'}
         />, div)
     div.classList.remove("block-event-view-list")
 })

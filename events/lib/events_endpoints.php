@@ -139,8 +139,9 @@ function buildGETFutureEventsByPageAndItemsPerPage() {
     ),
     'callback' => function ($request) {
       $eventHandler = new \Soli\Events\EventsDatesTableHandler();
-      $events = $eventHandler->getFutureDatesPerPageFromEvent($request['page'], $request['itemsPerPage']);
-      $totalEvents = $eventHandler->getTotalFutureEvents();
+      $onlyConcerts = rest_sanitize_boolean($request->get_param('only_concerts'));
+      $events = $eventHandler->getFutureDatesPerPageFromEvent($request['page'], $request['itemsPerPage'], $onlyConcerts);
+      $totalEvents = $eventHandler->getTotalFutureEvents($onlyConcerts);
       $totalPages = ceil($totalEvents / $request['itemsPerPage']);
 
       $response = new WP_REST_Response(array(

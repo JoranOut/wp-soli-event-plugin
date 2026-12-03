@@ -50,6 +50,26 @@ test.describe('REST /events/future — public list', () => {
     }
 });
 
+test.describe('REST /events/future — only_concerts', () => {
+    test('only_concerts=1 returns only concert dates, with a matching total', async () => {
+        const api = await apiFor('anonymous');
+
+        const all = await (await api.get('/wp-json/soli_event/v1/events/future/1/100')).json();
+        const allEvents = (all.events || []) as Array<{ post_title: string; is_concert: boolean }>;
+        expect(allEvents.some((e) => !e.is_concert)).toBeTruthy();
+
+        const res = await api.get('/wp-json/soli_event/v1/events/future/1/100?only_concerts=1');
+        expect(res.ok()).toBeTruthy();
+        const body = await res.json();
+        const events = (body.events || []) as Array<{ post_title: string; is_concert: boolean }>;
+
+        expect(events.map((e) => e.post_title)).toContain(title('concert'));
+        expect(events.every((e) => e.is_concert)).toBeTruthy();
+        expect(body.totalEvents).toBe(allEvents.filter((e) => e.is_concert).length);
+        await api.dispose();
+    });
+});
+
 test.describe('REST /events/{id} — per-event dates (F2)', () => {
     // The workflow states PLANNED / PENDING_APPROVAL / OPTION must never leak to
     // non-editors; editors must see everything.

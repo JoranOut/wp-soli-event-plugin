@@ -43,4 +43,27 @@ test.describe('event-view-list block (S1)', () => {
 
         await context.close();
     });
+
+    test('only_concerts shows the seeded concert and hides non-concert events', async ({
+        admin,
+        page,
+        editor,
+        browser,
+    }) => {
+        await createPageWithBlocks(
+            { admin, page, editor },
+            [{ name: 'soli/event-view-list', attributes: { only_concerts: true, events_per_page: 20 } }],
+            `Concert list ${Math.random().toString(36).slice(2, 8)}`
+        );
+        const permalink = page.url();
+
+        const { context, page: anon } = await pageFor(browser, 'anonymous');
+        await anon.goto(permalink);
+
+        await expect(anon.locator('.soli-event-list li').first()).toBeVisible({ timeout: 30000 });
+        await expect(anon.getByRole('link', { name: title('concert'), exact: true })).toBeVisible();
+        await expect(anon.getByRole('link', { name: title('date-public'), exact: true })).toHaveCount(0);
+
+        await context.close();
+    });
 });

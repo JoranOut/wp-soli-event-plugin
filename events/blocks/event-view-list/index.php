@@ -28,9 +28,10 @@ class SoliBlockEventViewList {
 
     $events_per_page = isset( $attributes['events_per_page'] ) ? (int) $attributes['events_per_page'] : 3;
     $show_navigation = !empty( $attributes['show_navigation'] ) ? 'true' : 'false';
+    $only_concerts = !empty( $attributes['only_concerts'] ) ? 'true' : 'false';
     ob_start();?>
 
-    <div class="block-event-view-list" data-events_per_page="<?php echo esc_attr( $events_per_page ); ?>" data-navigation="<?php echo esc_attr( $show_navigation ); ?>"></div>
+    <div class="block-event-view-list" data-events_per_page="<?php echo esc_attr( $events_per_page ); ?>" data-navigation="<?php echo esc_attr( $show_navigation ); ?>" data-only_concerts="<?php echo esc_attr( $only_concerts ); ?>"></div>
     <?php return ob_get_clean();
   }
 

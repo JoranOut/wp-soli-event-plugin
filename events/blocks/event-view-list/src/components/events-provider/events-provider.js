@@ -4,7 +4,7 @@ import {useState, useEffect} from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import {fromEventDto} from './event_mapper';
 
-export default function EventsProvider({children, setEvents, eventsPerPage, currentPage, setTotalPages}) {
+export default function EventsProvider({children, setEvents, eventsPerPage, onlyConcerts, currentPage, setTotalPages}) {
     const [error, setError] = useState(undefined);
     const [isLoading, setLoading] = useState(false);
     const [loadingBox, setLoadingBox] = useState();
@@ -17,7 +17,8 @@ export default function EventsProvider({children, setEvents, eventsPerPage, curr
         let cancelled = false;
         setLoading(true)
         setError(undefined)
-        apiFetch({path: `soli_event/v1/events/future/${currentPage}/${loadPerPage}/`})
+        const query = onlyConcerts ? '?only_concerts=1' : '';
+        apiFetch({path: `soli_event/v1/events/future/${currentPage}/${loadPerPage}/${query}`})
             .then(
                 (response) => {
                     if (cancelled) return;
@@ -36,7 +37,7 @@ export default function EventsProvider({children, setEvents, eventsPerPage, curr
                 }
             );
         return () => { cancelled = true; };
-    }, [currentPage, loadPerPage])
+    }, [currentPage, loadPerPage, onlyConcerts])
 
     // If there's an error in fetching the remote data, display the error.
     if (error) {
