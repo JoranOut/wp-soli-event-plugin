@@ -19,12 +19,16 @@ wp.blocks.registerBlockType("soli/event-view-list", {
             type: 'boolean',
             default: false,
         },
+        only_concerts: {
+            type: 'boolean',
+            default: false,
+        },
     }
 })
 
 function EditComponent({ attributes, setAttributes }) {
     const blockProps = useBlockProps();
-    const { events_per_page, show_navigation } = attributes;
+    const { events_per_page, show_navigation, only_concerts } = attributes;
 
     return (
         <div {...blockProps}>
@@ -42,11 +46,16 @@ function EditComponent({ attributes, setAttributes }) {
                         checked={!!show_navigation}
                         onChange={(value) => setAttributes({ show_navigation: value })}
                     />
+                    <ToggleControl
+                        label={__("Only show concerts", "soli-event")}
+                        checked={!!only_concerts}
+                        onChange={(value) => setAttributes({ only_concerts: value })}
+                    />
                 </PanelBody>
 
             </InspectorControls>
 
-            <ListView eventsPerPage={events_per_page} showNavigation={show_navigation} />
+            <ListView eventsPerPage={events_per_page} showNavigation={show_navigation} onlyConcerts={only_concerts} />
         </div>
     )
 }

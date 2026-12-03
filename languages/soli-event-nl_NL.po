@@ -1587,6 +1587,10 @@ msgstr "Evenementen per pagina"
 msgid "Show Navigation"
 msgstr "Navigatie tonen"
 
+#: events/blocks/event-view-list/src/index.js
+msgid "Only show concerts"
+msgstr "Alleen concerten tonen"
+
 #: events/blocks/my-groups/src/index.js:12
 msgid "My Orchestras"
 msgstr "Mijn orkesten"

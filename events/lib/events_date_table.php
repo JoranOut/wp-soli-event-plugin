@@ -261,8 +261,8 @@ class EventsDatesTableHandler {
     return $this->wpdb->get_results($this->wpdb->prepare($sql, 'soli_event', 'publish'), ARRAY_A);
   }
 
-  function getFutureDatesPerPageFromEvent($page, $itemsPerPage) {
-    $dates = $this->loadFutureEventDatesPerPageFromDb($page, $itemsPerPage);
+  function getFutureDatesPerPageFromEvent($page, $itemsPerPage, $onlyConcerts = false) {
+    $dates = $this->loadFutureEventDatesPerPageFromDb($page, $itemsPerPage, $onlyConcerts);
     if (empty($dates)) {
       return null;
     }
@@ -282,15 +282,16 @@ class EventsDatesTableHandler {
     return $this->castIsConcertToBoolean($results);
   }
 
-  function loadFutureEventDatesPerPageFromDb($page, $itemsPerPage) {
+  function loadFutureEventDatesPerPageFromDb($page, $itemsPerPage, $onlyConcerts = false) {
     $offset = ($page - 1) * $itemsPerPage;
     $limit = $itemsPerPage;
-    $current_daytime = current_time('Y-m-d H:m:s');
+    $current_daytime = current_time('Y-m-d H:i:s');
 
     // Viewer-aware date-status filter + PRIVATE title masking (F4/F7).
     $title_expr = EventVisibility::titleSelectExpr('d', 'w.post_title');
     $params = array('publish');
     $status_clause = EventVisibility::statusInClause('d', $params);
+    $concert_clause = $onlyConcerts ? ' and d.is_concert = 1' : '';
     $params[] = $current_daytime;
     $params[] = $limit;
     $params[] = $offset;
@@ -307,26 +308,27 @@ class EventsDatesTableHandler {
             ON m.post_id = w.id and m.meta_key = '_thumbnail_id'
         LEFT JOIN $this->event_location_table l
             on d.location = l.id
-        WHERE w.post_status = %s and $status_clause and d.end_date >= %s
+        WHERE w.post_status = %s and $status_clause and d.end_date >= %s$concert_clause
         ORDER BY d.start_date asc LIMIT %d OFFSET %d", $params);
     $results = $this->wpdb->get_results($query, ARRAY_A);
     $results = $this->appendGUID($results);
     return $this->castIsConcertToBoolean($results);
   }
 
-  function getTotalFutureEvents() {
-      $current_daytime = current_time('Y-m-d H:m:s');
+  function getTotalFutureEvents($onlyConcerts = false) {
+      $current_daytime = current_time('Y-m-d H:i:s');
 
       // Must mirror loadFutureEventDatesPerPageFromDb's filter so pagination
       // totals match the rows actually returned.
       $params = array('publish');
       $status_clause = EventVisibility::statusInClause('d', $params);
+      $concert_clause = $onlyConcerts ? ' AND d.is_concert = 1' : '';
       $params[] = $current_daytime;
       $query = $this->wpdb->prepare("
         SELECT COUNT(*)
         FROM $this->event_dates_table d
         LEFT JOIN $this->post_table w ON d.post_id = w.id
-        WHERE w.post_status = %s AND $status_clause AND d.end_date >= %s
+        WHERE w.post_status = %s AND $status_clause AND d.end_date >= %s$concert_clause
     ", $params);
 
       return (int) $this->wpdb->get_var($query);
