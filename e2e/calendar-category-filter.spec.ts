@@ -24,9 +24,9 @@ test.describe('orkesten categories (REST)', () => {
 
     test('calendar rows carry their category ids', async () => {
         const api = await apiFor('anonymous');
-        const categories = (await (
-            await api.get('/wp-json/soli_event/v1/orkesten-categories')
-        ).json()) as Array<{ id: number; slug: string }>;
+        const catRes = await api.get('/wp-json/soli_event/v1/orkesten-categories');
+        expect(catRes.ok()).toBeTruthy();
+        const categories = (await catRes.json()) as Array<{ id: number; slug: string }>;
         const orkA = categories.find((c) => c.slug === 'viz-ork-a')!;
 
         const start = format(eventDay(), 'yyyy-MM-dd');
@@ -34,6 +34,7 @@ test.describe('orkesten categories (REST)', () => {
         const res = await api.get(
             `/wp-json/soli_event/v1/events?start_date=${start}&end_date=${end}`
         );
+        expect(res.ok()).toBeTruthy();
         const rows = (await res.json()) as Array<{ post_title: string; category_ids: number[] }>;
         const row = rows.find((r) => r.post_title === 'VIZ:ork-a')!;
         expect(row.category_ids).toContain(orkA.id);
