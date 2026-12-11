@@ -85,9 +85,12 @@ test.describe('event-view-calendar block — phone width', () => {
         await anon.setViewportSize({ width: 390, height: 844 });
         await anon.goto(permalink);
 
-        const listEvent = anon.locator('.soli-cal-list-event').first();
-        await expect(listEvent).toBeVisible({ timeout: 30000 });
+        await expect(anon.locator('.soli-cal-list-event').first()).toBeVisible({ timeout: 30000 });
         await expect(anon.locator('.soli-cal-day')).toHaveCount(0);
+
+        // Masked rows (private events for anonymous visitors) render without a link.
+        const listEvent = anon.locator('a.soli-cal-list-event[href*="/evenement/"]').first();
+        await expect(listEvent).toBeVisible();
 
         // The view switcher is never offered on a phone; prev/today/next are.
         await expect(anon.locator('.soli-cal-button-prev')).toBeVisible();
