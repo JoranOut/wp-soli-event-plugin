@@ -16,6 +16,6 @@
     "leaflet": "^1.9.4"
   },
   "devDependencies": {
-    "@wordpress/scripts": "^37.0.0"
+    "@wordpress/scripts": "^38.0.0"
   }
 }
