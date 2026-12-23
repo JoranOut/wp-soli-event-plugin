@@ -1,9 +1,10 @@
 /* Matches the calendar toolbar buttons; the tokens come from
-   .soli-block-view-calendar in calendar-wrapper.scss. */
+   .soli-block-view-calendar in calendar-wrapper.scss. The rooms dropdown
+   shares this look with its own glyph. */
 .category-filter.category-filter {
   margin: 0;
-  min-width: 200px;
-  max-width: 280px;
+  min-width: 160px;
+  max-width: 240px;
 
   .MuiInputBase-root {
     flex: 1 1 auto;
@@ -28,7 +29,7 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0 2.25rem 0 1rem;
+    padding: 0 2rem 0 0.85rem;
     min-height: 0;
     height: 100%;
     background: transparent;
@@ -54,10 +55,27 @@
     border-color: var(--soli-cal-maroon);
   }
 
-  @media (max-width: 640px) {
-    flex: 1 1 100%;
-    max-width: none;
+  &.room-filter .MuiSelect-select::before {
+    // Building glyph.
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3 2 8v2h20V8L12 3zM4 12v7H3v2h18v-2h-1v-7h-2v7h-3v-7h-2v7h-2v-7H9v7H6v-7H4z'/%3E%3C/svg%3E");
   }
+
+  &.Mui-disabled .MuiInputBase-root,
+  .MuiInputBase-root.Mui-disabled {
+    background: transparent;
+    border-color: var(--soli-cal-line);
+    color: var(--soli-cal-muted);
+    opacity: 0.7;
+  }
+
+  .MuiSelect-select.Mui-disabled {
+    -webkit-text-fill-color: currentColor;
+  }
+
+  .Mui-disabled .MuiSelect-icon {
+    color: var(--soli-cal-muted);
+  }
+
 }
 
 /* The menu renders in a portal outside the block, so it repeats the fallbacks. */

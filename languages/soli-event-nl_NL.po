@@ -1651,6 +1651,10 @@ msgstr "Alle orkesten"
 msgid "Filter by orchestra"
 msgstr "Filter op orkest"
 
+#: events/blocks/event-view-calendar/src/components/rooms-dropdown/rooms-dropdown.js:48
+msgid "Filter by room"
+msgstr "Filter op zaal"
+
 #. translators: 1: first selected orchestra, 2: number of other selected orchestras
 #: events/blocks/event-view-calendar/src/components/category-dropdown/category-dropdown.js:57
 #, js-format

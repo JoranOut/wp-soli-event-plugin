@@ -78,7 +78,7 @@ export default function CalendarWrapper({calendarType, adjustable, onlyConcerts,
         setSelectedEventBox(box);
     }
 
-    return (<div className={`soli-block-view-calendar ${filters.join(' ')}`}>
+    return (<div className={`soli-block-view-calendar soli-cal-own-title ${filters.join(' ')}`}>
         <EventsProvider
             range={range}
             setEvents={setEvents}
@@ -86,6 +86,7 @@ export default function CalendarWrapper({calendarType, adjustable, onlyConcerts,
             categoryIds={categoryIds}
         >
             <CalendarFilter
+                title={range?.view?.title}
                 filters={filters}
                 onChange={setFilters}
                 showRoomFilters={showRoomsFilter}

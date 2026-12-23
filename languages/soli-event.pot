@@ -1697,6 +1697,10 @@ msgstr ""
 msgid "Filter by orchestra"
 msgstr ""
 
+#: events/blocks/event-view-calendar/src/components/rooms-dropdown/rooms-dropdown.js:48
+msgid "Filter by room"
+msgstr ""
+
 #: events/blocks/event-view-calendar/src/components/event-detail-pop-up/event-detail-pop-up.js:80
 msgid "Activity"
 msgstr ""
