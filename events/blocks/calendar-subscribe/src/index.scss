@@ -24,7 +24,10 @@
                 content: "✓";
                 position: absolute;
                 left: 0;
-                top: 0.05em;
+                top: 0.2em;
+                // Centre the circle on the first line; the extra 0.15em makes
+                // up for text sitting low in its line box.
+                top: calc((1lh - 1.4rem) / 2 + 0.15em);
                 width: 1.4rem;
                 height: 1.4rem;
                 border-radius: 50%;
