@@ -199,3 +199,46 @@ test.describe('iCal feed — concerts filter', () => {
         expect(s).toContain(title('date-public')); // non-concert public date present
     });
 });
+
+test.describe('iCal feed — kind filter (?soort=)', () => {
+    test('?soort=concerten exports only concert-flagged dates', async () => {
+        const s = summaries((await feed('?soort=concerten')).body);
+        expect(s).toContain(title('concert'));
+        expect(s).toContain(t('nc-concert'));
+        expect(s).not.toContain(t('nc-early'));
+        expect(s).not.toContain(title('date-public'));
+    });
+
+    test('?soort=repetities exports only dates that are not a concert', async () => {
+        const s = summaries((await feed('?soort=repetities')).body);
+        expect(s).toContain(title('date-public'));
+        expect(s).toContain(t('nc-early'));
+        expect(s).not.toContain(title('concert'));
+        expect(s).not.toContain(t('nc-concert'));
+    });
+
+    test('kind is AND-combined with the category filter', async () => {
+        const concerts = summaries((await feed('?soort=concerten&categorie=viz-nc')).body);
+        expect(concerts).toEqual([t('nc-concert')]);
+
+        const rehearsals = summaries((await feed('?soort=repetities&categorie=viz-nc')).body);
+        expect(rehearsals).toEqual([t('nc-early')]);
+    });
+
+    test('kind still exports PUBLIC dates only', async () => {
+        // viz-nc-priv holds only a PRIVATE concert.
+        const s = summaries((await feed('?soort=concerten&categorie=viz-nc-priv')).body);
+        expect(s).toEqual([]);
+    });
+
+    test('an unknown kind does not restrict', async () => {
+        const s = summaries((await feed('?soort=onzin')).body);
+        expect(s).toContain(title('concert'));
+        expect(s).toContain(title('date-public'));
+    });
+
+    test('the calendar name reflects the selection', async () => {
+        const { body } = await feed('?soort=concerten&categorie=viz-nc');
+        expect(body).toMatch(/X-WR-CALNAME:.*\(Concerts: VIZ Next-Concert\)/);
+    });
+});

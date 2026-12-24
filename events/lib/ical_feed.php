@@ -17,11 +17,15 @@ if (!defined('ABSPATH')) exit; // Exit if accessed directly
  *   calendar rather than the full agenda.
  * - Filter to concerts with ?concerten=1 (alias: ?concerts=1), matching dates
  *   flagged is_concert. OR-combined with the category filter.
+ * - Filter by kind with ?soort=concerten|repetities (aliases: concerts,
+ *   rehearsals). AND-combined with the rest, so ?soort=repetities&categorie=harmonie
+ *   gives Harmonie's non-concert dates. Used by the calendar-subscribe dialog.
  *
  * URL: /ical
  *      /ical?categorie=harmonie,bigband
  *      /ical?concerten=1
  *      /ical?concerten=1&categorie=harmonie   (concerts OR Harmonie)
+ *      /ical?soort=concerten&categorie=harmonie   (Harmonie's concerts)
  *
  * Building feed at /ical/gebouw?token=<secret>: every upcoming PUBLIC and
  * PRIVATE date in Soli's own building (no external location), with real titles
@@ -76,6 +80,7 @@ function soli_events_maybe_render_ical() {
   }
 
   $category_ids = array();
+  $category_names = array();
   $category_requested = false;
   foreach (explode(',', (string) $requested) as $value) {
     $value = trim($value);
@@ -87,7 +92,8 @@ function soli_events_maybe_render_ical() {
       ? get_term((int) $value, 'category')
       : get_term_by('slug', sanitize_title($value), 'category');
     if ($term && !is_wp_error($term)) {
-      $category_ids[] = (int) $term->term_id;
+      $category_ids[]   = (int) $term->term_id;
+      $category_names[] = $term->name;
     }
   }
 
@@ -100,6 +106,8 @@ function soli_events_maybe_render_ical() {
     $concerts_only = filter_var(wp_unslash($_GET['concerts']), FILTER_VALIDATE_BOOLEAN);
   }
 
+  $kind = soli_events_ical_requested_kind();
+
   // A category filter was requested but nothing resolved, and concerts weren't
   // requested either -> empty calendar (unknown categories are simply dropped;
   // a request of only-unknowns yields nothing). The concerts flag is always a
@@ -107,9 +115,38 @@ function soli_events_maybe_render_ical() {
   $handler = new EventsDatesTableHandler();
   $rows = ($category_requested && !$category_ids && !$concerts_only)
     ? array()
-    : $handler->getPublicFutureDatesForFeed($category_ids, $concerts_only);
+    : $handler->getPublicFutureDatesForFeed($category_ids, $concerts_only, $kind);
 
-  soli_events_output_ical(is_array($rows) ? $rows : array());
+  soli_events_output_ical(is_array($rows) ? $rows : array(), array(
+    'name' => soli_events_ical_calendar_name($kind, $category_names),
+  ));
+}
+
+/** The ?soort= filter as 'concerts', 'rehearsals' or '' (unknown values mean no filter). */
+function soli_events_ical_requested_kind() {
+  $value = isset($_GET['soort']) ? strtolower(sanitize_key(wp_unslash($_GET['soort']))) : '';
+  if (in_array($value, array('concerten', 'concerts'), true)) {
+    return 'concerts';
+  }
+  if (in_array($value, array('repetities', 'rehearsals'), true)) {
+    return 'rehearsals';
+  }
+  return '';
+}
+
+/** Calendar name shown in the subscriber's app, e.g. "Soli - Agenda (Concerten: Harmonie)". */
+function soli_events_ical_calendar_name($kind, array $category_names) {
+  $name  = get_bloginfo('name') . ' - ' . __('Agenda', 'soli-event');
+  $parts = array();
+  if ($kind === 'concerts') {
+    $parts[] = __('Concerts', 'soli-event');
+  } elseif ($kind === 'rehearsals') {
+    $parts[] = __('Rehearsals', 'soli-event');
+  }
+  if ($category_names) {
+    $parts[] = implode(', ', $category_names);
+  }
+  return $parts ? $name . ' (' . implode(': ', $parts) . ')' : $name;
 }
 
 /** Escape a text value per RFC 5545 (backslash, comma, semicolon, newlines). */

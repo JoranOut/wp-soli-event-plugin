@@ -1,34 +1,71 @@
 import "./index.scss"
 import { __ } from '@wordpress/i18n';
-import ServerSideRender from '@wordpress/server-side-render';
 import apiFetch from '@wordpress/api-fetch';
 import { useState, useEffect } from '@wordpress/element';
-import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
-import { PanelBody, TextControl, TextareaControl, FormTokenField, ToggleControl, Spinner } from '@wordpress/components';
+import { InspectorControls, InnerBlocks, useBlockProps, useInnerBlocksProps } from '@wordpress/block-editor';
+import { PanelBody, TextControl, SelectControl, FormTokenField, Spinner, Notice } from '@wordpress/components';
+
+const TRIGGER = '#agenda-abonneren';
+
+// Starting content of a new block: plain core blocks, so editors restyle and rewrite it freely.
+// A block saved before the promo existed keeps its old heading and description.
+const template = ({ heading, description }) => [
+    ['core/group', {
+        tagName: 'section',
+        className: 'soli-cal-subscribe__promo',
+        backgroundColor: 'cream',
+        layout: { type: 'constrained' },
+        style: { spacing: { padding: { top: 'var:preset|spacing|50', bottom: 'var:preset|spacing|50', left: 'var:preset|spacing|40', right: 'var:preset|spacing|40' } } },
+    }, [
+        ['core/columns', { verticalAlignment: 'center' }, [
+            ['core/column', { width: '60%' }, [
+                ['core/paragraph', { className: 'soli-eyebrow', content: __('Never miss a concert again', 'soli-event') }],
+                ['core/heading', { level: 2, content: heading || __('Soli in your own calendar', 'soli-event') }],
+                ['core/paragraph', { content: description || __('Choose what you want to follow: concerts, rehearsals or just your own orchestra. Your calendar app then keeps everything up to date. If a date or time changes, you see it straight away.', 'soli-event') }],
+                ['core/buttons', {}, [
+                    ['core/button', { text: __('Add to my calendar', 'soli-event'), url: TRIGGER }],
+                ]],
+            ]],
+            ['core/column', { width: '40%' }, [
+                ['core/list', { className: 'soli-cal-subscribe__benefits' }, [
+                    ['core/list-item', { content: __('Always the latest dates and times', 'soli-event') }],
+                    ['core/list-item', { content: __('Works with iPhone, Android, Google and Outlook', 'soli-event') }],
+                    ['core/list-item', { content: __('Free, no account needed', 'soli-event') }],
+                    ['core/list-item', { content: __('Set up in three steps', 'soli-event') }],
+                ]],
+            ]],
+        ]],
+    ]],
+];
 
 wp.blocks.registerBlockType("soli/calendar-subscribe", {
     apiVersion: 3,
     title: __("Calendar subscribe", "soli-event"),
-    description: __("Let visitors build an iCal subscribe link for concerts and/or orchestras.", "soli-event"),
+    description: __("Promo section with a button that opens a step-by-step dialog to subscribe to the agenda.", "soli-event"),
     icon: "calendar-alt",
     category: "soli",
     supports: {
-        align: ["wide"],
+        align: ["wide", "full"],
         html: false,
+        spacing: { margin: true },
     },
     attributes: {
         heading: { type: 'string', default: '' },
         description: { type: 'string', default: '' },
+        dialogTitle: { type: 'string', default: '' },
+        defaultKind: { type: 'string', default: '' },
         defaultConcerts: { type: 'boolean', default: false },
         defaultCategories: { type: 'array', default: [], items: { type: 'string' } },
     },
     edit: EditComponent,
-    save: () => null,
+    save: () => <InnerBlocks.Content />,
 })
 
 function EditComponent({ attributes, setAttributes }) {
-    const blockProps = useBlockProps();
-    const { heading, description, defaultConcerts, defaultCategories } = attributes;
+    const blockProps = useBlockProps({ className: 'soli-cal-subscribe' });
+    const innerBlocksProps = useInnerBlocksProps({}, { template: template(attributes) });
+    const { dialogTitle, defaultKind, defaultConcerts, defaultCategories } = attributes;
+    const kind = defaultKind || (defaultConcerts ? 'concerts' : '');
 
     const [categories, setCategories] = useState(null);
 
@@ -59,32 +96,34 @@ function EditComponent({ attributes, setAttributes }) {
     return (
         <div {...blockProps}>
             <InspectorControls>
-                <PanelBody title={__("Content", "soli-event")} initialOpen={true}>
+                <PanelBody title={__("Dialog", "soli-event")} initialOpen={true}>
+                    <Notice status="info" isDismissible={false}>
+                        {__("Every button or link pointing to #agenda-abonneren opens the dialog. Share soli.nl/agenda/#agenda-abonneren to open it straight away.", "soli-event")}
+                    </Notice>
                     <TextControl
-                        label={__("Heading", "soli-event")}
-                        value={heading}
-                        placeholder={__("Subscribe to the agenda", "soli-event")}
-                        onChange={(value) => setAttributes({ heading: value })}
-                    />
-                    <TextareaControl
-                        label={__("Description", "soli-event")}
-                        value={description}
-                        onChange={(value) => setAttributes({ description: value })}
+                        label={__("Dialog title", "soli-event")}
+                        value={dialogTitle}
+                        placeholder={__("Soli in your calendar", "soli-event")}
+                        onChange={(value) => setAttributes({ dialogTitle: value })}
+                        __nextHasNoMarginBottom
                     />
                 </PanelBody>
                 <PanelBody title={__("Default selection", "soli-event")} initialOpen={true}>
                     <p className="soli-cal-subscribe-help">
-                        {__("These options are pre-ticked when a visitor opens the page. They can still change them.", "soli-event")}
+                        {__("These options are pre-selected when a visitor opens the dialog. They can still change them.", "soli-event")}
                     </p>
-                    <ToggleControl
-                        label={__("All concerts", "soli-event")}
-                        checked={!!defaultConcerts}
-                        onChange={(value) => setAttributes({ defaultConcerts: value })}
+                    <SelectControl
+                        label={__("What", "soli-event")}
+                        value={kind}
+                        options={[
+                            { value: '', label: __("Everything", "soli-event") },
+                            { value: 'concerts', label: __("Concerts", "soli-event") },
+                            { value: 'rehearsals', label: __("Rehearsals", "soli-event") },
+                        ]}
+                        onChange={(value) => setAttributes({ defaultKind: value, defaultConcerts: false })}
+                        __nextHasNoMarginBottom
                     />
                     {categories === null && <Spinner />}
-                    {categories !== null && categories.length === 0 && (
-                        <p>{__("No categories are assigned to any published event yet.", "soli-event")}</p>
-                    )}
                     {categories !== null && categories.length > 0 && (
                         <FormTokenField
                             label={__("Orchestras and groups", "soli-event")}
@@ -99,10 +138,10 @@ function EditComponent({ attributes, setAttributes }) {
                 </PanelBody>
             </InspectorControls>
 
-            <ServerSideRender
-                block="soli/calendar-subscribe"
-                attributes={attributes}
-            />
+            <div {...innerBlocksProps} />
+            <p className="soli-cal-subscribe__editor-hint">
+                {__("Subscribe dialog: opens from links to #agenda-abonneren (3 steps: what, which orchestras, how).", "soli-event")}
+            </p>
         </div>
     )
 }

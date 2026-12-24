@@ -2,92 +2,192 @@
 # This file is distributed under the same license as the Soli Event Plugin plugin.
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-24T11:38:27+00:00\n"
 "Project-Id-Version: Soli Event Plugin 1.1.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-soli-event-plugin\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-23T22:31:18+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: soli-event\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: soli-event-plugin.php
+#: soli-event-plugin.php:5
 msgid "Soli Event Plugin"
 msgstr ""
 
 #. Author of the plugin
-#: soli-event-plugin.php
+#: soli-event-plugin.php:7
 msgid "Joran Out"
 msgstr ""
 
-#: events/blocks/calendar-subscribe/index.php:59
-#: events/blocks/calendar-subscribe/src/index.js:66
-msgid "Subscribe to the agenda"
+#: events/blocks/calendar-subscribe/index.php:94
+msgid "Put the agenda in your own calendar"
 msgstr ""
 
-#: events/blocks/calendar-subscribe/index.php:85
-msgid "Copied!"
-msgstr ""
-
-#: events/blocks/calendar-subscribe/index.php:86
-msgid "Select concerts, orchestras or groups…"
-msgstr ""
-
-#: events/blocks/calendar-subscribe/index.php:87
-#: events/blocks/concert-hero/src/index.js:125
-#: events/blocks/event-reservation-popup/src/components/request-card.js:69
-#: events/blocks/event-reservation-popup/src/components/request-card.js:72
-msgid "Remove"
-msgstr ""
-
-#: events/blocks/calendar-subscribe/index.php:88
-#: events/blocks/calendar-subscribe/src/index.js:80
-msgid "All concerts"
+#: events/blocks/calendar-subscribe/index.php:95
+msgid "Choose what you want to follow and your calendar app keeps it up to date for you."
 msgstr ""
 
 #: events/blocks/calendar-subscribe/index.php:103
-msgid "What do you want in your calendar?"
+#: events/blocks/calendar-subscribe/src/index.js:26
+msgid "Add to my calendar"
 msgstr ""
 
-#: events/blocks/calendar-subscribe/index.php:135
-msgid "Search…"
+#: events/blocks/calendar-subscribe/index.php:130
+#: events/lib/ical_feed.php:139
+#: events/lib/ical_feed.php:188
+msgid "Agenda"
+msgstr ""
+
+#: events/blocks/calendar-subscribe/index.php:141
+#: events/blocks/calendar-subscribe/src/index.js:106
+msgid "Soli in your calendar"
+msgstr ""
+
+#: events/blocks/calendar-subscribe/index.php:145
+#: events/blocks/calendar-subscribe/src/index.js:119
+msgid "Everything"
+msgstr ""
+
+#: events/blocks/calendar-subscribe/index.php:145
+msgid "Concerts, rehearsals and other activities"
+msgstr ""
+
+#: events/blocks/calendar-subscribe/index.php:146
+#: events/lib/ical_feed.php:142
+#: events/blocks/calendar-subscribe/src/index.js:120
+msgid "Concerts"
+msgstr ""
+
+#: events/blocks/calendar-subscribe/index.php:146
+msgid "Performances you can come and enjoy"
+msgstr ""
+
+#: events/blocks/calendar-subscribe/index.php:147
+#: events/lib/ical_feed.php:144
+#: events/blocks/calendar-subscribe/src/index.js:121
+msgid "Rehearsals"
+msgstr ""
+
+#: events/blocks/calendar-subscribe/index.php:147
+msgid "For musicians: rehearsals and other activities without a concert"
 msgstr ""
 
 #: events/blocks/calendar-subscribe/index.php:151
-msgid "No matches found."
+msgid "Apple Calendar"
 msgstr ""
 
-#: events/blocks/calendar-subscribe/index.php:160
-msgid "Add to calendar"
+#: events/blocks/calendar-subscribe/index.php:151
+msgid "iPhone, iPad and Mac"
 msgstr ""
 
-#: events/blocks/calendar-subscribe/index.php:164
+#: events/blocks/calendar-subscribe/index.php:152
+msgid "Google Calendar"
+msgstr ""
+
+#: events/blocks/calendar-subscribe/index.php:152
+msgid "Also for Android phones"
+msgstr ""
+
+#: events/blocks/calendar-subscribe/index.php:153
+msgid "Outlook"
+msgstr ""
+
+#: events/blocks/calendar-subscribe/index.php:153
+msgid "Outlook.com and Microsoft 365"
+msgstr ""
+
+#: events/blocks/calendar-subscribe/index.php:154
 #: events/blocks/create-event/src/components/cancel-link-panel/cancel-link-panel.js:89
 msgid "Copy link"
 msgstr ""
 
-#: events/blocks/calendar-subscribe/index.php:167
+#: events/blocks/calendar-subscribe/index.php:154
+msgid "For any other calendar app"
+msgstr ""
+
+#: events/blocks/calendar-subscribe/index.php:155
 msgid "Download .ics"
 msgstr ""
 
-#: events/blocks/calendar-subscribe/index.php:173
-msgid "How do I use this?"
+#: events/blocks/calendar-subscribe/index.php:155
+msgid "One-time file that does not update"
 msgstr ""
 
-#: events/blocks/calendar-subscribe/index.php:175
-msgid "Tick what you want in your calendar: all concerts and/or specific orchestras and groups."
+#: events/blocks/calendar-subscribe/index.php:168
+#: events/blocks/calendar-subscribe/index.php:172
+#, php-format
+msgid "Step %1$s of %2$s"
 msgstr ""
 
-#: events/blocks/calendar-subscribe/index.php:176
-msgid "Click \"Add to calendar\" to subscribe with your calendar app, or copy the link and add it in Google Calendar or Outlook as a calendar \"from URL\"."
+#: events/blocks/calendar-subscribe/index.php:169
+#: events/blocks/calendar-subscribe/index.php:202
+msgid "All orchestras and groups"
 msgstr ""
 
-#: events/blocks/calendar-subscribe/index.php:177
-msgid "Your calendar then stays up to date automatically. \"Download .ics\" gives a one-time snapshot that does not update."
+#: events/blocks/calendar-subscribe/index.php:174
+#: events/blocks/calendar-subscribe/index.php:259
+#: events/blocks/create-event/src/components/admin-notes-editor/admin-notes-editor.js:74
+#: events/blocks/create-event/src/components/notes-editor/notes-editor.js:75
+msgid "Close"
+msgstr ""
+
+#: events/blocks/calendar-subscribe/index.php:181
+msgid "What do you want in your calendar?"
+msgstr ""
+
+#: events/blocks/calendar-subscribe/index.php:198
+msgid "Which orchestras and groups?"
+msgstr ""
+
+#: events/blocks/calendar-subscribe/index.php:199
+msgid "Pick one or more. Pick none and you get all of them."
+msgstr ""
+
+#: events/blocks/calendar-subscribe/index.php:206
+msgid "Search…"
+msgstr ""
+
+#: events/blocks/calendar-subscribe/index.php:207
+msgid "Search orchestras and groups"
+msgstr ""
+
+#: events/blocks/calendar-subscribe/index.php:218
+msgid "No matches found."
+msgstr ""
+
+#: events/blocks/calendar-subscribe/index.php:222
+msgid "How do you want to add it?"
+msgstr ""
+
+#: events/blocks/calendar-subscribe/index.php:223
+msgid "You follow:"
+msgstr ""
+
+#: events/blocks/calendar-subscribe/index.php:230
+msgid "Copied!"
+msgstr ""
+
+#: events/blocks/calendar-subscribe/index.php:248
+msgid "Your personal calendar link"
+msgstr ""
+
+#: events/blocks/calendar-subscribe/index.php:252
+msgid "Done! New dates and changes now appear in your calendar automatically."
+msgstr ""
+
+#: events/blocks/calendar-subscribe/index.php:257
+#: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:285
+msgid "Back"
+msgstr ""
+
+#: events/blocks/calendar-subscribe/index.php:258
+#: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:290
+msgid "Next"
 msgstr ""
 
 #: events/blocks/concert-hero/index.php:28
@@ -112,23 +212,23 @@ msgstr ""
 msgid "No upcoming concert found. Flag an event date as a concert to populate this hero."
 msgstr ""
 
-#: events/blocks/concert-hero/index.php:146
+#: events/blocks/concert-hero/index.php:147
 msgid "Concert programme"
 msgstr ""
 
-#: events/blocks/concert-hero/index.php:151
+#: events/blocks/concert-hero/index.php:152
 msgid "Orchestra"
 msgstr ""
 
-#: events/blocks/concert-hero/index.php:154
+#: events/blocks/concert-hero/index.php:155
 msgid "Start"
 msgstr ""
 
-#: events/blocks/concert-hero/index.php:155
+#: events/blocks/concert-hero/index.php:156
 msgid "hrs"
 msgstr ""
 
-#: events/blocks/concert-hero/index.php:157
+#: events/blocks/concert-hero/index.php:158
 #: events/blocks/event-location-map/index.php:34
 #: events/blocks/event-location-map/index.php:75
 #: events/lib/events_admin_table.php:7
@@ -136,18 +236,18 @@ msgstr ""
 msgid "Location"
 msgstr ""
 
-#: events/blocks/concert-hero/index.php:161
+#: events/blocks/concert-hero/index.php:162
 #: events/lib/locations_admin_page.php:107
 #: events/lib/locations_admin_page.php:126
 #: events/blocks/event-location-map/src/index.js:62
 msgid "Address"
 msgstr ""
 
-#: events/blocks/concert-hero/index.php:166
+#: events/blocks/concert-hero/index.php:167
 msgid "About this concert →"
 msgstr ""
 
-#: events/blocks/concert-hero/index.php:168
+#: events/blocks/concert-hero/index.php:169
 msgid "Full agenda →"
 msgstr ""
 
@@ -337,7 +437,7 @@ msgstr ""
 #: events/blocks/create-event/src/components/rooms-picker/rooms-picker.js:35
 #: events/blocks/event-reservation-popup/src/components/request-card.js:134
 #: events/blocks/event-reservation-popup/src/lib/requests.js:30
-#: events/blocks/event-view-calendar/src/components/rooms-dropdown/rooms-dropdown.js:34
+#: events/blocks/event-view-calendar/src/components/rooms-dropdown/rooms-dropdown.js:38
 msgid "Whole building"
 msgstr ""
 
@@ -563,16 +663,20 @@ msgstr ""
 msgid "This page displays various calendar views for managing your events."
 msgstr ""
 
-#: events/lib/events_endpoints.php:56
+#: events/lib/events_endpoints.php:50
 #: events/lib/location_endpoints.php:69
 msgid "Invalid request arguments."
 msgstr ""
 
-#: events/lib/ical_feed.php:151
-msgid "Agenda"
+#: events/lib/events_endpoints.php:57
+msgid "Invalid event ID."
 msgstr ""
 
-#: events/lib/ical_feed.php:294
+#: events/lib/events_endpoints.php:65
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#: events/lib/ical_feed.php:331
 msgid "Bookings"
 msgstr ""
 
@@ -647,7 +751,7 @@ msgid "No locations yet."
 msgstr ""
 
 #: events/lib/locations_admin_page.php:146
-#: events/blocks/event-view-calendar/src/components/event-detail-pop-up/event-detail-pop-up.js
+#: events/blocks/event-view-calendar/src/components/event-detail-pop-up/event-detail-pop-up.js:100
 msgid "Edit"
 msgstr ""
 
@@ -676,57 +780,58 @@ msgstr ""
 msgid "Migration from The Events Calendar"
 msgstr ""
 
-#: events/lib/plugin_settings_page.php:34
+#: events/lib/plugin_settings_page.php:39
 msgid "Start Migration"
 msgstr ""
 
-#: events/lib/plugin_settings_page.php:49
+#: events/lib/plugin_settings_page.php:62
+#: events/lib/plugin_settings_page.php:112
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: events/lib/plugin_settings_page.php:91
 msgid "Building feed"
 msgstr ""
 
-#: events/lib/plugin_settings_page.php:51
+#: events/lib/plugin_settings_page.php:93
 msgid "New link created. The old link no longer works."
 msgstr ""
 
-#: events/lib/plugin_settings_page.php:53
+#: events/lib/plugin_settings_page.php:95
 msgid "All upcoming public and private dates in the Muziekcentrum, with real titles and booked rooms, for example for the heating system. Anyone with this link can read the schedule, so share it only with systems that need it."
 msgstr ""
 
 #. translators: %s: example query argument
-#: events/lib/plugin_settings_page.php:57
+#: events/lib/plugin_settings_page.php:99
 #, php-format
 msgid "Limit to rooms with %s (comma-separated)."
 msgstr ""
 
-#: events/lib/plugin_settings_page.php:63
+#: events/lib/plugin_settings_page.php:105
 msgid "Create new link"
 msgstr ""
 
-#: events/lib/plugin_settings_page.php:70
-msgid "You are not allowed to do this."
-msgstr ""
-
-#: events/lib/plugin_settings_page.php:83
+#: events/lib/plugin_settings_page.php:125
 #: events/blocks/event-view-calendar/src/index.js:30
-#: events/blocks/event-view-list/src/index.js:32
+#: events/blocks/event-view-list/src/index.js:36
 msgid "Settings"
 msgstr ""
 
-#: events/lib/plugin_settings_page.php:93
+#: events/lib/plugin_settings_page.php:135
 #, php-format
 msgid "Found %1$s events and %2$s venues to migrate."
 msgstr ""
 
-#: events/lib/plugin_settings_page.php:98
+#: events/lib/plugin_settings_page.php:139
 msgid "Continue Migration"
 msgstr ""
 
-#: events/lib/plugin_settings_page.php:114
+#: events/lib/plugin_settings_page.php:153
 #, php-format
 msgid "Migrated event ID %1$s, %2$s to new post ID %3$s (%4$s)"
 msgstr ""
 
-#: events/lib/plugin_settings_page.php:122
+#: events/lib/plugin_settings_page.php:160
 msgid "Migration complete."
 msgstr ""
 
@@ -763,6 +868,11 @@ msgstr ""
 msgid "No Events Found"
 msgstr ""
 
+#: events/lib/post_type.php:73
+#: events/lib/single_event_template.php:38
+msgid "This event is private."
+msgstr ""
+
 #: events/lib/post_type_query.php:123
 msgid "Future Events"
 msgstr ""
@@ -779,52 +889,76 @@ msgstr ""
 msgid "Event detail page: title, content, and the upcoming dates, location map and next concert cards."
 msgstr ""
 
-#: events/lib/single_event_template.php:46
-msgid "This event is private."
-msgstr ""
-
-#: events/lib/single_event_template.php:47
+#: events/lib/single_event_template.php:39
 msgid "Forbidden"
 msgstr ""
 
-#: events/blocks/calendar-subscribe/src/index.js:11
+#: events/blocks/calendar-subscribe/src/index.js:22
+msgid "Never miss a concert again"
+msgstr ""
+
+#: events/blocks/calendar-subscribe/src/index.js:23
+msgid "Soli in your own calendar"
+msgstr ""
+
+#: events/blocks/calendar-subscribe/src/index.js:24
+msgid "Choose what you want to follow: concerts, rehearsals or just your own orchestra. Your calendar app then keeps everything up to date. If a date or time changes, you see it straight away."
+msgstr ""
+
+#: events/blocks/calendar-subscribe/src/index.js:31
+msgid "Always the latest dates and times"
+msgstr ""
+
+#: events/blocks/calendar-subscribe/src/index.js:32
+msgid "Works with iPhone, Android, Google and Outlook"
+msgstr ""
+
+#: events/blocks/calendar-subscribe/src/index.js:33
+msgid "Free, no account needed"
+msgstr ""
+
+#: events/blocks/calendar-subscribe/src/index.js:34
+msgid "Set up in three steps"
+msgstr ""
+
+#: events/blocks/calendar-subscribe/src/index.js:43
 msgid "Calendar subscribe"
 msgstr ""
 
-#: events/blocks/calendar-subscribe/src/index.js:12
-msgid "Let visitors build an iCal subscribe link for concerts and/or orchestras."
+#: events/blocks/calendar-subscribe/src/index.js:44
+msgid "Promo section with a button that opens a step-by-step dialog to subscribe to the agenda."
 msgstr ""
 
-#: events/blocks/calendar-subscribe/src/index.js:62
-#: events/blocks/concert-hero/src/index.js:46
-#: events/blocks/event-dates/src/index.js:38
-#: events/blocks/my-groups/src/index.js:33
-#: events/blocks/next-concert/src/index.js:67
-msgid "Content"
+#: events/blocks/calendar-subscribe/src/index.js:99
+msgid "Dialog"
 msgstr ""
 
-#: events/blocks/calendar-subscribe/src/index.js:64
-msgid "Heading"
+#: events/blocks/calendar-subscribe/src/index.js:101
+msgid "Every button or link pointing to #agenda-abonneren opens the dialog. Share soli.nl/agenda/#agenda-abonneren to open it straight away."
 msgstr ""
 
-#: events/blocks/calendar-subscribe/src/index.js:70
-msgid "Description"
+#: events/blocks/calendar-subscribe/src/index.js:104
+msgid "Dialog title"
 msgstr ""
 
-#: events/blocks/calendar-subscribe/src/index.js:75
+#: events/blocks/calendar-subscribe/src/index.js:111
 msgid "Default selection"
 msgstr ""
 
-#: events/blocks/calendar-subscribe/src/index.js:77
-msgid "These options are pre-ticked when a visitor opens the page. They can still change them."
+#: events/blocks/calendar-subscribe/src/index.js:113
+msgid "These options are pre-selected when a visitor opens the dialog. They can still change them."
 msgstr ""
 
-#: events/blocks/calendar-subscribe/src/index.js:86
-msgid "No categories are assigned to any published event yet."
+#: events/blocks/calendar-subscribe/src/index.js:116
+msgid "What"
 msgstr ""
 
-#: events/blocks/calendar-subscribe/src/index.js:90
+#: events/blocks/calendar-subscribe/src/index.js:129
 msgid "Orchestras and groups"
+msgstr ""
+
+#: events/blocks/calendar-subscribe/src/index.js:143
+msgid "Subscribe dialog: opens from links to #agenda-abonneren (3 steps: what, which orchestras, how)."
 msgstr ""
 
 #: events/blocks/concert-hero/src/index.js:15
@@ -833,6 +967,13 @@ msgstr ""
 
 #: events/blocks/concert-hero/src/index.js:16
 msgid "Hero banner for the next upcoming concert."
+msgstr ""
+
+#: events/blocks/concert-hero/src/index.js:46
+#: events/blocks/event-dates/src/index.js:38
+#: events/blocks/my-groups/src/index.js:33
+#: events/blocks/next-concert/src/index.js:67
+msgid "Content"
 msgstr ""
 
 #: events/blocks/concert-hero/src/index.js:48
@@ -884,6 +1025,12 @@ msgstr ""
 msgid "Select image"
 msgstr ""
 
+#: events/blocks/concert-hero/src/index.js:125
+#: events/blocks/event-reservation-popup/src/components/request-card.js:69
+#: events/blocks/event-reservation-popup/src/components/request-card.js:72
+msgid "Remove"
+msgstr ""
+
 #: events/blocks/create-event/src/components/admin-notes-editor/admin-notes-editor.js:50
 msgid "Admin Notes"
 msgstr ""
@@ -895,11 +1042,6 @@ msgstr ""
 #: events/blocks/create-event/src/components/admin-notes-editor/admin-notes-editor.js:69
 #: events/blocks/create-event/src/components/notes-editor/notes-editor.js:70
 msgid "Too many characters"
-msgstr ""
-
-#: events/blocks/create-event/src/components/admin-notes-editor/admin-notes-editor.js:74
-#: events/blocks/create-event/src/components/notes-editor/notes-editor.js:75
-msgid "Close"
 msgstr ""
 
 #: events/blocks/create-event/src/components/admin-notes-editor/admin-notes-editor.js:100
@@ -948,53 +1090,45 @@ msgstr ""
 msgid "Concert"
 msgstr ""
 
-#: events/blocks/create-event/src/components/date-list/date-list.js:45
-#: events/blocks/create-event/src/components/date-list/date-list.js:46
+#: events/blocks/create-event/src/components/date-list/date-list.js:105
+#: events/blocks/create-event/src/components/date-list/date-list.js:106
 msgid "undo"
 msgstr ""
 
-#: events/blocks/create-event/src/components/date-list/date-list.js:48
-#: events/blocks/create-event/src/components/date-list/date-list.js:49
+#: events/blocks/create-event/src/components/date-list/date-list.js:108
+#: events/blocks/create-event/src/components/date-list/date-list.js:109
 msgid "redo"
 msgstr ""
 
-#: events/blocks/create-event/src/components/date-list/date-list.js:51
-#: events/blocks/create-event/src/components/date-list/date-list.js:52
+#: events/blocks/create-event/src/components/date-list/date-list.js:111
+#: events/blocks/create-event/src/components/date-list/date-list.js:112
 msgid "reset"
 msgstr ""
 
-#: events/blocks/create-event/src/components/date-list/date-list.js:57
+#: events/blocks/create-event/src/components/date-list/date-list.js:120
 msgid "All dates"
 msgstr ""
 
 #. translators: 1: first shown date number, 2: last shown date number, 3: total number of dates
-#: events/blocks/create-event/src/components/date-list/date-list.js
+#: events/blocks/create-event/src/components/date-list/date-list.js:123
 #, js-format
 msgid "Dates %1$d–%2$d of %3$d"
 msgstr ""
 
-#: events/blocks/create-event/src/components/date-list/date-list.js
+#: events/blocks/create-event/src/components/date-list/date-list.js:134
 msgid "Go to date"
 msgstr ""
 
-#: events/blocks/create-event/src/components/date-list/date-list.js
+#: events/blocks/create-event/src/components/date-list/date-list.js:143
 msgid "Upcoming"
 msgstr ""
 
-#: events/blocks/create-event/src/components/date-list/date-list.js
+#: events/blocks/create-event/src/components/date-list/date-list.js:146
 msgid "Show all"
 msgstr ""
 
-#. translators: %d: number of dates not shown
-#: events/blocks/create-event/src/components/date-list/date-list.js
-#, js-format
-msgid "%d hidden"
-msgid_plural "%d hidden"
-msgstr[0] ""
-msgstr[1] ""
-
 #. translators: %d: number of dates that become visible
-#: events/blocks/create-event/src/components/date-list/date-list.js
+#: events/blocks/create-event/src/components/date-list/date-list.js:157
 #, js-format
 msgid "Show %d earlier date"
 msgid_plural "Show %d earlier dates"
@@ -1002,10 +1136,18 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of dates that become visible
-#: events/blocks/create-event/src/components/date-list/date-list.js
+#: events/blocks/create-event/src/components/date-list/date-list.js:181
 #, js-format
 msgid "Show %d later date"
 msgid_plural "Show %d later dates"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of dates not shown
+#: events/blocks/create-event/src/components/date-list/date-list.js:200
+#, js-format
+msgid "%d hidden"
+msgid_plural "%d hidden"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -1018,19 +1160,19 @@ msgstr ""
 msgid "delete"
 msgstr ""
 
-#: events/blocks/create-event/src/components/events-provider/admin-events-provider.js:103
+#: events/blocks/create-event/src/components/events-provider/admin-events-provider.js:113
 msgid "Event data was saved, but could not be reloaded. Reload the page."
 msgstr ""
 
-#: events/blocks/create-event/src/components/events-provider/admin-events-provider.js:192
+#: events/blocks/create-event/src/components/events-provider/admin-events-provider.js:202
 #: events/blocks/create-event/src/components/events-provider/events-provider.js:32
-#: events/blocks/event-view-calendar/src/components/events-provider/events-provider.js:125
-#: events/blocks/event-view-list/src/components/events-provider/events-provider.js:45
+#: events/blocks/event-view-calendar/src/components/events-provider/events-provider.js:126
+#: events/blocks/event-view-list/src/components/events-provider/events-provider.js:46
 #, js-format
 msgid "Error: %s"
 msgstr ""
 
-#: events/blocks/create-event/src/components/events-provider/admin-events-provider.js:195
+#: events/blocks/create-event/src/components/events-provider/admin-events-provider.js:205
 #: events/blocks/create-event/src/components/events-provider/events-provider.js:35
 #: events/blocks/create-event/src/components/location-searcher/location-searcher.js:93
 msgid "Loading…"
@@ -1066,7 +1208,7 @@ msgid "These notes will only be visible in the admin area."
 msgstr ""
 
 #: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:196
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:343
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:344
 msgid "Choose a repeat frequency"
 msgstr ""
 
@@ -1075,47 +1217,47 @@ msgid "Does not repeat"
 msgstr ""
 
 #: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:201
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:363
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:364
 msgid "Weekly"
 msgstr ""
 
 #: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:202
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:365
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:366
 msgid "Every other week"
 msgstr ""
 
 #: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:203
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:367
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:368
 msgid "Monthly"
 msgstr ""
 
 #: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:218
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:92
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:93
 msgid "Until date"
 msgstr ""
 
 #: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:224
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:98
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:99
 msgid "Number"
 msgstr ""
 
 #: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:233
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:417
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:418
 msgid "Repeat until and including:"
 msgstr ""
 
 #: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:251
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:411
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:412
 msgid "weeks"
 msgstr ""
 
 #: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:252
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:411
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:412
 msgid "times every other week"
 msgstr ""
 
 #: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:253
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:411
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:412
 msgid "months"
 msgstr ""
 
@@ -1127,14 +1269,6 @@ msgstr ""
 
 #: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:280
 msgid "Skip"
-msgstr ""
-
-#: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:285
-msgid "Back"
-msgstr ""
-
-#: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:290
-msgid "Next"
 msgstr ""
 
 #: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:295
@@ -1281,51 +1415,51 @@ msgstr ""
 msgid "No location known"
 msgstr ""
 
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:56
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:57
 msgid "Generated dates:"
 msgstr ""
 
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:68
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:69
 msgid "Show all dates"
 msgstr ""
 
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:68
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:69
 msgid "Hide"
 msgstr ""
 
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:168
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:169
 msgid "Enter a frequency, method and date to see a result"
 msgstr ""
 
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:172
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:173
 msgid "End date must be after the start date"
 msgstr ""
 
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:212
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:213
 msgid "Use a larger time span to generate dates. "
 msgstr ""
 
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:236
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:237
 msgid "Repeat"
 msgstr ""
 
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:242
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:243
 msgid "Generate dates"
 msgstr ""
 
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:335
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:336
 msgid "copy notes"
 msgstr ""
 
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:342
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:343
 msgid "Select how the event repeats"
 msgstr ""
 
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:361
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:362
 msgid "Select an option"
 msgstr ""
 
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:452
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:453
 msgid "Use"
 msgstr ""
 
@@ -1675,11 +1809,11 @@ msgstr ""
 msgid "[Your name]"
 msgstr ""
 
-#: events/blocks/event-view-calendar/src/components/calendar-filter/calendar-filter.js:49
+#: events/blocks/event-view-calendar/src/components/calendar-filter/calendar-filter.js:62
 msgid "Concerts only"
 msgstr ""
 
-#: events/blocks/event-view-calendar/src/components/calendar-filter/calendar-filter.js:55
+#: events/blocks/event-view-calendar/src/components/calendar-filter/calendar-filter.js:68
 msgid "Music centre only"
 msgstr ""
 
@@ -1697,20 +1831,20 @@ msgstr ""
 msgid "Filter by orchestra"
 msgstr ""
 
-#: events/blocks/event-view-calendar/src/components/rooms-dropdown/rooms-dropdown.js:48
-msgid "Filter by room"
-msgstr ""
-
 #: events/blocks/event-view-calendar/src/components/event-detail-pop-up/event-detail-pop-up.js:80
 msgid "Activity"
 msgstr ""
 
-#: events/blocks/event-view-calendar/src/components/event-detail-pop-up/event-detail-pop-up.js:94
+#: events/blocks/event-view-calendar/src/components/event-detail-pop-up/event-detail-pop-up.js:96
 msgid "View event →"
 msgstr ""
 
-#: events/blocks/event-view-calendar/src/components/events-provider/events-provider.js:137
+#: events/blocks/event-view-calendar/src/components/events-provider/events-provider.js:138
 msgid "Loading events…"
+msgstr ""
+
+#: events/blocks/event-view-calendar/src/components/rooms-dropdown/rooms-dropdown.js:52
+msgid "Filter by room"
 msgstr ""
 
 #: events/blocks/event-view-calendar/src/index.js:10
@@ -1751,7 +1885,7 @@ msgstr ""
 msgid "%s hrs"
 msgstr ""
 
-#: events/blocks/event-view-list/src/components/events-provider/events-provider.js:53
+#: events/blocks/event-view-list/src/components/events-provider/events-provider.js:54
 #, js-format
 msgid "Loading page %s…"
 msgstr ""
@@ -1780,12 +1914,16 @@ msgstr ""
 msgid "Event View List"
 msgstr ""
 
-#: events/blocks/event-view-list/src/index.js:34
+#: events/blocks/event-view-list/src/index.js:38
 msgid "Events Per Page"
 msgstr ""
 
-#: events/blocks/event-view-list/src/index.js:41
+#: events/blocks/event-view-list/src/index.js:45
 msgid "Show Navigation"
+msgstr ""
+
+#: events/blocks/event-view-list/src/index.js:50
+msgid "Only show concerts"
 msgstr ""
 
 #: events/blocks/my-groups/src/index.js:12

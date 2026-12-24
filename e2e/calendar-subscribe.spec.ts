@@ -1,142 +1,143 @@
 /**
- * calendar-subscribe block. An interactive promo widget: the visitor picks
- * "All concerts" and/or orchestras/groups (categories used by published
- * events) from one searchable multi-select dropdown, and the block builds a
- * live /ical subscribe URL (display + webcal + download). The editor sets
- * which options are pre-ticked on load.
- *
- * The /ical query semantics themselves (concerts / category / OR) are locked
- * authoritatively in ical-feed.spec.ts; this proves the block emits the right
- * URL and keeps it in sync with the selection.
+ * calendar-subscribe block. A promo section of core blocks whose button
+ * (href #agenda-abonneren) opens a three-step dialog: what (everything /
+ * concerts / rehearsals), which orchestras, and how (Apple / Google / Outlook /
+ * copy / download). The /ical query semantics are locked in ical-feed.spec.ts;
+ * this proves the block emits the right URL for the selection.
  */
 import { test, expect } from '@wordpress/e2e-test-utils-playwright';
 import { pageFor } from './fixtures/roles';
+import { title, type CatalogueKey } from './fixtures/catalogue';
 
 async function createSubscribePage(
     { admin, page, editor }: { admin: any; page: any; editor: any },
-    attributes: Record<string, unknown>
+    attributes: Record<string, unknown> = {}
 ): Promise<string> {
     await admin.createNewPost({ postType: 'page', title: `Subscribe ${Math.random().toString(36).slice(2, 8)}` });
     await editor.insertBlock({ name: 'soli/calendar-subscribe', attributes });
     await editor.publishPost();
-    const permalink = await page.evaluate(() =>
-        window.wp.data.select('core/editor').getPermalink()
-    );
-    return permalink;
+    return page.evaluate(() => window.wp.data.select('core/editor').getPermalink());
 }
 
 test.describe('calendar-subscribe block', () => {
-    test('renders the editor default selection as the initial URL', async ({ admin, page, editor, browser }) => {
-        const permalink = await createSubscribePage(
-            { admin, page, editor },
-            { defaultConcerts: true, defaultCategories: ['viz-nc'] }
-        );
+    test('inserts an editable promo of core blocks with a button to the dialog', async ({ admin, page, editor }) => {
+        await admin.createNewPost({ postType: 'page', title: 'Subscribe template' });
+        await editor.insertBlock({ name: 'soli/calendar-subscribe' });
+
+        const inner = await page.evaluate(() => {
+            const block = window.wp.data.select('core/block-editor').getBlocks()[0];
+            const names: string[] = [];
+            const walk = (b: any) => { names.push(b.name); b.innerBlocks.forEach(walk); };
+            block.innerBlocks.forEach(walk);
+            const button = names.includes('core/button')
+                ? (function find(b: any): any {
+                    if (b.name === 'core/button') return b;
+                    for (const c of b.innerBlocks) { const f = find(c); if (f) return f; }
+                    return null;
+                })(block)
+                : null;
+            return { names, url: button?.attributes.url };
+        });
+        expect(inner.names).toEqual(expect.arrayContaining(['core/group', 'core/heading', 'core/paragraph', 'core/button', 'core/list']));
+        expect(inner.url).toBe('#agenda-abonneren');
+    });
+
+    test('walks through the three steps and builds the URL', async ({ admin, page, editor, browser }) => {
+        const permalink = await createSubscribePage({ admin, page, editor });
 
         const { context, page: anon } = await pageFor(browser, 'anonymous');
         await anon.goto(permalink);
 
-        const widget = anon.locator('.soli-cal-subscribe');
-        await expect(widget).toBeVisible();
+        const block = anon.locator('.soli-cal-subscribe');
+        const dialog = block.locator('.soli-cal-subscribe__dialog');
+        await expect(dialog).toBeHidden();
 
-        const url = widget.locator('.soli-cal-subscribe__url');
-        await expect(url).toContainText('categorie=viz-nc');
-        await expect(url).toContainText('concerten=1');
+        await block.getByRole('link', { name: 'Add to my calendar' }).click();
+        await expect(dialog).toBeVisible();
+        await expect(dialog.locator('.soli-cal-subscribe__step-label')).toHaveText('Step 1 of 3');
 
-        // Both defaults show as chips in the dropdown control.
-        await expect(widget.locator('.soli-cal-subscribe__chip[data-kind="concerts"]')).toContainText('All concerts');
-        await expect(widget.locator('.soli-cal-subscribe__chip[data-value="viz-nc"]')).toContainText('VIZ Next-Concert');
+        // Step 1: rehearsals.
+        await dialog.locator('label:has(.soli-cal-subscribe__kind[value="rehearsals"])').click();
+        await dialog.getByRole('button', { name: /Next/ }).click();
 
-        // The how-to explanation is present but collapsed.
-        const help = widget.locator('.soli-cal-subscribe__help');
-        await expect(help.locator('summary')).toBeVisible();
-        await expect(help).not.toHaveAttribute('open');
+        // Step 2: one orchestra; "all" unticks itself and comes back when nothing is left.
+        await expect(dialog.locator('.soli-cal-subscribe__step-label')).toHaveText('Step 2 of 3');
+        const all = dialog.locator('.soli-cal-subscribe__all');
+        await expect(all).toBeChecked();
+        // Only categories under the orkesten parent are offered.
+        await expect(dialog.locator('.soli-cal-subscribe__cat[value="viz-nc"]')).toHaveCount(0);
+        await dialog.locator('.soli-cal-subscribe__cat[value="viz-ork-a"]').check();
+        await expect(all).not.toBeChecked();
+        await dialog.getByRole('button', { name: /Next/ }).click();
+
+        // Step 3: the methods carry the selection.
+        await expect(dialog.locator('.soli-cal-subscribe__step-label')).toHaveText('Step 3 of 3');
+        await expect(dialog.locator('.soli-cal-subscribe__summary-value')).toHaveText('Rehearsals · VIZ Orkest A');
+        const url = dialog.locator('.soli-cal-subscribe__url');
+        await expect(url).toHaveValue(/\/ical\/\?soort=repetities&categorie=viz-ork-a$/);
+        await expect(dialog.locator('[data-method="apple"]')).toHaveAttribute('href', /^webcal:\/\/.*soort=repetities&categorie=viz-ork-a$/);
+        await expect(dialog.locator('[data-method="google"]')).toHaveAttribute('href', /^https:\/\/calendar\.google\.com\/calendar\/render\?cid=webcal%3A%2F%2F/);
+        await expect(dialog.locator('[data-method="outlook"]')).toHaveAttribute('href', /^https:\/\/outlook\.live\.com\/calendar\/0\/addfromweb\?url=http/);
+        await expect(dialog.locator('[data-method="download"]')).toHaveAttribute('href', /soort=repetities&categorie=viz-ork-a$/);
+
+        // Back to step 2, untick the orchestra: "all" returns and the filter drops.
+        await dialog.getByRole('button', { name: /Back/ }).click();
+        await dialog.locator('.soli-cal-subscribe__cat[value="viz-ork-a"]').uncheck();
+        await expect(all).toBeChecked();
+        await dialog.getByRole('button', { name: /Next/ }).click();
+        await expect(url).toHaveValue(/\/ical\/\?soort=repetities$/);
+
+        // The URL the dialog builds is a working feed.
+        const feed = await anon.request.get(await url.inputValue());
+        expect(feed.status()).toBe(200);
+        expect(await feed.text()).toContain('SUMMARY:' + title('ork-a' as CatalogueKey));
+
+        await dialog.getByRole('button', { name: 'Close' }).last().click();
+        await expect(dialog).toBeHidden();
 
         await context.close();
     });
 
-    test('updates the URL, webcal and download links as the selection changes', async ({ admin, page, editor, browser }) => {
+    test('opens from the URL hash with the editor defaults pre-selected', async ({ admin, page, editor, browser }) => {
         const permalink = await createSubscribePage(
             { admin, page, editor },
-            { defaultConcerts: false, defaultCategories: [] }
+            { defaultKind: 'concerts', defaultCategories: ['viz-ork-b'] }
         );
 
         const { context, page: anon } = await pageFor(browser, 'anonymous');
-        await anon.goto(permalink);
+        await anon.goto(permalink + '#agenda-abonneren');
 
-        const widget = anon.locator('.soli-cal-subscribe');
-        const url = widget.locator('.soli-cal-subscribe__url');
-        const add = widget.locator('.soli-cal-subscribe__add');
-        const download = widget.locator('.soli-cal-subscribe__download');
+        const dialog = anon.locator('.soli-cal-subscribe__dialog');
+        await expect(dialog).toBeVisible();
+        await expect(dialog.locator('.soli-cal-subscribe__kind[value="concerts"]')).toBeChecked();
+        await expect(dialog.locator('.soli-cal-subscribe__url')).toHaveValue(/\?soort=concerten&categorie=viz-ork-b$/);
 
-        // Nothing ticked -> the bare feed (whole public agenda).
-        await expect(url).not.toContainText('?');
-        await expect(widget.locator('.soli-cal-subscribe__placeholder')).toBeVisible();
-
-        // Open the dropdown and tick "All concerts" (first option in the list).
-        await widget.locator('.soli-cal-subscribe__control').click();
-        await widget.locator('.soli-cal-subscribe__opt[data-kind="concerts"]').check();
-        await expect(url).toContainText('concerten=1');
-        await expect(add).toHaveAttribute('href', /^webcal:\/\/.*concerten=1/);
-        await expect(download).toHaveAttribute('href', /concerten=1/);
-        await expect(widget.locator('.soli-cal-subscribe__chip[data-kind="concerts"]')).toBeVisible();
-
-        // Add a category -> OR-combined in the query.
-        await widget.locator('.soli-cal-subscribe__opt[data-kind="category"][value="viz-nc2"]').check();
-        await expect(url).toContainText('categorie=viz-nc2');
-        await expect(url).toContainText('concerten=1');
-        await expect(widget.locator('.soli-cal-subscribe__chip[data-value="viz-nc2"]')).toBeVisible();
-
-        // Untick concerts -> only the category remains.
-        await widget.locator('.soli-cal-subscribe__opt[data-kind="concerts"]').uncheck();
-        await expect(url).toContainText('categorie=viz-nc2');
-        await expect(url).not.toContainText('concerten=1');
-        await expect(widget.locator('.soli-cal-subscribe__chip[data-kind="concerts"]')).toHaveCount(0);
+        // Escape closes it and drops the hash, so a reload does not reopen it.
+        await anon.keyboard.press('Escape');
+        await expect(dialog).toBeHidden();
+        await expect.poll(() => new URL(anon.url()).hash).toBe('');
 
         await context.close();
     });
 
-    test('category dropdown is searchable and chips remove selections', async ({ admin, page, editor, browser }) => {
-        const permalink = await createSubscribePage(
-            { admin, page, editor },
-            { defaultConcerts: false, defaultCategories: [] }
-        );
+    test('a block saved before the promo existed still renders a working button', async ({ requestUtils, browser }) => {
+        // Created over REST: opening it in the editor would fill in the promo template.
+        const created = await requestUtils.createPage({
+            title: 'Legacy subscribe',
+            status: 'publish',
+            content: '<!-- wp:soli/calendar-subscribe {"heading":"Old heading","defaultConcerts":true} /-->',
+        });
+        const permalink = created.link;
 
         const { context, page: anon } = await pageFor(browser, 'anonymous');
         await anon.goto(permalink);
 
-        const widget = anon.locator('.soli-cal-subscribe');
-        const url = widget.locator('.soli-cal-subscribe__url');
-        const panel = widget.locator('.soli-cal-subscribe__panel');
-        const options = panel.locator('.soli-cal-subscribe__option:visible');
-
-        // Panel is closed until the control is clicked.
-        await expect(panel).toBeHidden();
-        await widget.locator('.soli-cal-subscribe__control').click();
-        await expect(panel).toBeVisible();
-
-        // Searching narrows the list to matching categories only.
-        const search = widget.locator('.soli-cal-subscribe__search');
-        await search.fill('Next-Concert Two');
-        await expect(options).toHaveCount(1);
-        await options.first().locator('input').check();
-        await expect(url).toContainText('categorie=viz-nc2');
-
-        // A nonsense query shows the empty state.
-        await search.fill('zzz-no-such-category');
-        await expect(options).toHaveCount(0);
-        await expect(widget.locator('.soli-cal-subscribe__no-match')).toBeVisible();
-
-        // Clicking outside closes the panel; the chip stays.
-        await anon.locator('body').click({ position: { x: 5, y: 5 } });
-        await expect(panel).toBeHidden();
-        const chip = widget.locator('.soli-cal-subscribe__chip[data-value="viz-nc2"]');
-        await expect(chip).toBeVisible();
-
-        // Removing the chip unticks the category and updates the URL.
-        await chip.locator('.soli-cal-subscribe__chip-remove').click();
-        await expect(chip).toHaveCount(0);
-        await expect(url).not.toContainText('categorie=');
-        await expect(widget.locator('.soli-cal-subscribe__placeholder')).toBeVisible();
+        const block = anon.locator('.soli-cal-subscribe');
+        await expect(block.locator('.soli-cal-subscribe__heading')).toHaveText('Old heading');
+        await block.getByRole('link', { name: 'Add to my calendar' }).click();
+        const dialog = block.locator('.soli-cal-subscribe__dialog');
+        await expect(dialog).toBeVisible();
+        await expect(dialog.locator('.soli-cal-subscribe__kind[value="concerts"]')).toBeChecked();
 
         await context.close();
     });
