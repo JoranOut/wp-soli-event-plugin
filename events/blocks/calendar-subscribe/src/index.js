@@ -30,7 +30,6 @@ const template = ({ heading, description }) => [
                 ['core/list', { className: 'soli-cal-subscribe__benefits' }, [
                     ['core/list-item', { content: __('Always the latest dates and times', 'soli-event') }],
                     ['core/list-item', { content: __('Works with iPhone, Android, Google and Outlook', 'soli-event') }],
-                    ['core/list-item', { content: __('Free, no account needed', 'soli-event') }],
                     ['core/list-item', { content: __('Set up in three steps', 'soli-event') }],
                 ]],
             ]],

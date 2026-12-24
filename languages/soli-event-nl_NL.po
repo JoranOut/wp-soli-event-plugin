@@ -901,10 +901,6 @@ msgstr "Altijd de actuele datums en tijden"
 msgid "Works with iPhone, Android, Google and Outlook"
 msgstr "Werkt met iPhone, Android, Google en Outlook"
 
-#: events/blocks/calendar-subscribe/src/index.js:33
-msgid "Free, no account needed"
-msgstr "Gratis, zonder account"
-
 #: events/blocks/calendar-subscribe/src/index.js:34
 msgid "Set up in three steps"
 msgstr "In drie stappen geregeld"
