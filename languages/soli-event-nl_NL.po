@@ -2,93 +2,181 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Soli Event Plugin 1.1.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-soli-event-plugin\n"
+"POT-Creation-Date: 2026-12-24T11:38:27+00:00\n"
+"PO-Revision-Date: 2026-07-19T07:56:01+00:00\n"
 "Last-Translator: Soli <info@soli.nl>\n"
 "Language-Team: Dutch <nl@li.org>\n"
+"Language: nl_NL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-23T08:11:26+00:00\n"
-"PO-Revision-Date: 2026-07-19T07:56:01+00:00\n"
-"Language: nl_NL\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: soli-event\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
-#: soli-event-plugin.php
+#: soli-event-plugin.php:5
 msgid "Soli Event Plugin"
 msgstr "Soli Event Plugin"
 
 #. Author of the plugin
-#: soli-event-plugin.php
+#: soli-event-plugin.php:7
 msgid "Joran Out"
 msgstr "Joran Out"
 
-#: events/blocks/calendar-subscribe/index.php:59
-#: events/blocks/calendar-subscribe/src/index.js:66
-msgid "Subscribe to the agenda"
-msgstr "Abonneer op de agenda"
+#: events/blocks/calendar-subscribe/index.php:94
+msgid "Put the agenda in your own calendar"
+msgstr "Zet de agenda in je eigen agenda"
 
-#: events/blocks/calendar-subscribe/index.php:85
-msgid "Copied!"
-msgstr "Gekopieerd!"
-
-#: events/blocks/calendar-subscribe/index.php:86
-msgid "Select concerts, orchestras or groups…"
-msgstr "Kies concerten, orkesten of groepen…"
-
-#: events/blocks/calendar-subscribe/index.php:87
-#: events/blocks/concert-hero/src/index.js:125
-#: events/blocks/event-reservation-popup/src/components/request-card.js:69
-#: events/blocks/event-reservation-popup/src/components/request-card.js:72
-msgid "Remove"
-msgstr "Verwijderen"
-
-#: events/blocks/calendar-subscribe/index.php:88
-#: events/blocks/calendar-subscribe/src/index.js:80
-msgid "All concerts"
-msgstr "Alle concerten"
+#: events/blocks/calendar-subscribe/index.php:95
+msgid "Choose what you want to follow and your calendar app keeps it up to date for you."
+msgstr "Kies wat je wilt volgen en je agenda-app houdt het daarna zelf bij."
 
 #: events/blocks/calendar-subscribe/index.php:103
-msgid "What do you want in your calendar?"
-msgstr "Wat wil je in je agenda?"
+#: events/blocks/calendar-subscribe/src/index.js:26
+msgid "Add to my calendar"
+msgstr "Zet in mijn agenda"
 
-#: events/blocks/calendar-subscribe/index.php:135
-msgid "Search…"
-msgstr "Zoeken…"
+#: events/blocks/calendar-subscribe/index.php:130 events/lib/ical_feed.php:139
+#: events/lib/ical_feed.php:188
+msgid "Agenda"
+msgstr "Agenda"
+
+#: events/blocks/calendar-subscribe/index.php:141
+#: events/blocks/calendar-subscribe/src/index.js:106
+msgid "Soli in your calendar"
+msgstr "Soli in je agenda"
+
+#: events/blocks/calendar-subscribe/index.php:145
+#: events/blocks/calendar-subscribe/src/index.js:119
+msgid "Everything"
+msgstr "Alles"
+
+#: events/blocks/calendar-subscribe/index.php:145
+msgid "Concerts, rehearsals and other activities"
+msgstr "Concerten, repetities en andere activiteiten"
+
+#: events/blocks/calendar-subscribe/index.php:146 events/lib/ical_feed.php:142
+#: events/blocks/calendar-subscribe/src/index.js:120
+msgid "Concerts"
+msgstr "Concerten"
+
+#: events/blocks/calendar-subscribe/index.php:146
+msgid "Performances you can come and enjoy"
+msgstr "Optredens om van te genieten"
 
 #: events/blocks/calendar-subscribe/index.php:151
-msgid "No matches found."
-msgstr "Geen resultaten gevonden."
+msgid "Apple Calendar"
+msgstr "Apple Agenda"
 
-#: events/blocks/calendar-subscribe/index.php:160
-msgid "Add to calendar"
-msgstr "Toevoegen aan agenda"
+#: events/blocks/calendar-subscribe/index.php:151
+msgid "iPhone, iPad and Mac"
+msgstr "iPhone, iPad en Mac"
 
-#: events/blocks/calendar-subscribe/index.php:164
+#: events/blocks/calendar-subscribe/index.php:152
+msgid "Google Calendar"
+msgstr "Google Agenda"
+
+#: events/blocks/calendar-subscribe/index.php:152
+msgid "Also for Android phones"
+msgstr "Ook voor Android-telefoons"
+
+#: events/blocks/calendar-subscribe/index.php:153
+msgid "Outlook"
+msgstr "Outlook"
+
+#: events/blocks/calendar-subscribe/index.php:153
+msgid "Outlook.com and Microsoft 365"
+msgstr "Outlook.com en Microsoft 365"
+
+#: events/blocks/calendar-subscribe/index.php:154
 #: events/blocks/create-event/src/components/cancel-link-panel/cancel-link-panel.js:89
 msgid "Copy link"
 msgstr "Kopieer link"
 
-#: events/blocks/calendar-subscribe/index.php:167
+#: events/blocks/calendar-subscribe/index.php:154
+msgid "For any other calendar app"
+msgstr "Voor elke andere agenda-app"
+
+#: events/blocks/calendar-subscribe/index.php:155
 msgid "Download .ics"
 msgstr "Download .ics"
 
-#: events/blocks/calendar-subscribe/index.php:173
-msgid "How do I use this?"
-msgstr "Hoe gebruik ik dit?"
+#: events/blocks/calendar-subscribe/index.php:155
+msgid "One-time file that does not update"
+msgstr "Eenmalig bestand, werkt niet vanzelf bij"
 
-#: events/blocks/calendar-subscribe/index.php:175
-msgid "Tick what you want in your calendar: all concerts and/or specific orchestras and groups."
-msgstr "Vink aan wat je in je agenda wilt: alle concerten en/of specifieke orkesten en groepen."
+#: events/blocks/calendar-subscribe/index.php:168
+#: events/blocks/calendar-subscribe/index.php:172
+#, php-format
+msgid "Step %1$s of %2$s"
+msgstr "Stap %1$s van %2$s"
 
-#: events/blocks/calendar-subscribe/index.php:176
-msgid "Click \"Add to calendar\" to subscribe with your calendar app, or copy the link and add it in Google Calendar or Outlook as a calendar \"from URL\"."
-msgstr "Klik op \"Toevoegen aan agenda\" om je te abonneren met je agenda-app, of kopieer de link en voeg die in Google Agenda of Outlook toe als agenda \"via URL\"."
+#: events/blocks/calendar-subscribe/index.php:169
+#: events/blocks/calendar-subscribe/index.php:202
+msgid "All orchestras and groups"
+msgstr "Alle orkesten en groepen"
 
-#: events/blocks/calendar-subscribe/index.php:177
-msgid "Your calendar then stays up to date automatically. \"Download .ics\" gives a one-time snapshot that does not update."
-msgstr "Je agenda blijft daarna automatisch up-to-date. \"Download .ics\" geeft een eenmalige momentopname die niet wordt bijgewerkt."
+#: events/blocks/calendar-subscribe/index.php:174
+#: events/blocks/calendar-subscribe/index.php:259
+#: events/blocks/create-event/src/components/admin-notes-editor/admin-notes-editor.js:74
+#: events/blocks/create-event/src/components/notes-editor/notes-editor.js:75
+msgid "Close"
+msgstr "Sluiten"
+
+#: events/blocks/calendar-subscribe/index.php:181
+msgid "What do you want in your calendar?"
+msgstr "Wat wil je in je agenda?"
+
+#: events/blocks/calendar-subscribe/index.php:198
+msgid "Which orchestras and groups?"
+msgstr "Welke orkesten en groepen?"
+
+#: events/blocks/calendar-subscribe/index.php:199
+msgid "Pick one or more. Pick none and you get all of them."
+msgstr "Kies er één of meer. Kies je niets, dan krijg je ze allemaal."
+
+#: events/blocks/calendar-subscribe/index.php:206
+msgid "Search…"
+msgstr "Zoeken…"
+
+#: events/blocks/calendar-subscribe/index.php:207
+msgid "Search orchestras and groups"
+msgstr "Zoek orkesten en groepen"
+
+#: events/blocks/calendar-subscribe/index.php:218
+msgid "No matches found."
+msgstr "Geen resultaten gevonden."
+
+#: events/blocks/calendar-subscribe/index.php:222
+msgid "How do you want to add it?"
+msgstr "Hoe wil je hem toevoegen?"
+
+#: events/blocks/calendar-subscribe/index.php:223
+msgid "You follow:"
+msgstr "Je volgt:"
+
+#: events/blocks/calendar-subscribe/index.php:230
+msgid "Copied!"
+msgstr "Gekopieerd!"
+
+#: events/blocks/calendar-subscribe/index.php:248
+msgid "Your personal calendar link"
+msgstr "Jouw persoonlijke agendalink"
+
+#: events/blocks/calendar-subscribe/index.php:252
+msgid "Done! New dates and changes now appear in your calendar automatically."
+msgstr "Gelukt! Nieuwe datums en wijzigingen verschijnen voortaan vanzelf in je agenda."
+
+#: events/blocks/calendar-subscribe/index.php:257
+#: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:285
+msgid "Back"
+msgstr "Terug"
+
+#: events/blocks/calendar-subscribe/index.php:258
+#: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:290
+msgid "Next"
+msgstr "Volgende"
 
 #: events/blocks/concert-hero/index.php:28
 #: events/blocks/concert-hero/index.php:44
@@ -112,23 +200,23 @@ msgstr "Word lid van Soli"
 msgid "No upcoming concert found. Flag an event date as a concert to populate this hero."
 msgstr "Geen aankomend concert gevonden. Markeer een evenementdatum als concert om deze hero te vullen."
 
-#: events/blocks/concert-hero/index.php:146
+#: events/blocks/concert-hero/index.php:147
 msgid "Concert programme"
 msgstr "Concertprogramma"
 
-#: events/blocks/concert-hero/index.php:151
+#: events/blocks/concert-hero/index.php:152
 msgid "Orchestra"
 msgstr "Orkest"
 
-#: events/blocks/concert-hero/index.php:154
+#: events/blocks/concert-hero/index.php:155
 msgid "Start"
 msgstr "Aanvang"
 
-#: events/blocks/concert-hero/index.php:155
+#: events/blocks/concert-hero/index.php:156
 msgid "hrs"
 msgstr "uur"
 
-#: events/blocks/concert-hero/index.php:157
+#: events/blocks/concert-hero/index.php:158
 #: events/blocks/event-location-map/index.php:34
 #: events/blocks/event-location-map/index.php:75
 #: events/lib/events_admin_table.php:7
@@ -136,20 +224,118 @@ msgstr "uur"
 msgid "Location"
 msgstr "Locatie"
 
-#: events/blocks/concert-hero/index.php:161
+#: events/blocks/concert-hero/index.php:162
 #: events/lib/locations_admin_page.php:107
 #: events/lib/locations_admin_page.php:126
 #: events/blocks/event-location-map/src/index.js:62
 msgid "Address"
 msgstr "Adres"
 
-#: events/blocks/concert-hero/index.php:166
+#: events/blocks/concert-hero/index.php:167
 msgid "About this concert →"
 msgstr "Over dit concert →"
 
-#: events/blocks/concert-hero/index.php:168
+#: events/blocks/concert-hero/index.php:169
 msgid "Full agenda →"
 msgstr "Volledige agenda →"
+
+#: events/blocks/event-cancel-dates/index.php:61
+#: events/blocks/event-cancel-dates/src/index.js:8
+msgid "Open this page through the cancellation link you received from Soli."
+msgstr "Open deze pagina via de annuleringslink die je van Soli hebt gekregen."
+
+#: events/blocks/event-cancel-dates/index.php:66
+#: events/blocks/event-cancel-dates/src/index.js:9
+msgid "This link is not valid (anymore). Ask Soli for a new link."
+msgstr "Deze link is niet (meer) geldig. Vraag Soli om een nieuwe link."
+
+#: events/blocks/event-cancel-dates/index.php:71
+msgid "This event has no dates."
+msgstr "Dit evenement heeft geen data."
+
+#: events/blocks/event-cancel-dates/index.php:99
+msgid "Cancel whole day"
+msgstr "Annuleer hele dag"
+
+#: events/blocks/event-cancel-dates/index.php:100
+msgid "Undo day"
+msgstr "Dag terugzetten"
+
+#. translators: %1$s: a date and time range, e.g. "Tue 12 Aug 19:30–21:00"
+#: events/blocks/event-cancel-dates/index.php:102
+#, php-format
+msgid "Cancel %1$s"
+msgstr "%1$s annuleren"
+
+#. translators: %1$s: a date and time range, e.g. "Tue 12 Aug 19:30–21:00"
+#: events/blocks/event-cancel-dates/index.php:104
+#, php-format
+msgid "Undo cancellation of %1$s"
+msgstr "Annulering van %1$s ongedaan maken"
+
+#: events/blocks/event-cancel-dates/index.php:105
+msgid "Cancelled by Soli"
+msgstr "Geannuleerd door Soli"
+
+#. translators: %1$s: a day, e.g. "Tue 12 Aug"
+#: events/blocks/event-cancel-dates/index.php:107
+#, php-format
+msgid "Cancel all dates on %1$s"
+msgstr "Alle data op %1$s annuleren"
+
+#. translators: %1$s: a day, e.g. "Tue 12 Aug"
+#: events/blocks/event-cancel-dates/index.php:109
+#, php-format
+msgid "Undo all cancellations on %1$s"
+msgstr "Alle annuleringen op %1$s ongedaan maken"
+
+#. translators: 1: number of dates that go ahead, 2: number of dates in the
+#. month, 3: hours, e.g. 7,5
+#: events/blocks/event-cancel-dates/index.php:111
+#, php-format
+msgid "%1$s of %2$s dates go ahead · %3$s hours"
+msgstr "%1$s van %2$s data gaan door · %3$s uur"
+
+#: events/blocks/event-cancel-dates/index.php:112
+msgid "No dates this month."
+msgstr "Geen data deze maand."
+
+#. translators: %1$s: the date, e.g. "Tue 12 Aug 19:30–21:00"
+#: events/blocks/event-cancel-dates/index.php:114
+#, php-format
+msgid "%1$s is cancelled."
+msgstr "%1$s is geannuleerd."
+
+#. translators: %1$s: the date, e.g. "Tue 12 Aug 19:30–21:00"
+#: events/blocks/event-cancel-dates/index.php:116
+#, php-format
+msgid "%1$s goes ahead again."
+msgstr "%1$s gaat weer door."
+
+#. translators: %1$s: a day, e.g. "Tue 12 Aug"
+#: events/blocks/event-cancel-dates/index.php:118
+#, php-format
+msgid "All dates on %1$s are cancelled."
+msgstr "Alle data op %1$s zijn geannuleerd."
+
+#. translators: %1$s: a day, e.g. "Tue 12 Aug"
+#: events/blocks/event-cancel-dates/index.php:120
+#, php-format
+msgid "All dates on %1$s go ahead again."
+msgstr "Alle data op %1$s gaan weer door."
+
+#: events/blocks/event-cancel-dates/index.php:121
+msgid "goes ahead"
+msgstr "gaat door"
+
+#: events/blocks/event-cancel-dates/index.php:122
+msgid "That did not work. Reload the page and try again."
+msgstr "Dat lukte niet. Herlaad de pagina en probeer het opnieuw."
+
+#: events/blocks/event-cancel-dates/index.php:139
+#: events/blocks/event-cancel-dates/src/index.js:7
+msgid "Click a time to cancel it, or cancel a whole day. A cancelled date stays on the list and is not charged. Click it again to undo."
+msgstr "Klik op een tijd om die te annuleren, of annuleer een hele dag. Een geannuleerde datum blijft in de lijst staan en wordt niet in rekening gebracht. Klik er nog een keer op om dat ongedaan te maken."
 
 #: events/blocks/event-dates/index.php:27
 #: events/blocks/event-dates/index.php:40
@@ -185,8 +371,7 @@ msgstr "Het adres van de locatie is niet op de kaart gevonden, dus de kaart blij
 msgid "Get directions"
 msgstr "Routebeschrijving"
 
-#: events/blocks/my-groups/index.php:27
-#: events/blocks/my-groups/index.php:49
+#: events/blocks/my-groups/index.php:27 events/blocks/my-groups/index.php:49
 #: events/blocks/my-groups/src/index.js:20
 msgid "My orchestras"
 msgstr "Mijn orkesten"
@@ -240,7 +425,7 @@ msgstr "Geen aankomend concert gevonden. Markeer een evenementdatum als concert 
 #: events/blocks/create-event/src/components/rooms-picker/rooms-picker.js:35
 #: events/blocks/event-reservation-popup/src/components/request-card.js:134
 #: events/blocks/event-reservation-popup/src/lib/requests.js:30
-#: events/blocks/event-view-calendar/src/components/rooms-dropdown/rooms-dropdown.js:34
+#: events/blocks/event-view-calendar/src/components/rooms-dropdown/rooms-dropdown.js:38
 msgid "Whole building"
 msgstr "Hele gebouw"
 
@@ -248,8 +433,7 @@ msgstr "Hele gebouw"
 msgid "public"
 msgstr "openbaar"
 
-#: events/inc/values.php:52
-#: events/lib/event_visibility.php:49
+#: events/inc/values.php:52 events/lib/event_visibility.php:49
 msgid "private"
 msgstr "besloten"
 
@@ -265,13 +449,23 @@ msgstr "geannuleerd"
 msgid "pending approval"
 msgstr "wacht op goedkeuring"
 
-#: events/lib/category_onderdeel.php:47
-#: events/lib/category_onderdeel.php:58
+#: events/lib/cancel_link.php:181
+msgid "This link is not valid (anymore)."
+msgstr "Deze link is niet (meer) geldig."
+
+#: events/lib/cancel_link.php:190
+msgid "This date does not exist (anymore)."
+msgstr "Deze datum bestaat niet (meer)."
+
+#: events/lib/cancel_link.php:208
+msgid "Soli cancelled this date. Contact Soli to change it."
+msgstr "Soli heeft deze datum geannuleerd. Neem contact op met Soli om dit te wijzigen."
+
+#: events/lib/category_onderdeel.php:47 events/lib/category_onderdeel.php:58
 msgid "Soli administration group ID"
 msgstr "Onderdeel-ID Soli-administratie"
 
-#: events/lib/category_onderdeel.php:49
-#: events/lib/category_onderdeel.php:61
+#: events/lib/category_onderdeel.php:49 events/lib/category_onderdeel.php:61
 msgid "The onderdeel-ID of this orchestra/group in the Soli administration. Links SSO group memberships to this category, e.g. for the \"My orchestras\" block. Leave empty for categories that are not a group."
 msgstr "Het onderdeel-ID van dit orkest/deze groep in de Soli-administratie. Koppelt SSO-groepslidmaatschappen aan deze categorie, bijv. voor het \"Mijn orkesten\"-blok. Laat leeg voor categorieën die geen groep zijn."
 
@@ -292,8 +486,7 @@ msgstr "Je hebt onvoldoende rechten om deze pagina te bekijken."
 msgid "Changes to event dates, aggregated per editing session: consecutive saves by the same user on the same event are combined into one entry until an hour of inactivity passes."
 msgstr "Wijzigingen aan evenementdata, samengevoegd per bewerkingssessie: opeenvolgende opslagacties door dezelfde gebruiker op hetzelfde evenement worden gecombineerd tot één vermelding totdat er een uur van inactiviteit is verstreken."
 
-#: events/lib/events_admin_log_page.php:38
-#: events/lib/post_type.php:7
+#: events/lib/events_admin_log_page.php:38 events/lib/post_type.php:7
 #: events/blocks/create-event/src/components/invoice-button/invoice-button.js:135
 msgid "Event"
 msgstr "Evenement"
@@ -322,6 +515,11 @@ msgstr "Er zijn nog geen wijzigingen vastgelegd."
 msgid "(deleted event)"
 msgstr "(verwijderd evenement)"
 
+#: events/lib/events_admin_log_page.php:55
+#: events/blocks/create-event/src/components/cancel-link-panel/cancel-link-panel.js:56
+msgid "Cancellation link"
+msgstr "Annuleringslink"
+
 #: events/lib/events_admin_log_page.php:59
 msgid "(unknown user)"
 msgstr "(onbekende gebruiker)"
@@ -338,7 +536,8 @@ msgstr "Toegevoegd: %s"
 msgid "Removed: %s"
 msgstr "Verwijderd: %s"
 
-#. translators: 1: date range of the changed event date, 2: list of field changes
+#. translators: 1: date range of the changed event date, 2: list of field
+#. changes
 #: events/lib/events_admin_log_page.php:119
 #, php-format
 msgid "Changed %1$s: %2$s"
@@ -423,10 +622,8 @@ msgstr "Status"
 msgid "Notes"
 msgstr "Notities"
 
-#: events/lib/events_admin_table.php:37
-#: events/lib/events_admin_table.php:46
-#: events/lib/events_admin_table.php:54
-#: events/lib/events_admin_table.php:79
+#: events/lib/events_admin_table.php:37 events/lib/events_admin_table.php:46
+#: events/lib/events_admin_table.php:54 events/lib/events_admin_table.php:79
 #: events/lib/events_admin_table.php:100
 msgid "-"
 msgstr "-"
@@ -449,16 +646,19 @@ msgstr "Kalenderweergave"
 msgid "This page displays various calendar views for managing your events."
 msgstr "Deze pagina toont verschillende kalenderweergaven om je evenementen te beheren."
 
-#: events/lib/events_endpoints.php:56
-#: events/lib/location_endpoints.php:69
+#: events/lib/events_endpoints.php:50 events/lib/location_endpoints.php:69
 msgid "Invalid request arguments."
 msgstr "Ongeldige aanvraagparameters."
 
-#: events/lib/ical_feed.php:151
-msgid "Agenda"
-msgstr "Agenda"
+#: events/lib/events_endpoints.php:57
+msgid "Invalid event ID."
+msgstr "Ongeldig evenement-ID."
 
-#: events/lib/ical_feed.php:294
+#: events/lib/events_endpoints.php:65
+msgid "Sorry, you are not allowed to do that."
+msgstr "Sorry, je hebt geen toestemming om dat te doen."
+
+#: events/lib/ical_feed.php:331
 msgid "Bookings"
 msgstr "Bezetting"
 
@@ -533,7 +733,7 @@ msgid "No locations yet."
 msgstr "Nog geen locaties."
 
 #: events/lib/locations_admin_page.php:146
-#: events/blocks/event-view-calendar/src/components/event-detail-pop-up/event-detail-pop-up.js
+#: events/blocks/event-view-calendar/src/components/event-detail-pop-up/event-detail-pop-up.js:100
 msgid "Edit"
 msgstr "Bewerken"
 
@@ -545,8 +745,7 @@ msgstr "Deze locatie verwijderen?"
 msgid "Delete"
 msgstr "Verwijderen"
 
-#: events/lib/plugin_settings_page.php:7
-#: events/lib/plugin_settings_page.php:8
+#: events/lib/plugin_settings_page.php:7 events/lib/plugin_settings_page.php:8
 msgid "Soli Event Settings"
 msgstr "Soli Evenement-instellingen"
 
@@ -562,62 +761,62 @@ msgstr "Importeren uit TheEventCalendarTool"
 msgid "Migration from The Events Calendar"
 msgstr "Migratie vanuit The Events Calendar"
 
-#: events/lib/plugin_settings_page.php:34
+#: events/lib/plugin_settings_page.php:39
 msgid "Start Migration"
 msgstr "Migratie starten"
 
-#: events/lib/plugin_settings_page.php:49
+#: events/lib/plugin_settings_page.php:62
+#: events/lib/plugin_settings_page.php:112
+msgid "You are not allowed to do this."
+msgstr "Je hebt geen toestemming om dit te doen."
+
+#: events/lib/plugin_settings_page.php:91
 msgid "Building feed"
 msgstr "Agenda voor het gebouw"
 
-#: events/lib/plugin_settings_page.php:51
+#: events/lib/plugin_settings_page.php:93
 msgid "New link created. The old link no longer works."
 msgstr "Nieuwe link gemaakt. De oude link werkt niet meer."
 
-#: events/lib/plugin_settings_page.php:53
+#: events/lib/plugin_settings_page.php:95
 msgid "All upcoming public and private dates in the Muziekcentrum, with real titles and booked rooms, for example for the heating system. Anyone with this link can read the schedule, so share it only with systems that need it."
 msgstr "Alle komende openbare en besloten datums in het Muziekcentrum, met echte titels en geboekte zalen, bijvoorbeeld voor de verwarming. Iedereen met deze link kan de planning lezen, dus deel hem alleen met systemen die hem nodig hebben."
 
 #. translators: %s: example query argument
-#: events/lib/plugin_settings_page.php:57
+#: events/lib/plugin_settings_page.php:99
 #, php-format
 msgid "Limit to rooms with %s (comma-separated)."
 msgstr "Beperk tot zalen met %s (kommagescheiden)."
 
-#: events/lib/plugin_settings_page.php:63
+#: events/lib/plugin_settings_page.php:105
 msgid "Create new link"
 msgstr "Nieuwe link maken"
 
-#: events/lib/plugin_settings_page.php:70
-msgid "You are not allowed to do this."
-msgstr "Je hebt geen toestemming om dit te doen."
-
-#: events/lib/plugin_settings_page.php:83
+#: events/lib/plugin_settings_page.php:125
 #: events/blocks/event-view-calendar/src/index.js:30
-#: events/blocks/event-view-list/src/index.js:32
+#: events/blocks/event-view-list/src/index.js:36
 msgid "Settings"
 msgstr "Instellingen"
 
-#: events/lib/plugin_settings_page.php:93
+#: events/lib/plugin_settings_page.php:135
 #, php-format
 msgid "Found %1$s events and %2$s venues to migrate."
 msgstr "%1$s evenementen en %2$s locaties gevonden om te migreren."
 
-#: events/lib/plugin_settings_page.php:98
+#: events/lib/plugin_settings_page.php:139
 msgid "Continue Migration"
 msgstr "Migratie voortzetten"
 
-#: events/lib/plugin_settings_page.php:114
+#: events/lib/plugin_settings_page.php:153
 #, php-format
 msgid "Migrated event ID %1$s, %2$s to new post ID %3$s (%4$s)"
 msgstr "Evenement-ID %1$s, %2$s gemigreerd naar nieuw bericht-ID %3$s (%4$s)"
 
-#: events/lib/plugin_settings_page.php:122
+#: events/lib/plugin_settings_page.php:160
 msgid "Migration complete."
 msgstr "Migratie voltooid."
 
-#: events/lib/post_type.php:6
-#: events/lib/post_type.php:35
+#: events/lib/post_type.php:6 events/lib/post_type.php:35
 msgid "Events"
 msgstr "Evenementen"
 
@@ -649,6 +848,10 @@ msgstr "Evenementen zoeken"
 msgid "No Events Found"
 msgstr "Geen evenementen gevonden"
 
+#: events/lib/post_type.php:73 events/lib/single_event_template.php:38
+msgid "This event is private."
+msgstr "Dit evenement is privé."
+
 #: events/lib/post_type_query.php:123
 msgid "Future Events"
 msgstr "Toekomstige evenementen"
@@ -665,53 +868,73 @@ msgstr "Enkel evenement"
 msgid "Event detail page: title, content, and the upcoming dates, location map and next concert cards."
 msgstr "Detailpagina van een evenement: titel, inhoud en de kaarten met komende datums, locatie en volgend concert."
 
-#: events/lib/single_event_template.php:46
-msgid "This event is private."
-msgstr "Dit evenement is privé."
-
-#: events/lib/single_event_template.php:47
+#: events/lib/single_event_template.php:39
 msgid "Forbidden"
 msgstr "Geen toegang"
 
-#: events/blocks/calendar-subscribe/src/index.js:11
+#: events/blocks/calendar-subscribe/src/index.js:22
+msgid "Never miss a concert again"
+msgstr "Mis nooit meer een concert"
+
+#: events/blocks/calendar-subscribe/src/index.js:23
+msgid "Soli in your own calendar"
+msgstr "Soli in je eigen agenda"
+
+#: events/blocks/calendar-subscribe/src/index.js:24
+msgid "Choose what you want to follow: everything, only the concerts, or just your own orchestra. Your calendar app then keeps everything up to date. If a date or time changes, you see it straight away."
+msgstr "Kies wat je wilt volgen: alles, alleen de concerten of alleen je eigen orkest. Je agenda-app houdt het daarna zelf bij. Verandert er een datum of tijd? Dan zie je dat meteen."
+
+#: events/blocks/calendar-subscribe/src/index.js:31
+msgid "Always the latest dates and times"
+msgstr "Altijd de actuele datums en tijden"
+
+#: events/blocks/calendar-subscribe/src/index.js:32
+msgid "Works with iPhone, Android, Google and Outlook"
+msgstr "Werkt met iPhone, Android, Google en Outlook"
+
+#: events/blocks/calendar-subscribe/src/index.js:34
+msgid "Set up in three steps"
+msgstr "In drie stappen geregeld"
+
+#: events/blocks/calendar-subscribe/src/index.js:43
 msgid "Calendar subscribe"
 msgstr "Agenda-abonnement"
 
-#: events/blocks/calendar-subscribe/src/index.js:12
-msgid "Let visitors build an iCal subscribe link for concerts and/or orchestras."
-msgstr "Laat bezoekers een iCal-abonnementslink samenstellen voor concerten en/of orkesten."
+#: events/blocks/calendar-subscribe/src/index.js:44
+msgid "Promo section with a button that opens a step-by-step dialog to subscribe to the agenda."
+msgstr "Promosectie met een knop die een stappenvenster opent om je op de agenda te abonneren."
 
-#: events/blocks/calendar-subscribe/src/index.js:62
-#: events/blocks/concert-hero/src/index.js:46
-#: events/blocks/event-dates/src/index.js:38
-#: events/blocks/my-groups/src/index.js:33
-#: events/blocks/next-concert/src/index.js:67
-msgid "Content"
-msgstr "Inhoud"
+#: events/blocks/calendar-subscribe/src/index.js:99
+msgid "Dialog"
+msgstr "Venster"
 
-#: events/blocks/calendar-subscribe/src/index.js:64
-msgid "Heading"
-msgstr "Kop"
+#: events/blocks/calendar-subscribe/src/index.js:101
+msgid "Every button or link pointing to #agenda-abonneren opens the dialog. Share soli.nl/agenda/#agenda-abonneren to open it straight away."
+msgstr "Elke knop of link naar #agenda-abonneren opent het venster. Deel soli.nl/agenda/#agenda-abonneren om het meteen te openen."
 
-#: events/blocks/calendar-subscribe/src/index.js:70
-msgid "Description"
-msgstr "Beschrijving"
+#: events/blocks/calendar-subscribe/src/index.js:104
+msgid "Dialog title"
+msgstr "Titel van het venster"
 
-#: events/blocks/calendar-subscribe/src/index.js:75
+#: events/blocks/calendar-subscribe/src/index.js:111
 msgid "Default selection"
 msgstr "Standaardselectie"
 
-#: events/blocks/calendar-subscribe/src/index.js:77
-msgid "These options are pre-ticked when a visitor opens the page. They can still change them."
-msgstr "Deze opties staan alvast aangevinkt als een bezoeker de pagina opent. Ze kunnen ze nog steeds aanpassen."
+#: events/blocks/calendar-subscribe/src/index.js:113
+msgid "These options are pre-selected when a visitor opens the dialog. They can still change them."
+msgstr "Deze opties staan al gekozen als een bezoeker het venster opent. Die kan ze nog aanpassen."
 
-#: events/blocks/calendar-subscribe/src/index.js:86
-msgid "No categories are assigned to any published event yet."
-msgstr "Er zijn nog geen categorieën aan een gepubliceerd evenement gekoppeld."
+#: events/blocks/calendar-subscribe/src/index.js:116
+msgid "What"
+msgstr "Wat"
 
-#: events/blocks/calendar-subscribe/src/index.js:90
+#: events/blocks/calendar-subscribe/src/index.js:129
 msgid "Orchestras and groups"
 msgstr "Orkesten en groepen"
+
+#: events/blocks/calendar-subscribe/src/index.js:143
+msgid "Subscribe dialog: opens from links to #agenda-abonneren (3 steps: what, which orchestras, how)."
+msgstr "Abonneervenster: opent via links naar #agenda-abonneren (3 stappen: wat, welke orkesten, hoe)."
 
 #: events/blocks/concert-hero/src/index.js:15
 msgid "Concert Hero"
@@ -720,6 +943,13 @@ msgstr "Concert Hero"
 #: events/blocks/concert-hero/src/index.js:16
 msgid "Hero banner for the next upcoming concert."
 msgstr "Hero-banner voor het eerstvolgende concert."
+
+#: events/blocks/concert-hero/src/index.js:46
+#: events/blocks/event-dates/src/index.js:38
+#: events/blocks/my-groups/src/index.js:33
+#: events/blocks/next-concert/src/index.js:67
+msgid "Content"
+msgstr "Inhoud"
 
 #: events/blocks/concert-hero/src/index.js:48
 #: events/blocks/next-concert/src/index.js:69
@@ -770,6 +1000,12 @@ msgstr "Afbeelding vervangen"
 msgid "Select image"
 msgstr "Afbeelding kiezen"
 
+#: events/blocks/concert-hero/src/index.js:125
+#: events/blocks/event-reservation-popup/src/components/request-card.js:69
+#: events/blocks/event-reservation-popup/src/components/request-card.js:72
+msgid "Remove"
+msgstr "Verwijderen"
+
 #: events/blocks/create-event/src/components/admin-notes-editor/admin-notes-editor.js:50
 msgid "Admin Notes"
 msgstr "Beheerdersnotities"
@@ -783,14 +1019,42 @@ msgstr "Deze notities zijn alleen zichtbaar in het beheergedeelte en alleen voor
 msgid "Too many characters"
 msgstr "Te veel tekens"
 
-#: events/blocks/create-event/src/components/admin-notes-editor/admin-notes-editor.js:74
-#: events/blocks/create-event/src/components/notes-editor/notes-editor.js:75
-msgid "Close"
-msgstr "Sluiten"
-
 #: events/blocks/create-event/src/components/admin-notes-editor/admin-notes-editor.js:100
 msgid "Admin notes"
 msgstr "Beheerdersnotities"
+
+#: events/blocks/create-event/src/components/cancel-link-panel/cancel-link-panel.js:48
+msgid "The current link stops working. Continue?"
+msgstr "De huidige link werkt dan niet meer. Doorgaan?"
+
+#: events/blocks/create-event/src/components/cancel-link-panel/cancel-link-panel.js:59
+msgid "Save the event first."
+msgstr "Sla het evenement eerst op."
+
+#: events/blocks/create-event/src/components/cancel-link-panel/cancel-link-panel.js:66
+msgid "Allow cancelling through a link"
+msgstr "Annuleren via een link toestaan"
+
+#: events/blocks/create-event/src/components/cancel-link-panel/cancel-link-panel.js:67
+msgid "Anyone with the link can cancel dates of this event, and undo that, without logging in. Cancelled dates are crossed out on the invoice."
+msgstr "Iedereen met de link kan data van dit evenement annuleren, en dat ongedaan maken, zonder in te loggen. Geannuleerde data worden op de factuur doorgestreept."
+
+#: events/blocks/create-event/src/components/cancel-link-panel/cancel-link-panel.js:74
+msgid "No published page has the \"Cancel event dates\" block yet. Add it to a page; the link appears here."
+msgstr "Nog geen gepubliceerde pagina heeft het blok \"Evenementdata annuleren\". Voeg het toe aan een pagina; de link verschijnt dan hier."
+
+#: events/blocks/create-event/src/components/cancel-link-panel/cancel-link-panel.js:89
+#: events/blocks/event-reservation-popup/src/components/reservation-tool.js:161
+msgid "Copied"
+msgstr "Gekopieerd"
+
+#: events/blocks/create-event/src/components/cancel-link-panel/cancel-link-panel.js:91
+msgid "Open"
+msgstr "Openen"
+
+#: events/blocks/create-event/src/components/cancel-link-panel/cancel-link-panel.js:93
+msgid "Renew link"
+msgstr "Link vernieuwen"
 
 #: events/blocks/create-event/src/components/concert-status-switch/concert-status-switch.js:27
 msgid "Toggle concert status"
@@ -801,66 +1065,63 @@ msgstr "Concertstatus wisselen"
 msgid "Concert"
 msgstr "Concert"
 
-#: events/blocks/create-event/src/components/date-list/date-list.js:45
-#: events/blocks/create-event/src/components/date-list/date-list.js:46
+#: events/blocks/create-event/src/components/date-list/date-list.js:105
+#: events/blocks/create-event/src/components/date-list/date-list.js:106
 msgid "undo"
 msgstr "ongedaan maken"
 
-#: events/blocks/create-event/src/components/date-list/date-list.js:48
-#: events/blocks/create-event/src/components/date-list/date-list.js:49
+#: events/blocks/create-event/src/components/date-list/date-list.js:108
+#: events/blocks/create-event/src/components/date-list/date-list.js:109
 msgid "redo"
 msgstr "opnieuw"
 
-#: events/blocks/create-event/src/components/date-list/date-list.js:51
-#: events/blocks/create-event/src/components/date-list/date-list.js:52
+#: events/blocks/create-event/src/components/date-list/date-list.js:111
+#: events/blocks/create-event/src/components/date-list/date-list.js:112
 msgid "reset"
 msgstr "herstellen"
 
-#: events/blocks/create-event/src/components/date-list/date-list.js:57
+#: events/blocks/create-event/src/components/date-list/date-list.js:120
 msgid "All dates"
 msgstr "Alle data"
 
-#. translators: 1: first shown date number, 2: last shown date number, 3: total number of dates
-#: events/blocks/create-event/src/components/date-list/date-list.js
-#, js-format
+#. translators: 1: first shown date number, 2: last shown date number, 3:
+#. total number of dates
+#: events/blocks/create-event/src/components/date-list/date-list.js:123
 msgid "Dates %1$d–%2$d of %3$d"
 msgstr "Data %1$d–%2$d van %3$d"
 
-#: events/blocks/create-event/src/components/date-list/date-list.js
+#: events/blocks/create-event/src/components/date-list/date-list.js:134
 msgid "Go to date"
 msgstr "Ga naar datum"
 
-#: events/blocks/create-event/src/components/date-list/date-list.js
+#: events/blocks/create-event/src/components/date-list/date-list.js:143
 msgid "Upcoming"
 msgstr "Komende"
 
-#: events/blocks/create-event/src/components/date-list/date-list.js
+#: events/blocks/create-event/src/components/date-list/date-list.js:146
 msgid "Show all"
 msgstr "Toon alles"
 
-#. translators: %d: number of dates not shown
-#: events/blocks/create-event/src/components/date-list/date-list.js
-#, js-format
-msgid "%d hidden"
-msgid_plural "%d hidden"
-msgstr[0] "%d verborgen"
-msgstr[1] "%d verborgen"
-
 #. translators: %d: number of dates that become visible
-#: events/blocks/create-event/src/components/date-list/date-list.js
-#, js-format
+#: events/blocks/create-event/src/components/date-list/date-list.js:157
 msgid "Show %d earlier date"
 msgid_plural "Show %d earlier dates"
 msgstr[0] "Toon %d eerdere datum"
 msgstr[1] "Toon %d eerdere data"
 
 #. translators: %d: number of dates that become visible
-#: events/blocks/create-event/src/components/date-list/date-list.js
-#, js-format
+#: events/blocks/create-event/src/components/date-list/date-list.js:181
 msgid "Show %d later date"
 msgid_plural "Show %d later dates"
 msgstr[0] "Toon %d latere datum"
 msgstr[1] "Toon %d latere data"
+
+#. translators: %d: number of dates not shown
+#: events/blocks/create-event/src/components/date-list/date-list.js:200
+msgid "%d hidden"
+msgid_plural "%d hidden"
+msgstr[0] "%d verborgen"
+msgstr[1] "%d verborgen"
 
 #: events/blocks/create-event/src/components/daterange-picker/daterange-picker.js:125
 msgid "to"
@@ -871,19 +1132,18 @@ msgstr "tot"
 msgid "delete"
 msgstr "verwijderen"
 
-#: events/blocks/create-event/src/components/events-provider/admin-events-provider.js:103
+#: events/blocks/create-event/src/components/events-provider/admin-events-provider.js:113
 msgid "Event data was saved, but could not be reloaded. Reload the page."
 msgstr "Evenementgegevens zijn opgeslagen, maar konden niet opnieuw worden geladen. Herlaad de pagina."
 
-#: events/blocks/create-event/src/components/events-provider/admin-events-provider.js:192
+#: events/blocks/create-event/src/components/events-provider/admin-events-provider.js:202
 #: events/blocks/create-event/src/components/events-provider/events-provider.js:32
-#: events/blocks/event-view-calendar/src/components/events-provider/events-provider.js:125
-#: events/blocks/event-view-list/src/components/events-provider/events-provider.js:45
-#, js-format
+#: events/blocks/event-view-calendar/src/components/events-provider/events-provider.js:126
+#: events/blocks/event-view-list/src/components/events-provider/events-provider.js:46
 msgid "Error: %s"
 msgstr "Fout: %s"
 
-#: events/blocks/create-event/src/components/events-provider/admin-events-provider.js:195
+#: events/blocks/create-event/src/components/events-provider/admin-events-provider.js:205
 #: events/blocks/create-event/src/components/events-provider/events-provider.js:35
 #: events/blocks/create-event/src/components/location-searcher/location-searcher.js:93
 msgid "Loading…"
@@ -919,7 +1179,7 @@ msgid "These notes will only be visible in the admin area."
 msgstr "Deze notities zijn alleen zichtbaar in het beheergedeelte."
 
 #: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:196
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:343
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:344
 msgid "Choose a repeat frequency"
 msgstr "Kies een herhaalfrequentie"
 
@@ -928,67 +1188,58 @@ msgid "Does not repeat"
 msgstr "Wordt niet herhaald"
 
 #: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:201
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:363
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:364
 msgid "Weekly"
 msgstr "Wekelijks"
 
 #: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:202
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:365
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:366
 msgid "Every other week"
 msgstr "Om de week"
 
 #: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:203
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:367
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:368
 msgid "Monthly"
 msgstr "Maandelijks"
 
 #: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:218
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:92
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:93
 msgid "Until date"
 msgstr "Tot datum"
 
 #: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:224
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:98
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:99
 msgid "Number"
 msgstr "Aantal"
 
 #: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:233
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:417
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:418
 msgid "Repeat until and including:"
 msgstr "Herhalen tot en met:"
 
 #: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:251
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:411
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:412
 msgid "weeks"
 msgstr "weken"
 
 #: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:252
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:411
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:412
 msgid "times every other week"
 msgstr "keer om de week"
 
 #: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:253
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:411
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:412
 msgid "months"
 msgstr "maanden"
 
 #. translators: %d is the number of repeated dates that will be added.
 #: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:262
-#, js-format
 msgid "%d extra dates will be added:"
 msgstr "%d extra data worden toegevoegd:"
 
 #: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:280
 msgid "Skip"
 msgstr "Overslaan"
-
-#: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:285
-msgid "Back"
-msgstr "Terug"
-
-#: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:290
-msgid "Next"
-msgstr "Volgende"
 
 #: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:295
 msgid "Finish"
@@ -1030,9 +1281,12 @@ msgstr "Van"
 msgid "Until"
 msgstr "Tot"
 
+#: events/blocks/create-event/src/components/invoice-button/invoice-button.js:236
+msgid "Cancelled"
+msgstr "Geannuleerd"
+
 #. translators: %s: number of hours, e.g. 2,50
 #: events/blocks/create-event/src/components/invoice-button/invoice-button.js:242
-#, js-format
 msgid "%s hours"
 msgstr "%s uur"
 
@@ -1050,7 +1304,6 @@ msgstr "Btw"
 
 #. translators: %d: number of selected dates
 #: events/blocks/create-event/src/components/invoice-button/invoice-button.js:281
-#, js-format
 msgid "%d date selected"
 msgid_plural "%d dates selected"
 msgstr[0] "%d datum geselecteerd"
@@ -1130,57 +1383,90 @@ msgstr "( ! ) Dit evenement heeft al plaatsgevonden"
 msgid "No location known"
 msgstr "Geen locatie bekend"
 
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:56
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:57
 msgid "Generated dates:"
 msgstr "Gegenereerde data:"
 
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:68
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:69
 msgid "Show all dates"
 msgstr "Alle data tonen"
 
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:68
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:69
 msgid "Hide"
 msgstr "Verbergen"
 
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:168
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:169
 msgid "Enter a frequency, method and date to see a result"
 msgstr "Vul een frequentie, methode en datum in om een resultaat te zien"
 
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:172
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:173
 msgid "End date must be after the start date"
 msgstr "Einddatum moet na de startdatum liggen"
 
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:212
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:213
 msgid "Use a larger time span to generate dates. "
 msgstr "Gebruik een grotere tijdspanne om data te genereren. "
 
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:236
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:237
 msgid "Repeat"
 msgstr "Herhalen"
 
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:242
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:243
 msgid "Generate dates"
 msgstr "Data genereren"
 
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:335
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:336
 msgid "copy notes"
 msgstr "notities kopiëren"
 
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:342
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:343
 msgid "Select how the event repeats"
 msgstr "Selecteer hoe het evenement zich herhaalt"
 
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:361
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:362
 msgid "Select an option"
 msgstr "Selecteer een optie"
 
-#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:452
+#: events/blocks/create-event/src/components/time-generator-modal-button/time-generator-modal-button.js:453
 msgid "Use"
 msgstr "Gebruiken"
 
 #: events/blocks/create-event/src/index.js:22
 msgid "Create Event"
 msgstr "Evenement aanmaken"
+
+#: events/blocks/event-cancel-dates/src/index.js:14
+#: events/blocks/event-cancel-dates/src/index.js:54
+msgid "Cancel event dates"
+msgstr "Evenementdata annuleren"
+
+#: events/blocks/event-cancel-dates/src/index.js:15
+msgid "Lets someone without an account cancel dates of one event, through the secret link from that event's sidebar."
+msgstr "Laat iemand zonder account data van één evenement annuleren, via de geheime link uit de zijbalk van dat evenement."
+
+#: events/blocks/event-cancel-dates/src/index.js:56
+msgid "Visitors who open this page through an event's cancellation link see that event's dates per month and can cancel them. Without a valid link the page shows nothing of any event."
+msgstr "Bezoekers die deze pagina openen via de annuleringslink van een evenement zien de data van dat evenement per maand en kunnen ze annuleren. Zonder geldige link toont de pagina niets van een evenement."
+
+#: events/blocks/event-cancel-dates/src/index.js:59
+msgid "Turn the link on in the \"Cancellation link\" panel of an event's sidebar."
+msgstr "Zet de link aan in het paneel \"Annuleringslink\" in de zijbalk van een evenement."
+
+#: events/blocks/event-cancel-dates/src/index.js:61
+msgid "Intro above the calendar"
+msgstr "Intro boven de kalender"
+
+#: events/blocks/event-cancel-dates/src/index.js:62
+msgid "Page opened without a link"
+msgstr "Pagina geopend zonder link"
+
+#: events/blocks/event-cancel-dates/src/index.js:63
+msgid "Link that is not valid (anymore)"
+msgstr "Link die niet (meer) geldig is"
+
+#: events/blocks/event-cancel-dates/src/index.js:65
+msgid "Leave a text empty to use the default, which follows the site language."
+msgstr "Laat een tekst leeg voor de standaardtekst, die de taal van de site volgt."
 
 #: events/blocks/event-dates/src/index.js:10
 msgid "Event Upcoming Dates"
@@ -1233,7 +1519,6 @@ msgstr "Getoond bij datums op de eigen locatie (zalen, geen externe locatie)."
 
 #. translators: %s: list of time ranges
 #: events/blocks/event-reservation-popup/src/components/day-strip.js:129
-#, js-format
 msgid "in use %s"
 msgstr "in gebruik %s"
 
@@ -1250,7 +1535,6 @@ msgid "Choose a day"
 msgstr "Kies een dag"
 
 #: events/blocks/event-reservation-popup/src/components/request-card.js:49
-#, js-format
 msgid "Request %d:"
 msgstr "Aanvraag %d:"
 
@@ -1302,7 +1586,6 @@ msgid "Drag along a room to set the time."
 msgstr "Sleep langs een zaal om de tijd te kiezen."
 
 #: events/blocks/event-reservation-popup/src/components/request-card.js:165
-#, js-format
 msgid "Still to do: %s."
 msgstr "Nog te doen: %s."
 
@@ -1311,13 +1594,17 @@ msgid "Something is already planned at this time:"
 msgstr "Op dit moment staat er al iets gepland:"
 
 #: events/blocks/event-reservation-popup/src/components/request-card.js:177
-#, js-format
 msgid "%1$s: %2$s – %3$s"
 msgstr "%1$s: %2$s – %3$s"
 
 #: events/blocks/event-reservation-popup/src/components/request-card.js:181
 msgid "You can still send the request; we will look for a solution with you."
 msgstr "Je kunt de aanvraag toch versturen; we zoeken samen met je naar een oplossing."
+
+#: events/blocks/event-reservation-popup/src/components/reservation-tool.js:82
+#: events/blocks/event-reservation-popup/src/index.js:10
+msgid "Room reservation"
+msgstr "Zaalreservering"
 
 #: events/blocks/event-reservation-popup/src/components/reservation-tool.js:101
 msgid "Add another day or time"
@@ -1357,7 +1644,6 @@ msgid "Before you send:"
 msgstr "Voordat je verstuurt:"
 
 #: events/blocks/event-reservation-popup/src/components/reservation-tool.js:140
-#, js-format
 msgid "request %1$d: %2$s"
 msgstr "aanvraag %1$d: %2$s"
 
@@ -1365,11 +1651,6 @@ msgstr "aanvraag %1$d: %2$s"
 #: events/blocks/event-reservation-popup/src/components/reservation-tool.js:156
 msgid "Open in e-mail"
 msgstr "Openen in e-mail"
-
-#: events/blocks/create-event/src/components/cancel-link-panel/cancel-link-panel.js:89
-#: events/blocks/event-reservation-popup/src/components/reservation-tool.js:161
-msgid "Copied"
-msgstr "Gekopieerd"
 
 #: events/blocks/event-reservation-popup/src/components/reservation-tool.js:161
 msgid "Copy text"
@@ -1382,11 +1663,6 @@ msgstr "Kopiëren lukte niet. Selecteer de tekst hierboven en kopieer hem zelf."
 #: events/blocks/event-reservation-popup/src/components/reservation-tool.js:167
 msgid "This is a request, not a booking. We will reply by e-mail."
 msgstr "Dit is een aanvraag, geen boeking. We antwoorden per e-mail."
-
-#: events/blocks/event-reservation-popup/src/components/reservation-tool.js:82
-#: events/blocks/event-reservation-popup/src/index.js:10
-msgid "Room reservation"
-msgstr "Zaalreservering"
 
 #: events/blocks/event-reservation-popup/src/index.js:11
 msgid "Lets visitors put together a room request, check availability and send it by e-mail."
@@ -1454,13 +1730,11 @@ msgstr "[dag en tijd nog te kiezen]"
 
 #. translators: 1: long date, 2: start time, 3: end time
 #: events/blocks/event-reservation-popup/src/lib/requests.js:72
-#, js-format
 msgid "%1$s, %2$s – %3$s"
 msgstr "%1$s, %2$s – %3$s"
 
 #. translators: 1: first day, 2: start time, 3: last day, 4: end time
 #: events/blocks/event-reservation-popup/src/lib/requests.js:75
-#, js-format
 msgid "from %1$s %2$s until %3$s %4$s"
 msgstr "van %1$s %2$s tot %3$s %4$s"
 
@@ -1496,25 +1770,43 @@ msgstr "[zalen nog te kiezen]"
 msgid "[Your name]"
 msgstr "[Je naam]"
 
-#: events/blocks/event-view-calendar/src/components/calendar-filter/calendar-filter.js:49
+#: events/blocks/event-view-calendar/src/components/calendar-filter/calendar-filter.js:62
 msgid "Concerts only"
 msgstr "Alleen concerten"
 
-#: events/blocks/event-view-calendar/src/components/calendar-filter/calendar-filter.js:55
+#: events/blocks/event-view-calendar/src/components/calendar-filter/calendar-filter.js:68
 msgid "Music centre only"
 msgstr "Alleen muziekcentrum"
+
+#: events/blocks/event-view-calendar/src/components/category-dropdown/category-dropdown.js:51
+msgid "All orchestras"
+msgstr "Alle orkesten"
+
+#. translators: 1: first selected orchestra, 2: number of other selected
+#. orchestras
+#: events/blocks/event-view-calendar/src/components/category-dropdown/category-dropdown.js:57
+msgid "%1$s +%2$d"
+msgstr "%1$s +%2$d"
+
+#: events/blocks/event-view-calendar/src/components/category-dropdown/category-dropdown.js:69
+msgid "Filter by orchestra"
+msgstr "Filter op orkest"
 
 #: events/blocks/event-view-calendar/src/components/event-detail-pop-up/event-detail-pop-up.js:80
 msgid "Activity"
 msgstr "Activiteit"
 
-#: events/blocks/event-view-calendar/src/components/event-detail-pop-up/event-detail-pop-up.js:94
+#: events/blocks/event-view-calendar/src/components/event-detail-pop-up/event-detail-pop-up.js:96
 msgid "View event →"
 msgstr "Bekijk evenement →"
 
-#: events/blocks/event-view-calendar/src/components/events-provider/events-provider.js:137
+#: events/blocks/event-view-calendar/src/components/events-provider/events-provider.js:138
 msgid "Loading events…"
 msgstr "Evenementen laden…"
+
+#: events/blocks/event-view-calendar/src/components/rooms-dropdown/rooms-dropdown.js:52
+msgid "Filter by room"
+msgstr "Filter op zaal"
 
 #: events/blocks/event-view-calendar/src/index.js:10
 msgid "Event View Calendar"
@@ -1545,13 +1837,15 @@ msgstr "Alleen concerten"
 msgid "Show rooms filter"
 msgstr "Ruimtefilter tonen"
 
+#: events/blocks/event-view-calendar/src/index.js:57
+msgid "Show orchestra filter"
+msgstr "Orkestfilter tonen"
+
 #: events/blocks/event-view-list/src/components/event-list-item/event-list-item.js:29
-#, js-format
 msgid "%s hrs"
 msgstr "%s uur"
 
-#: events/blocks/event-view-list/src/components/events-provider/events-provider.js:53
-#, js-format
+#: events/blocks/event-view-list/src/components/events-provider/events-provider.js:54
 msgid "Loading page %s…"
 msgstr "Pagina %s laden…"
 
@@ -1579,15 +1873,15 @@ msgstr "volgende"
 msgid "Event View List"
 msgstr "Evenementenlijst"
 
-#: events/blocks/event-view-list/src/index.js:34
+#: events/blocks/event-view-list/src/index.js:38
 msgid "Events Per Page"
 msgstr "Evenementen per pagina"
 
-#: events/blocks/event-view-list/src/index.js:41
+#: events/blocks/event-view-list/src/index.js:45
 msgid "Show Navigation"
 msgstr "Navigatie tonen"
 
-#: events/blocks/event-view-list/src/index.js
+#: events/blocks/event-view-list/src/index.js:50
 msgid "Only show concerts"
 msgstr "Alleen concerten tonen"
 
@@ -1638,204 +1932,3 @@ msgstr "Inleidende tekst"
 #: events/blocks/next-concert/src/index.js:79
 msgid "Button"
 msgstr "Knop"
-
-#: events/blocks/event-view-calendar/src/index.js:57
-msgid "Show orchestra filter"
-msgstr "Orkestfilter tonen"
-
-#: events/blocks/event-view-calendar/src/components/category-dropdown/category-dropdown.js:51
-msgid "All orchestras"
-msgstr "Alle orkesten"
-
-#: events/blocks/event-view-calendar/src/components/category-dropdown/category-dropdown.js:69
-msgid "Filter by orchestra"
-msgstr "Filter op orkest"
-
-#: events/blocks/event-view-calendar/src/components/rooms-dropdown/rooms-dropdown.js:48
-msgid "Filter by room"
-msgstr "Filter op zaal"
-
-#. translators: 1: first selected orchestra, 2: number of other selected orchestras
-#: events/blocks/event-view-calendar/src/components/category-dropdown/category-dropdown.js:57
-#, js-format
-msgid "%1$s +%2$d"
-msgstr "%1$s +%2$d"
-
-#: events/blocks/event-cancel-dates/index.php:61
-#: events/blocks/event-cancel-dates/src/index.js:8
-msgid "Open this page through the cancellation link you received from Soli."
-msgstr "Open deze pagina via de annuleringslink die je van Soli hebt gekregen."
-
-#: events/blocks/event-cancel-dates/index.php:66
-#: events/blocks/event-cancel-dates/src/index.js:9
-msgid "This link is not valid (anymore). Ask Soli for a new link."
-msgstr "Deze link is niet (meer) geldig. Vraag Soli om een nieuwe link."
-
-#: events/blocks/event-cancel-dates/index.php:71
-msgid "This event has no dates."
-msgstr "Dit evenement heeft geen data."
-
-#: events/blocks/create-event/src/components/invoice-button/invoice-button.js:236
-msgid "Cancelled"
-msgstr "Geannuleerd"
-
-#: events/blocks/event-cancel-dates/index.php:105
-msgid "Cancelled by Soli"
-msgstr "Geannuleerd door Soli"
-
-#. translators: 1: number of dates that go ahead, 2: number of dates in the month, 3: hours, e.g. 7,5
-#: events/blocks/event-cancel-dates/index.php:111
-#, php-format
-msgid "%1$s of %2$s dates go ahead · %3$s hours"
-msgstr "%1$s van %2$s data gaan door · %3$s uur"
-
-#. translators: %1$s: the date, e.g. "Tue 12 Aug 19:30–21:00"
-#: events/blocks/event-cancel-dates/index.php:114
-#, php-format
-msgid "%1$s is cancelled."
-msgstr "%1$s is geannuleerd."
-
-#. translators: %1$s: the date, e.g. "Tue 12 Aug 19:30–21:00"
-#: events/blocks/event-cancel-dates/index.php:116
-#, php-format
-msgid "%1$s goes ahead again."
-msgstr "%1$s gaat weer door."
-
-#: events/blocks/event-cancel-dates/index.php:122
-msgid "That did not work. Reload the page and try again."
-msgstr "Dat lukte niet. Herlaad de pagina en probeer het opnieuw."
-
-#: events/lib/cancel_link.php:181
-msgid "This link is not valid (anymore)."
-msgstr "Deze link is niet (meer) geldig."
-
-#: events/lib/cancel_link.php:190
-msgid "This date does not exist (anymore)."
-msgstr "Deze datum bestaat niet (meer)."
-
-#: events/lib/cancel_link.php:208
-msgid "Soli cancelled this date. Contact Soli to change it."
-msgstr "Soli heeft deze datum geannuleerd. Neem contact op met Soli om dit te wijzigen."
-
-#: events/lib/events_admin_log_page.php:55
-#: events/blocks/create-event/src/components/cancel-link-panel/cancel-link-panel.js:56
-msgid "Cancellation link"
-msgstr "Annuleringslink"
-
-#: events/blocks/create-event/src/components/cancel-link-panel/cancel-link-panel.js:48
-msgid "The current link stops working. Continue?"
-msgstr "De huidige link werkt dan niet meer. Doorgaan?"
-
-#: events/blocks/create-event/src/components/cancel-link-panel/cancel-link-panel.js:59
-msgid "Save the event first."
-msgstr "Sla het evenement eerst op."
-
-#: events/blocks/create-event/src/components/cancel-link-panel/cancel-link-panel.js:66
-msgid "Allow cancelling through a link"
-msgstr "Annuleren via een link toestaan"
-
-#: events/blocks/create-event/src/components/cancel-link-panel/cancel-link-panel.js:67
-msgid "Anyone with the link can cancel dates of this event, and undo that, without logging in. Cancelled dates are crossed out on the invoice."
-msgstr "Iedereen met de link kan data van dit evenement annuleren, en dat ongedaan maken, zonder in te loggen. Geannuleerde data worden op de factuur doorgestreept."
-
-#: events/blocks/create-event/src/components/cancel-link-panel/cancel-link-panel.js:74
-msgid "No published page has the \"Cancel event dates\" block yet. Add it to a page; the link appears here."
-msgstr "Nog geen gepubliceerde pagina heeft het blok \"Evenementdata annuleren\". Voeg het toe aan een pagina; de link verschijnt dan hier."
-
-#: events/blocks/create-event/src/components/cancel-link-panel/cancel-link-panel.js:91
-msgid "Open"
-msgstr "Openen"
-
-#: events/blocks/create-event/src/components/cancel-link-panel/cancel-link-panel.js:93
-msgid "Renew link"
-msgstr "Link vernieuwen"
-
-#: events/blocks/event-cancel-dates/src/index.js:14
-#: events/blocks/event-cancel-dates/src/index.js:54
-msgid "Cancel event dates"
-msgstr "Evenementdata annuleren"
-
-#: events/blocks/event-cancel-dates/src/index.js:15
-msgid "Lets someone without an account cancel dates of one event, through the secret link from that event's sidebar."
-msgstr "Laat iemand zonder account data van één evenement annuleren, via de geheime link uit de zijbalk van dat evenement."
-
-#: events/blocks/event-cancel-dates/src/index.js:56
-msgid "Visitors who open this page through an event's cancellation link see that event's dates per month and can cancel them. Without a valid link the page shows nothing of any event."
-msgstr "Bezoekers die deze pagina openen via de annuleringslink van een evenement zien de data van dat evenement per maand en kunnen ze annuleren. Zonder geldige link toont de pagina niets van een evenement."
-
-#: events/blocks/event-cancel-dates/index.php:99
-msgid "Cancel whole day"
-msgstr "Annuleer hele dag"
-
-#: events/blocks/event-cancel-dates/index.php:100
-msgid "Undo day"
-msgstr "Dag terugzetten"
-
-#. translators: %1$s: a date and time range, e.g. "Tue 12 Aug 19:30–21:00"
-#: events/blocks/event-cancel-dates/index.php:102
-#, php-format
-msgid "Cancel %1$s"
-msgstr "%1$s annuleren"
-
-#. translators: %1$s: a date and time range, e.g. "Tue 12 Aug 19:30–21:00"
-#: events/blocks/event-cancel-dates/index.php:104
-#, php-format
-msgid "Undo cancellation of %1$s"
-msgstr "Annulering van %1$s ongedaan maken"
-
-#. translators: %1$s: a day, e.g. "Tue 12 Aug"
-#: events/blocks/event-cancel-dates/index.php:107
-#, php-format
-msgid "Cancel all dates on %1$s"
-msgstr "Alle data op %1$s annuleren"
-
-#. translators: %1$s: a day, e.g. "Tue 12 Aug"
-#: events/blocks/event-cancel-dates/index.php:109
-#, php-format
-msgid "Undo all cancellations on %1$s"
-msgstr "Alle annuleringen op %1$s ongedaan maken"
-
-#. translators: %1$s: a day, e.g. "Tue 12 Aug"
-#: events/blocks/event-cancel-dates/index.php:118
-#, php-format
-msgid "All dates on %1$s are cancelled."
-msgstr "Alle data op %1$s zijn geannuleerd."
-
-#. translators: %1$s: a day, e.g. "Tue 12 Aug"
-#: events/blocks/event-cancel-dates/index.php:120
-#, php-format
-msgid "All dates on %1$s go ahead again."
-msgstr "Alle data op %1$s gaan weer door."
-
-#: events/blocks/event-cancel-dates/index.php:139
-#: events/blocks/event-cancel-dates/src/index.js:7
-msgid "Click a time to cancel it, or cancel a whole day. A cancelled date stays on the list and is not charged. Click it again to undo."
-msgstr "Klik op een tijd om die te annuleren, of annuleer een hele dag. Een geannuleerde datum blijft in de lijst staan en wordt niet in rekening gebracht. Klik er nog een keer op om dat ongedaan te maken."
-
-#: events/blocks/event-cancel-dates/index.php:121
-msgid "goes ahead"
-msgstr "gaat door"
-
-#: events/blocks/event-cancel-dates/src/index.js:59
-msgid "Turn the link on in the \"Cancellation link\" panel of an event's sidebar."
-msgstr "Zet de link aan in het paneel \"Annuleringslink\" in de zijbalk van een evenement."
-
-#: events/blocks/event-cancel-dates/index.php:112
-msgid "No dates this month."
-msgstr "Geen data deze maand."
-
-#: events/blocks/event-cancel-dates/src/index.js:61
-msgid "Intro above the calendar"
-msgstr "Intro boven de kalender"
-
-#: events/blocks/event-cancel-dates/src/index.js:62
-msgid "Page opened without a link"
-msgstr "Pagina geopend zonder link"
-
-#: events/blocks/event-cancel-dates/src/index.js:63
-msgid "Link that is not valid (anymore)"
-msgstr "Link die niet (meer) geldig is"
-
-#: events/blocks/event-cancel-dates/src/index.js:65
-msgid "Leave a text empty to use the default, which follows the site language."
-msgstr "Laat een tekst leeg voor de standaardtekst, die de taal van de site volgt."

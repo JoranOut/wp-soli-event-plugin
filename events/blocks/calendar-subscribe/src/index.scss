@@ -1,235 +1,441 @@
+// Takes the soli.nl block theme's presets, with the same values as fallbacks.
 .soli-cal-subscribe {
-    --soli-cal-border: #d8d5cc;
-    --soli-cal-accent: #b8952f;
-    border: 1px solid var(--soli-cal-border);
-    border-radius: 8px;
-    padding: 1.5rem;
-    max-width: 640px;
+    --soli-cal-accent: var(--wp--preset--color--maroon, #7a1f2b);
+    --soli-cal-accent-dark: var(--wp--preset--color--maroon-dark, #5a1620);
+    --soli-cal-gold: var(--wp--preset--color--gold, #c9a24a);
+    --soli-cal-ink: var(--wp--preset--color--ink, #1a1a2e);
+    --soli-cal-muted: var(--wp--preset--color--muted, #5a5a5e);
+    --soli-cal-line: var(--wp--preset--color--line, #e6e2da);
+    --soli-cal-soft: var(--wp--preset--color--cream, #faf6ee);
+    --soli-cal-radius: 14px;
+
+    // Benefits list in the default promo: check marks instead of bullets.
+    .soli-cal-subscribe__benefits {
+        list-style: none;
+        padding-left: 0;
+        display: grid;
+        gap: 0.75rem;
+
+        li {
+            position: relative;
+            padding-left: 2rem;
+
+            &::before {
+                content: "✓";
+                position: absolute;
+                left: 0;
+                top: 0.2em;
+                // Centre the circle on the first line; the extra 0.15em makes
+                // up for text sitting low in its line box.
+                top: calc((1lh - 1.4rem) / 2 + 0.15em);
+                width: 1.4rem;
+                height: 1.4rem;
+                border-radius: 50%;
+                background: var(--soli-cal-gold);
+                color: var(--soli-cal-ink);
+                font-size: 0.8rem;
+                line-height: 1.4rem;
+                text-align: center;
+            }
+        }
+    }
+
+    &__fallback {
+        padding: 1.5rem;
+        border: 1px solid var(--soli-cal-line);
+        border-radius: var(--soli-cal-radius);
+        background: var(--soli-cal-soft);
+    }
 
     &__heading {
         margin: 0 0 0.25rem;
-        font-size: 1.25rem;
     }
 
     &__description {
         margin: 0 0 1rem;
+        color: var(--soli-cal-muted);
+    }
+
+    &__editor-hint {
+        margin: 0.5rem 0 0;
+        padding: 0.4rem 0.75rem;
+        border: 1px dashed var(--soli-cal-line);
+        border-radius: 6px;
+        font-size: 12px;
+        color: var(--soli-cal-muted);
+    }
+
+    // ---- Dialog -----------------------------------------------------------
+
+    &__dialog {
+        box-sizing: border-box;
+        width: min(36rem, calc(100vw - 2rem));
+        max-width: none;
+        max-height: calc(100dvh - 2rem);
+        margin: auto;
+        padding: 0;
+        border: 0;
+        border-radius: 20px;
+        background: #fff;
+        color: var(--soli-cal-ink);
+        box-shadow: 0 24px 64px rgba(26, 26, 46, 0.28);
+
+        &::backdrop {
+            background: rgba(26, 26, 46, 0.55);
+            backdrop-filter: blur(3px);
+        }
+
+        &[open] {
+            animation: soli-cal-subscribe-in 0.22s ease-out;
+        }
+    }
+
+    &__sheet {
+        display: flex;
+        flex-direction: column;
+        max-height: calc(100dvh - 2rem);
+    }
+
+    &__header {
+        position: relative;
+        padding: 1.5rem 1.5rem 1rem;
+        background: var(--soli-cal-accent);
+        color: #fff;
+    }
+
+    &__step-label {
+        margin: 0 0 0.25rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
         opacity: 0.8;
     }
 
-    &__options {
+    &__title {
+        margin: 0 2.5rem 1rem 0;
+        font-size: 1.5rem;
+        line-height: 1.2;
+        color: inherit;
+    }
+
+    &__close {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        width: 2.25rem;
+        height: 2.25rem;
         border: 0;
-        margin: 0 0 1.25rem;
-        padding: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-    }
-
-    &__legend {
-        font-weight: 600;
-        margin-bottom: 0.5rem;
-        padding: 0;
-    }
-
-    &__option {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.15);
+        color: #fff;
+        font-size: 1.5rem;
+        line-height: 1;
         cursor: pointer;
 
-        input {
-            margin: 0;
+        &:hover,
+        &:focus-visible {
+            background: rgba(255, 255, 255, 0.3);
         }
+    }
+
+    &__progress {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.4rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            height: 4px;
+            border-radius: 2px;
+            background: rgba(255, 255, 255, 0.3);
+            transition: background 0.2s;
+
+            &.is-active,
+            &.is-done {
+                background: var(--soli-cal-gold);
+            }
+        }
+    }
+
+    &__step {
+        flex: 1 1 auto;
+        overflow-y: auto;
+        padding: 1.5rem;
 
         &[hidden] {
             display: none;
         }
     }
 
-    // Searchable multi-select dropdown for the categories.
-    &__select {
-        position: relative;
+    &__step-title {
+        margin: 0 0 0.35rem;
+        font-size: 1.15rem;
     }
 
-    &__control {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.5rem;
-        min-height: 2.5rem;
-        padding: 0.35rem 0.75rem;
-        border: 1px solid var(--soli-cal-border);
-        border-radius: 4px;
-        background: #fff;
-        cursor: pointer;
-
-        &:focus-visible {
-            outline: 2px solid var(--soli-cal-accent);
-            outline-offset: 1px;
-        }
-    }
-
-    &__chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.35rem;
-        min-width: 0;
-    }
-
-    &__placeholder {
-        opacity: 0.6;
-    }
-
-    &__chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.3rem;
-        padding: 0.1rem 0.3rem 0.1rem 0.55rem;
-        border-radius: 999px;
-        background: rgba(0, 0, 0, 0.07);
-        font-size: 0.85rem;
-        line-height: 1.4;
-    }
-
-    &__chip-remove {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 1.1rem;
-        height: 1.1rem;
-        padding: 0;
-        border: 0;
-        border-radius: 50%;
-        background: transparent;
-        color: inherit;
+    &__step-intro,
+    &__summary {
+        margin: 0 0 1rem;
+        color: var(--soli-cal-muted);
         font-size: 0.95rem;
-        line-height: 1;
+    }
+
+    // Step 1 radio cards and step 3 method rows share the card look.
+    &__cards,
+    &__methods {
+        display: grid;
+        gap: 0.6rem;
+        margin: 1rem 0 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__card,
+    &__method {
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        width: 100%;
+        padding: 0.9rem 1rem;
+        border: 2px solid var(--soli-cal-line);
+        border-radius: var(--soli-cal-radius);
+        background: #fff;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        text-decoration: none;
         cursor: pointer;
+        transition: border-color 0.15s, background 0.15s, transform 0.15s;
 
         &:hover {
-            background: rgba(0, 0, 0, 0.12);
+            border-color: var(--soli-cal-accent);
+            transform: translateY(-1px);
         }
     }
 
-    &__caret {
-        flex-shrink: 0;
-        width: 0;
-        height: 0;
-        border-left: 5px solid transparent;
-        border-right: 5px solid transparent;
-        border-top: 6px solid currentColor;
-        opacity: 0.6;
+    &__card {
+        input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        &:has(input:checked) {
+            border-color: var(--soli-cal-accent);
+            background: var(--soli-cal-soft);
+
+            .soli-cal-subscribe__icon {
+                background: var(--soli-cal-accent);
+                color: #fff;
+            }
+        }
+
+        &:has(input:focus-visible) {
+            outline: 3px solid var(--soli-cal-gold);
+            outline-offset: 2px;
+        }
     }
 
-    &__panel {
-        position: absolute;
-        top: calc(100% + 4px);
-        left: 0;
-        right: 0;
-        z-index: 20;
-        padding: 0.5rem;
-        border: 1px solid var(--soli-cal-border);
-        border-radius: 4px;
-        background: #fff;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    &__method {
+        &:focus-visible {
+            outline: 3px solid var(--soli-cal-gold);
+            outline-offset: 2px;
+        }
+
+        &.is-copied {
+            border-color: #2e7d32;
+            background: #edf7ee;
+        }
     }
 
-    &__search {
-        width: 100%;
-        box-sizing: border-box;
-        margin-bottom: 0.5rem;
-        padding: 0.4rem 0.6rem;
-        border: 1px solid var(--soli-cal-border);
-        border-radius: 4px;
-        font-size: 0.9rem;
+    &__icon {
+        flex: none;
+        box-sizing: content-box;
+        padding: 0.55rem;
+        border-radius: 12px;
+        background: var(--soli-cal-soft);
+        color: var(--soli-cal-accent);
+        transition: background 0.15s, color 0.15s;
     }
 
-    &__list {
+    &__card-text {
         display: flex;
+        flex: 1 1 auto;
         flex-direction: column;
-        gap: 0.4rem;
-        max-height: 240px;
-        overflow-y: auto;
+        gap: 0.1rem;
+
+        small {
+            color: var(--soli-cal-muted);
+            font-size: 0.85rem;
+        }
     }
 
-    &__no-match {
-        margin: 0;
-        padding: 0.25rem 0.1rem;
-        font-size: 0.85rem;
-        opacity: 0.7;
+    &__arrow {
+        color: var(--soli-cal-accent);
+        font-size: 1.2rem;
     }
 
-    &__result {
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
-    }
-
-    &__url {
-        display: block;
-        overflow-wrap: anywhere;
-        padding: 0.5rem 0.75rem;
-        background: rgba(0, 0, 0, 0.05);
-        border-radius: 4px;
-        font-size: 0.85rem;
-    }
-
-    &__actions {
+    // Step 2 orchestra chips.
+    &__picks {
         display: flex;
         flex-wrap: wrap;
         gap: 0.5rem;
+        margin-top: 0.75rem;
     }
 
-    &__btn {
+    &__pick {
         display: inline-flex;
         align-items: center;
         gap: 0.4rem;
-        padding: 0.5rem 0.9rem;
-        border-radius: 4px;
-        border: 1px solid var(--soli-cal-border);
-        background: #fff;
-        color: inherit;
-        font-size: 0.9rem;
-        line-height: 1.2;
+        padding: 0.45rem 0.9rem;
+        border: 2px solid var(--soli-cal-line);
+        border-radius: 999px;
         cursor: pointer;
-        text-decoration: none;
-    }
+        user-select: none;
+        transition: border-color 0.15s, background 0.15s;
 
-    &__add {
-        background: var(--soli-cal-accent);
-        border-color: var(--soli-cal-accent);
-        color: #fff;
-    }
+        input {
+            accent-color: var(--soli-cal-accent);
+            margin: 0;
+        }
 
-    &__copy.is-copied {
-        border-color: var(--soli-cal-accent);
-        color: var(--soli-cal-accent);
-    }
+        &:hover {
+            border-color: var(--soli-cal-accent);
+        }
 
-    &__help {
-        margin-top: 1.25rem;
-        padding-top: 0.75rem;
-        border-top: 1px solid var(--soli-cal-border);
-        font-size: 0.9rem;
-
-        summary {
-            cursor: pointer;
+        &:has(input:checked) {
+            border-color: var(--soli-cal-accent);
+            background: var(--soli-cal-soft);
             font-weight: 600;
         }
 
-        ol {
-            margin: 0.5rem 0 0;
-            padding-left: 1.25rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.35rem;
-            opacity: 0.85;
+        &[hidden] {
+            display: none;
+        }
+
+        &--all {
+            margin-bottom: 0.25rem;
+        }
+    }
+
+    &__search {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 0.75rem;
+        padding: 0.55rem 0.75rem;
+        border: 1px solid var(--soli-cal-line);
+        border-radius: 8px;
+        font: inherit;
+    }
+
+    &__no-match {
+        margin: 0.75rem 0 0;
+        color: var(--soli-cal-muted);
+    }
+
+    &__url-label {
+        display: block;
+        margin-top: 1.25rem;
+        font-size: 0.85rem;
+        color: var(--soli-cal-muted);
+
+        span {
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+    }
+
+    &__url {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid var(--soli-cal-line);
+        border-radius: 8px;
+        background: var(--soli-cal-soft);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.8rem;
+        color: var(--soli-cal-ink);
+    }
+
+    &__success {
+        margin: 1rem 0 0;
+        padding: 0.75rem 1rem;
+        border-radius: 10px;
+        background: #edf7ee;
+        color: #1e5b22;
+        font-weight: 600;
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    &__footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.75rem;
+        padding: 1rem 1.5rem 1.25rem;
+        border-top: 1px solid var(--soli-cal-line);
+
+        button {
+            padding: 0.7rem 1.4rem;
+            border-radius: 999px;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+
+            &[hidden] {
+                display: none;
+            }
+        }
+    }
+
+    &__back {
+        margin-right: auto;
+        border: 0;
+        background: transparent;
+        color: var(--soli-cal-muted);
+
+        &:hover {
+            color: var(--soli-cal-ink);
+        }
+    }
+
+    &__next,
+    &__done {
+        border: 0;
+        background: var(--soli-cal-accent);
+        color: #fff;
+
+        &:hover,
+        &:focus-visible {
+            background: var(--soli-cal-accent-dark);
         }
     }
 }
 
+@keyframes soli-cal-subscribe-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .soli-cal-subscribe__dialog[open] {
+        animation: none;
+    }
+}
+
 .soli-cal-subscribe-help {
-    font-size: 0.85rem;
-    opacity: 0.75;
-    margin: 0 0 0.75rem;
+    margin-top: 0;
+    color: #757575;
 }

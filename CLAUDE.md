@@ -56,15 +56,26 @@ controller applies the same rule (`rest_prepare_soli_event` in `post_type.php`),
 
 Public calendar export (`events/lib/ical_feed.php`, RFC 5545 VCALENDAR, `text/calendar`). Exports **PUBLIC
 upcoming dates only** — PRIVATE and workflow-state dates are never included (stricter than on-site feeds: an
-export must not leak private events even masked). Filter with `?categorie=<slug|id>` (alias `?category=`),
+export must not leak private events even masked). It also exports **only events in an orchestra category**
+(any category under `orkesten`, via `OrkestenCategories::ids()`), whatever the query asks, so no link gives
+the whole agenda: rentals and other activities without an orchestra stay out, even when PUBLIC. A site
+without an `orkesten` parent gets an empty calendar. Filter with `?categorie=<slug|id>` (alias `?category=`),
 which also accepts a comma-separated list (OR: an event matches if it is in any listed category); unknown
 entries are dropped and a request of only-unknowns returns an empty calendar. Filter to concerts with
 `?concerten=1` (alias `?concerts=1`, matches dates flagged `is_concert`), **OR-combined** with the category
 filter — e.g. `?concerten=1&categorie=harmonie` exports concert dates OR Harmonie dates. The concerts flag is
-always a valid condition, so it never triggers the empty-calendar case. No authenticated/per-user variant.
+always a valid condition, so it never triggers the empty-calendar case. `?soort=concerten`
+(alias `concerts`) narrows to `is_concert = 1` and is **AND-combined** with the rest:
+`?soort=concerten&categorie=harmonie` is Harmonie's concerts. Unknown values are ignored. There is no
+rehearsal filter: no date carries a rehearsal flag, and "not a concert" also covers workshops and meetings. The
+calendar subscribe dialog only emits `soort` + `categorie`; `concerten=1` stays for existing subscriptions.
+`X-WR-CALNAME` names the selection, e.g. `Soli - Agenda (Concerten: Harmonie)`. No authenticated/per-user variant.
 Registered via a rewrite rule (`^ical/?$`), flushed on activation and once per `ICAL_REWRITE_VERSION` bump.
 `/ical` 301-redirects to `/ical/` (WP trailing-slash canonical). Data via
-`EventsDatesTableHandler::getPublicFutureDatesForFeed($category_ids, $concerts_only)`.
+`EventsDatesTableHandler::getPublicFutureDatesForFeed($category_ids, $concerts_only, $kind, $scope_ids)`.
+The seeder tags the visibility catalogue with `viz-ork-feed` so the feed matrix still covers it; the filter
+tests use `viz-ical-a` / `viz-ical-b` / `viz-ical-priv`, and `ical-no-orkest` is a PUBLIC concert outside
+every orchestra that must never appear.
 
 ### Building feed — `/ical/gebouw?token=…`
 
@@ -95,15 +106,28 @@ shows it. A site without an `orkesten` parent renders no dropdown. Spec: `e2e/ca
 
 ### calendar-subscribe block (`soli/calendar-subscribe`)
 
-Interactive promo widget (`events/blocks/calendar-subscribe/`) that builds a live `/ical` subscribe URL. The
-visitor picks **All concerts** and/or **orchestras/groups** (categories used by published events, listed via
-`GET /soli_event/v1/feed-categories` → `EventsDatesTableHandler::getFeedCategories()`) from one searchable
-multi-select dropdown with removable chips (vanilla JS — scales to many categories); the selection is
-OR-combined into the URL (`?categorie=…&concerten=1`) with copy / add-to-calendar (`webcal://`) / download
-actions, plus a collapsed "How do I use this?" `<details>` explainer. The editor sets which options are
-pre-ticked via `defaultConcerts` / `defaultCategories` attributes (categories via a `FormTokenField` in the
-inspector); the front-end (`src/frontend.js`, plain DOM) keeps the URL in sync as the selection changes.
-Nothing ticked → the bare feed (whole public agenda).
+Promo section plus subscribe dialog (`events/blocks/calendar-subscribe/`). The promo is **inner blocks**
+(core group, columns, heading, paragraphs, a benefits list and a button), inserted from a template so editors
+rewrite and restyle it like any other content; `save` stores only `<InnerBlocks.Content />`, PHP renders the
+rest. Any link whose hash is `#agenda-abonneren` on the same page opens the dialog (the template's button
+uses it, and `/agenda/#agenda-abonneren` opens it on load; closing drops the hash). A link inside a block opens
+that block's dialog, any other link the first one on the page.
+
+The dialog (`<dialog>` with `showModal()`, plain DOM in `src/frontend.js`) has three steps:
+
+1. **What:** everything or concerts (`?soort=concerten`, see the iCal section).
+2. **Which orchestras:** categories under `orkesten` used by published events. "All orchestras and
+   groups" and the individual picks exclude each other; nothing picked sends no `categorie`, and the feed's
+   orchestra scope then gives every orchestra's events. A search box appears above 8 options.
+3. **How:** Apple (`webcal://`), Google (`calendar.google.com/calendar/render?cid=<webcal>`), Outlook
+   (`outlook.live.com/calendar/0/addfromweb?url=…&name=…`), copy link, download `.ics`, plus the URL itself.
+
+Attributes: `dialogTitle`, `defaultKind` (`''|concerts`) and `defaultCategories` (slugs) set the
+pre-selection. `heading`, `description` and `defaultConcerts` are legacy: a block saved before the promo
+existed has no inner blocks, so PHP renders a small fallback promo from `heading`/`description` with the
+same `#agenda-abonneren` button, and `defaultConcerts` maps to `defaultKind: concerts`. Opening such a block
+in the editor fills in the template, seeded with the old heading and description. Spec:
+`e2e/calendar-subscribe.spec.ts`.
 
 ### event-location-map block (`soli/event-location-map`)
 
