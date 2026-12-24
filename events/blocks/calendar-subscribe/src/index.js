@@ -18,7 +18,7 @@ const template = ({ heading, description }) => [
         style: { spacing: { padding: { top: 'var:preset|spacing|50', bottom: 'var:preset|spacing|50', left: 'var:preset|spacing|40', right: 'var:preset|spacing|40' } } },
     }, [
         ['core/columns', { verticalAlignment: 'center' }, [
-            ['core/column', { width: '60%' }, [
+            ['core/column', { verticalAlignment: 'center', width: '60%' }, [
                 ['core/paragraph', { className: 'soli-eyebrow', content: __('Never miss a concert again', 'soli-event') }],
                 ['core/heading', { level: 2, content: heading || __('Soli in your own calendar', 'soli-event') }],
                 ['core/paragraph', { content: description || __('Choose what you want to follow: concerts, rehearsals or just your own orchestra. Your calendar app then keeps everything up to date. If a date or time changes, you see it straight away.', 'soli-event') }],
@@ -26,7 +26,7 @@ const template = ({ heading, description }) => [
                     ['core/button', { text: __('Add to my calendar', 'soli-event'), url: TRIGGER }],
                 ]],
             ]],
-            ['core/column', { width: '40%' }, [
+            ['core/column', { verticalAlignment: 'center', width: '40%' }, [
                 ['core/list', { className: 'soli-cal-subscribe__benefits' }, [
                     ['core/list-item', { content: __('Always the latest dates and times', 'soli-event') }],
                     ['core/list-item', { content: __('Works with iPhone, Android, Google and Outlook', 'soli-event') }],
