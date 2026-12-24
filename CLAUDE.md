@@ -61,9 +61,10 @@ which also accepts a comma-separated list (OR: an event matches if it is in any 
 entries are dropped and a request of only-unknowns returns an empty calendar. Filter to concerts with
 `?concerten=1` (alias `?concerts=1`, matches dates flagged `is_concert`), **OR-combined** with the category
 filter — e.g. `?concerten=1&categorie=harmonie` exports concert dates OR Harmonie dates. The concerts flag is
-always a valid condition, so it never triggers the empty-calendar case. `?soort=concerten|repetities`
-(aliases `concerts` / `rehearsals`) narrows to `is_concert = 1` / `0` and is **AND-combined** with the rest:
-`?soort=repetities&categorie=harmonie` is Harmonie's non-concert dates. Unknown values are ignored. The
+always a valid condition, so it never triggers the empty-calendar case. `?soort=concerten`
+(alias `concerts`) narrows to `is_concert = 1` and is **AND-combined** with the rest:
+`?soort=concerten&categorie=harmonie` is Harmonie's concerts. Unknown values are ignored. There is no
+rehearsal filter: no date carries a rehearsal flag, and "not a concert" also covers workshops and meetings. The
 calendar subscribe dialog only emits `soort` + `categorie`; `concerten=1` stays for existing subscriptions.
 `X-WR-CALNAME` names the selection, e.g. `Soli - Agenda (Concerten: Harmonie)`. No authenticated/per-user variant.
 Registered via a rewrite rule (`^ical/?$`), flushed on activation and once per `ICAL_REWRITE_VERSION` bump.
@@ -108,14 +109,14 @@ that block's dialog, any other link the first one on the page.
 
 The dialog (`<dialog>` with `showModal()`, plain DOM in `src/frontend.js`) has three steps:
 
-1. **What:** everything, concerts or rehearsals (`?soort=concerten|repetities`, see the iCal section).
+1. **What:** everything or concerts (`?soort=concerten`, see the iCal section).
 2. **Which orchestras:** categories used by published events, limited to children of the `orkesten`
    parent when that leaves any (all event categories otherwise). "All orchestras and groups" and the
    individual picks exclude each other; nothing picked means all. A search box appears above 8 options.
 3. **How:** Apple (`webcal://`), Google (`calendar.google.com/calendar/render?cid=<webcal>`), Outlook
    (`outlook.live.com/calendar/0/addfromweb?url=…&name=…`), copy link, download `.ics`, plus the URL itself.
 
-Attributes: `dialogTitle`, `defaultKind` (`''|concerts|rehearsals`) and `defaultCategories` (slugs) set the
+Attributes: `dialogTitle`, `defaultKind` (`''|concerts`) and `defaultCategories` (slugs) set the
 pre-selection. `heading`, `description` and `defaultConcerts` are legacy: a block saved before the promo
 existed has no inner blocks, so PHP renders a small fallback promo from `heading`/`description` with the
 same `#agenda-abonneren` button, and `defaultConcerts` maps to `defaultKind: concerts`. Opening such a block

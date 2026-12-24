@@ -209,20 +209,10 @@ test.describe('iCal feed — kind filter (?soort=)', () => {
         expect(s).not.toContain(title('date-public'));
     });
 
-    test('?soort=repetities exports only dates that are not a concert', async () => {
-        const s = summaries((await feed('?soort=repetities')).body);
-        expect(s).toContain(title('date-public'));
-        expect(s).toContain(t('nc-early'));
-        expect(s).not.toContain(title('concert'));
-        expect(s).not.toContain(t('nc-concert'));
-    });
-
     test('kind is AND-combined with the category filter', async () => {
+        // viz-nc holds a concert and an earlier non-concert date.
         const concerts = summaries((await feed('?soort=concerten&categorie=viz-nc')).body);
         expect(concerts).toEqual([t('nc-concert')]);
-
-        const rehearsals = summaries((await feed('?soort=repetities&categorie=viz-nc')).body);
-        expect(rehearsals).toEqual([t('nc-early')]);
     });
 
     test('kind still exports PUBLIC dates only', async () => {
@@ -232,7 +222,7 @@ test.describe('iCal feed — kind filter (?soort=)', () => {
     });
 
     test('an unknown kind does not restrict', async () => {
-        const s = summaries((await feed('?soort=onzin')).body);
+        const s = summaries((await feed('?soort=repetities')).body);
         expect(s).toContain(title('concert'));
         expect(s).toContain(title('date-public'));
     });

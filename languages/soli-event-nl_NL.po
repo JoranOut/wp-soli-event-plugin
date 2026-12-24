@@ -65,15 +65,6 @@ msgstr "Concerten"
 msgid "Performances you can come and enjoy"
 msgstr "Optredens om van te genieten"
 
-#: events/blocks/calendar-subscribe/index.php:147 events/lib/ical_feed.php:144
-#: events/blocks/calendar-subscribe/src/index.js:121
-msgid "Rehearsals"
-msgstr "Repetities"
-
-#: events/blocks/calendar-subscribe/index.php:147
-msgid "For musicians: rehearsals and other activities without a concert"
-msgstr "Voor muzikanten: repetities en andere activiteiten zonder concert"
-
 #: events/blocks/calendar-subscribe/index.php:151
 msgid "Apple Calendar"
 msgstr "Apple Agenda"
@@ -890,8 +881,8 @@ msgid "Soli in your own calendar"
 msgstr "Soli in je eigen agenda"
 
 #: events/blocks/calendar-subscribe/src/index.js:24
-msgid "Choose what you want to follow: concerts, rehearsals or just your own orchestra. Your calendar app then keeps everything up to date. If a date or time changes, you see it straight away."
-msgstr "Kies wat je wilt volgen: concerten, repetities of alleen je eigen orkest. Je agenda-app houdt daarna alles zelf bij. Verandert er een datum of tijd? Dan zie je dat meteen."
+msgid "Choose what you want to follow: everything, only the concerts, or just your own orchestra. Your calendar app then keeps everything up to date. If a date or time changes, you see it straight away."
+msgstr "Kies wat je wilt volgen: alles, alleen de concerten of alleen je eigen orkest. Je agenda-app houdt het daarna zelf bij. Verandert er een datum of tijd? Dan zie je dat meteen."
 
 #: events/blocks/calendar-subscribe/src/index.js:31
 msgid "Always the latest dates and times"

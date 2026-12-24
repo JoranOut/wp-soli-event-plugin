@@ -48,8 +48,6 @@ class SoliBlockCalendarSubscribe {
     $params = array();
     if ($kind === 'concerts') {
       $params['soort'] = 'concerten';
-    } elseif ($kind === 'rehearsals') {
-      $params['soort'] = 'repetities';
     }
     if ($slugs) {
       $params['categorie'] = implode(',', $slugs);
@@ -79,7 +77,6 @@ class SoliBlockCalendarSubscribe {
     $paths = array(
       'all'        => '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
       'concerts'   => '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
-      'rehearsals' => '<path d="M5 21h14L15 3H9z"/><path d="M12 15l5-9"/>',
       'apple'      => '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',
       'google'     => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
       'outlook'    => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
@@ -111,7 +108,7 @@ class SoliBlockCalendarSubscribe {
     wp_enqueue_style('block-calendar-subscribe-css');
     wp_enqueue_script('block-calendar-subscribe-frontend');
 
-    $kind = isset($attributes['defaultKind']) && in_array($attributes['defaultKind'], array('concerts', 'rehearsals'), true)
+    $kind = isset($attributes['defaultKind']) && $attributes['defaultKind'] === 'concerts'
       ? $attributes['defaultKind']
       : (!empty($attributes['defaultConcerts']) ? 'concerts' : '');
     $default_categories = (isset($attributes['defaultCategories']) && is_array($attributes['defaultCategories']))
@@ -144,7 +141,6 @@ class SoliBlockCalendarSubscribe {
     $kinds = array(
       ''           => array(__('Everything', 'soli-event'), __('Concerts, rehearsals and other activities', 'soli-event')),
       'concerts'   => array(__('Concerts', 'soli-event'), __('Performances you can come and enjoy', 'soli-event')),
-      'rehearsals' => array(__('Rehearsals', 'soli-event'), __('For musicians: rehearsals and other activities without a concert', 'soli-event')),
     );
 
     $methods = array(

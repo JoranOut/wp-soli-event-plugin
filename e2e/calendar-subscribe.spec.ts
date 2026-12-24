@@ -1,7 +1,7 @@
 /**
  * calendar-subscribe block. A promo section of core blocks whose button
  * (href #agenda-abonneren) opens a three-step dialog: what (everything /
- * concerts / rehearsals), which orchestras, and how (Apple / Google / Outlook /
+ * concerts), which orchestras, and how (Apple / Google / Outlook /
  * copy / download). The /ical query semantics are locked in ical-feed.spec.ts;
  * this proves the block emits the right URL for the selection.
  */
@@ -56,8 +56,10 @@ test.describe('calendar-subscribe block', () => {
         await expect(dialog).toBeVisible();
         await expect(dialog.locator('.soli-cal-subscribe__step-label')).toHaveText('Step 1 of 3');
 
-        // Step 1: rehearsals.
-        await dialog.locator('label:has(.soli-cal-subscribe__kind[value="rehearsals"])').click();
+        // Step 1: only two choices; pick concerts, then back to everything.
+        await expect(dialog.locator('.soli-cal-subscribe__kind')).toHaveCount(2);
+        await dialog.locator('label:has(.soli-cal-subscribe__kind[value="concerts"])').click();
+        await dialog.locator('label:has(.soli-cal-subscribe__kind[value=""])').click();
         await dialog.getByRole('button', { name: /Next/ }).click();
 
         // Step 2: one orchestra; "all" unticks itself and comes back when nothing is left.
@@ -72,20 +74,20 @@ test.describe('calendar-subscribe block', () => {
 
         // Step 3: the methods carry the selection.
         await expect(dialog.locator('.soli-cal-subscribe__step-label')).toHaveText('Step 3 of 3');
-        await expect(dialog.locator('.soli-cal-subscribe__summary-value')).toHaveText('Rehearsals · VIZ Orkest A');
+        await expect(dialog.locator('.soli-cal-subscribe__summary-value')).toHaveText('Everything · VIZ Orkest A');
         const url = dialog.locator('.soli-cal-subscribe__url');
-        await expect(url).toHaveValue(/\/ical\/\?soort=repetities&categorie=viz-ork-a$/);
-        await expect(dialog.locator('[data-method="apple"]')).toHaveAttribute('href', /^webcal:\/\/.*soort=repetities&categorie=viz-ork-a$/);
+        await expect(url).toHaveValue(/\/ical\/\?categorie=viz-ork-a$/);
+        await expect(dialog.locator('[data-method="apple"]')).toHaveAttribute('href', /^webcal:\/\/.*\/ical\/\?categorie=viz-ork-a$/);
         await expect(dialog.locator('[data-method="google"]')).toHaveAttribute('href', /^https:\/\/calendar\.google\.com\/calendar\/render\?cid=webcal%3A%2F%2F/);
         await expect(dialog.locator('[data-method="outlook"]')).toHaveAttribute('href', /^https:\/\/outlook\.live\.com\/calendar\/0\/addfromweb\?url=http/);
-        await expect(dialog.locator('[data-method="download"]')).toHaveAttribute('href', /soort=repetities&categorie=viz-ork-a$/);
+        await expect(dialog.locator('[data-method="download"]')).toHaveAttribute('href', /\/ical\/\?categorie=viz-ork-a$/);
 
         // Back to step 2, untick the orchestra: "all" returns and the filter drops.
         await dialog.getByRole('button', { name: /Back/ }).click();
         await dialog.locator('.soli-cal-subscribe__cat[value="viz-ork-a"]').uncheck();
         await expect(all).toBeChecked();
         await dialog.getByRole('button', { name: /Next/ }).click();
-        await expect(url).toHaveValue(/\/ical\/\?soort=repetities$/);
+        await expect(url).toHaveValue(/\/ical\/$/);
 
         // The URL the dialog builds is a working feed.
         const feed = await anon.request.get(await url.inputValue());

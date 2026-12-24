@@ -17,7 +17,6 @@ function selection(root) {
 function buildQuery(kind, slugs) {
     const params = [];
     if (kind === 'concerts') params.push('soort=concerten');
-    if (kind === 'rehearsals') params.push('soort=repetities');
     if (slugs.length) params.push('categorie=' + slugs.map(encodeURIComponent).join(','));
     return params.length ? '?' + params.join('&') : '';
 }

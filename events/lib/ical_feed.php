@@ -17,9 +17,9 @@ if (!defined('ABSPATH')) exit; // Exit if accessed directly
  *   calendar rather than the full agenda.
  * - Filter to concerts with ?concerten=1 (alias: ?concerts=1), matching dates
  *   flagged is_concert. OR-combined with the category filter.
- * - Filter by kind with ?soort=concerten|repetities (aliases: concerts,
- *   rehearsals). AND-combined with the rest, so ?soort=repetities&categorie=harmonie
- *   gives Harmonie's non-concert dates. Used by the calendar-subscribe dialog.
+ * - Filter to concerts with ?soort=concerten (alias: concerts), AND-combined
+ *   with the rest, so ?soort=concerten&categorie=harmonie gives Harmonie's
+ *   concerts. Used by the calendar-subscribe dialog.
  *
  * URL: /ical
  *      /ical?categorie=harmonie,bigband
@@ -122,14 +122,11 @@ function soli_events_maybe_render_ical() {
   ));
 }
 
-/** The ?soort= filter as 'concerts', 'rehearsals' or '' (unknown values mean no filter). */
+/** The ?soort= filter as 'concerts' or '' (unknown values mean no filter). */
 function soli_events_ical_requested_kind() {
   $value = isset($_GET['soort']) ? strtolower(sanitize_key(wp_unslash($_GET['soort']))) : '';
   if (in_array($value, array('concerten', 'concerts'), true)) {
     return 'concerts';
-  }
-  if (in_array($value, array('repetities', 'rehearsals'), true)) {
-    return 'rehearsals';
   }
   return '';
 }
@@ -140,8 +137,6 @@ function soli_events_ical_calendar_name($kind, array $category_names) {
   $parts = array();
   if ($kind === 'concerts') {
     $parts[] = __('Concerts', 'soli-event');
-  } elseif ($kind === 'rehearsals') {
-    $parts[] = __('Rehearsals', 'soli-event');
   }
   if ($category_names) {
     $parts[] = implode(', ', $category_names);

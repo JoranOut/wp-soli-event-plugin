@@ -21,7 +21,7 @@ const template = ({ heading, description }) => [
             ['core/column', { verticalAlignment: 'center', width: '60%' }, [
                 ['core/paragraph', { className: 'soli-eyebrow', content: __('Never miss a concert again', 'soli-event') }],
                 ['core/heading', { level: 2, content: heading || __('Soli in your own calendar', 'soli-event') }],
-                ['core/paragraph', { content: description || __('Choose what you want to follow: concerts, rehearsals or just your own orchestra. Your calendar app then keeps everything up to date. If a date or time changes, you see it straight away.', 'soli-event') }],
+                ['core/paragraph', { content: description || __('Choose what you want to follow: everything, only the concerts, or just your own orchestra. Your calendar app then keeps everything up to date. If a date or time changes, you see it straight away.', 'soli-event') }],
                 ['core/buttons', {}, [
                     ['core/button', { text: __('Add to my calendar', 'soli-event'), url: TRIGGER }],
                 ]],
@@ -117,7 +117,6 @@ function EditComponent({ attributes, setAttributes }) {
                         options={[
                             { value: '', label: __("Everything", "soli-event") },
                             { value: 'concerts', label: __("Concerts", "soli-event") },
-                            { value: 'rehearsals', label: __("Rehearsals", "soli-event") },
                         ]}
                         onChange={(value) => setAttributes({ defaultKind: value, defaultConcerts: false })}
                         __nextHasNoMarginBottom

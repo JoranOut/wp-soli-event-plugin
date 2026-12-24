@@ -161,8 +161,8 @@ class EventsDatesTableHandler {
   // more category term ids (an event matches if it is in ANY of them) and/or
   // set $concerts_only to also include concert-flagged dates. When nothing is
   // selected (empty ids + false), the whole public agenda is returned.
-  // $kind ('concerts' | 'rehearsals') narrows by is_concert and is AND-combined
-  // with that group, so 'rehearsals' + Harmonie means Harmonie's non-concert dates.
+  // $kind 'concerts' narrows to concert dates and is AND-combined with that
+  // group, so 'concerts' + Harmonie means Harmonie's concerts.
   function getPublicFutureDatesForFeed($category_ids = array(), $concerts_only = false, $kind = '') {
     $now = current_time('Y-m-d H:i:s');
 
@@ -176,8 +176,6 @@ class EventsDatesTableHandler {
 
     if ($kind === 'concerts') {
       $where .= ' AND d.is_concert = 1';
-    } elseif ($kind === 'rehearsals') {
-      $where .= ' AND d.is_concert = 0';
     }
 
     // Build the OR filter group from the concerts flag + category membership.
