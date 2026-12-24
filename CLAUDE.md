@@ -56,7 +56,10 @@ controller applies the same rule (`rest_prepare_soli_event` in `post_type.php`),
 
 Public calendar export (`events/lib/ical_feed.php`, RFC 5545 VCALENDAR, `text/calendar`). Exports **PUBLIC
 upcoming dates only** — PRIVATE and workflow-state dates are never included (stricter than on-site feeds: an
-export must not leak private events even masked). Filter with `?categorie=<slug|id>` (alias `?category=`),
+export must not leak private events even masked). It also exports **only events in an orchestra category**
+(any category under `orkesten`, via `OrkestenCategories::ids()`), whatever the query asks, so no link gives
+the whole agenda: rentals and other activities without an orchestra stay out, even when PUBLIC. A site
+without an `orkesten` parent gets an empty calendar. Filter with `?categorie=<slug|id>` (alias `?category=`),
 which also accepts a comma-separated list (OR: an event matches if it is in any listed category); unknown
 entries are dropped and a request of only-unknowns returns an empty calendar. Filter to concerts with
 `?concerten=1` (alias `?concerts=1`, matches dates flagged `is_concert`), **OR-combined** with the category
@@ -69,7 +72,10 @@ calendar subscribe dialog only emits `soort` + `categorie`; `concerten=1` stays 
 `X-WR-CALNAME` names the selection, e.g. `Soli - Agenda (Concerten: Harmonie)`. No authenticated/per-user variant.
 Registered via a rewrite rule (`^ical/?$`), flushed on activation and once per `ICAL_REWRITE_VERSION` bump.
 `/ical` 301-redirects to `/ical/` (WP trailing-slash canonical). Data via
-`EventsDatesTableHandler::getPublicFutureDatesForFeed($category_ids, $concerts_only, $kind)`.
+`EventsDatesTableHandler::getPublicFutureDatesForFeed($category_ids, $concerts_only, $kind, $scope_ids)`.
+The seeder tags the visibility catalogue with `viz-ork-feed` so the feed matrix still covers it; the filter
+tests use `viz-ical-a` / `viz-ical-b` / `viz-ical-priv`, and `ical-no-orkest` is a PUBLIC concert outside
+every orchestra that must never appear.
 
 ### Building feed — `/ical/gebouw?token=…`
 
@@ -110,9 +116,9 @@ that block's dialog, any other link the first one on the page.
 The dialog (`<dialog>` with `showModal()`, plain DOM in `src/frontend.js`) has three steps:
 
 1. **What:** everything or concerts (`?soort=concerten`, see the iCal section).
-2. **Which orchestras:** categories used by published events, limited to children of the `orkesten`
-   parent when that leaves any (all event categories otherwise). "All orchestras and groups" and the
-   individual picks exclude each other; nothing picked means all. A search box appears above 8 options.
+2. **Which orchestras:** categories under `orkesten` used by published events. "All orchestras and
+   groups" and the individual picks exclude each other; nothing picked sends no `categorie`, and the feed's
+   orchestra scope then gives every orchestra's events. A search box appears above 8 options.
 3. **How:** Apple (`webcal://`), Google (`calendar.google.com/calendar/render?cid=<webcal>`), Outlook
    (`outlook.live.com/calendar/0/addfromweb?url=…&name=…`), copy link, download `.ics`, plus the URL itself.
 

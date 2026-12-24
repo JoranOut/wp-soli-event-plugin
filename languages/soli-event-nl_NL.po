@@ -652,11 +652,11 @@ msgstr "Ongeldige aanvraagparameters."
 
 #: events/lib/events_endpoints.php:57
 msgid "Invalid event ID."
-msgstr ""
+msgstr "Ongeldig evenement-ID."
 
 #: events/lib/events_endpoints.php:65
 msgid "Sorry, you are not allowed to do that."
-msgstr ""
+msgstr "Sorry, je hebt geen toestemming om dat te doen."
 
 #: events/lib/ical_feed.php:331
 msgid "Bookings"

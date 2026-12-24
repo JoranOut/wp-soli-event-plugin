@@ -122,6 +122,9 @@ $catalogue['recurring']         = $make( 'recurring', 'publish', array( array( '
 $catalogue['recurring-mixed']   = $make( 'recurring-mixed', 'publish', array( array( 'PUBLIC', 'future' ), array( 'PUBLIC', 'future' ), array( 'PRIVATE', 'future' ), array( 'PLANNED', 'future' ) ) );
 $catalogue['no-public-date']    = $make( 'no-public-date', 'publish', array( array( 'PLANNED', 'future' ) ) );
 
+// Keys of the visibility catalogue, tagged with an orchestra in 3c3.
+$feed_keys = array_keys( $catalogue );
+
 /* ---- 3b. next-concert isolation via a dedicated category ------------ */
 // A category no other test touches, so "next concert in this category" is
 // deterministic. Contains an EARLY non-concert (+2d) and a LATER concert (+5d)
@@ -205,6 +208,28 @@ $cat_ork_b    = $ensure_child_cat('viz-ork-b', 'VIZ Orkest B', $cat_orkesten);
 $catalogue['ork-a'] = $make_cat_event('ork-a', $cat_ork_a, 'PUBLIC', 1, false);
 $catalogue['ork-b'] = $make_cat_event('ork-b', $cat_ork_b, 'PUBLIC', 1, false);
 $catalogue['_categories'] += array('orkesten' => $cat_orkesten, 'viz-ork-a' => $cat_ork_a, 'viz-ork-b' => $cat_ork_b);
+
+/* ---- 3c3. iCal feed scope -------------------------------------------- */
+// The public feed only exports events in an orchestra category. The visibility
+// catalogue gets one so the feed matrix still covers every cell. The filter
+// fixtures sit 40+ days out, after every other concert, so the concert hero
+// and next-concert never pick them.
+$cat_ork_feed = $ensure_child_cat('viz-ork-feed', 'VIZ Orkest Feed', $cat_orkesten);
+foreach ($feed_keys as $key) {
+	if (!empty($catalogue[$key]['id'])) {
+		wp_set_object_terms($catalogue[$key]['id'], array($cat_ork_feed), 'category', true);
+	}
+}
+$cat_ical_a    = $ensure_child_cat('viz-ical-a', 'VIZ iCal A', $cat_orkesten);
+$cat_ical_b    = $ensure_child_cat('viz-ical-b', 'VIZ iCal B', $cat_orkesten);
+$cat_ical_priv = $ensure_child_cat('viz-ical-priv', 'VIZ iCal Private', $cat_orkesten);
+$catalogue['ical-a-early']   = $make_cat_event('ical-a-early', $cat_ical_a, 'PUBLIC', 40, false);
+$catalogue['ical-a-concert'] = $make_cat_event('ical-a-concert', $cat_ical_a, 'PUBLIC', 41, true);
+$catalogue['ical-b-concert'] = $make_cat_event('ical-b-concert', $cat_ical_b, 'PUBLIC', 42, true);
+$catalogue['ical-priv']      = $make_cat_event('ical-priv', $cat_ical_priv, 'PRIVATE', 43, true);
+// A PUBLIC concert outside every orchestra (viz-nc is not under orkesten).
+$catalogue['ical-no-orkest'] = $make_cat_event('ical-no-orkest', $cat_nc, 'PUBLIC', 44, true);
+$catalogue['_categories'] += array('viz-ork-feed' => $cat_ork_feed, 'viz-ical-a' => $cat_ical_a, 'viz-ical-b' => $cat_ical_b, 'viz-ical-priv' => $cat_ical_priv);
 
 /* ---- 3d. Location-map fixtures --------------------------------------- */
 // Two seeded venues with pre-cached coordinates (geocoded_address matches the

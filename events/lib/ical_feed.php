@@ -9,6 +9,10 @@ if (!defined('ABSPATH')) exit; // Exit if accessed directly
  * calendar apps to Soli's agenda.
  *
  * - Strictly PUBLIC data only: published events with a PUBLIC, upcoming date.
+ * - Only events in an orchestra category (under 'orkesten'), whatever the
+ *   query asks: no link exports the whole agenda, so rentals and other
+ *   activities without an orchestra stay out. No 'orkesten' parent means an
+ *   empty calendar.
  *   PRIVATE, workflow-state and cancelled dates (PENDING_APPROVAL/PLANNED/OPTION/CANCELLED) are never
  *   exported. There is no per-user/authenticated variant.
  * - Filter by category with ?categorie=<slug|id> (alias: ?category=). Accepts a
@@ -115,7 +119,7 @@ function soli_events_maybe_render_ical() {
   $handler = new EventsDatesTableHandler();
   $rows = ($category_requested && !$category_ids && !$concerts_only)
     ? array()
-    : $handler->getPublicFutureDatesForFeed($category_ids, $concerts_only, $kind);
+    : $handler->getPublicFutureDatesForFeed($category_ids, $concerts_only, $kind, OrkestenCategories::ids());
 
   soli_events_output_ical(is_array($rows) ? $rows : array(), array(
     'name' => soli_events_ical_calendar_name($kind, $category_names),

@@ -55,22 +55,14 @@ class SoliBlockCalendarSubscribe {
     return $params ? '?' . http_build_query($params) : '';
   }
 
-  /** Orchestra categories with published events; all event categories on a site without an orkesten parent. */
+  /** Orchestra categories with published events: the only ones the feed exports. */
   private function categories() {
     $handler    = new \Soli\Events\EventsDatesTableHandler();
     $categories = $handler->getFeedCategories();
-    $categories = is_array($categories) ? $categories : array();
-
-    $orkesten = \Soli\Events\OrkestenCategories::ids();
-    if ($orkesten) {
-      $only = array_values(array_filter($categories, function ($cat) use ($orkesten) {
-        return in_array((int) $cat['term_id'], $orkesten, true);
-      }));
-      if ($only) {
-        return $only;
-      }
-    }
-    return $categories;
+    $orkesten   = \Soli\Events\OrkestenCategories::ids();
+    return array_values(array_filter(is_array($categories) ? $categories : array(), function ($cat) use ($orkesten) {
+      return in_array((int) $cat['term_id'], $orkesten, true);
+    }));
   }
 
   private function icon($name) {
