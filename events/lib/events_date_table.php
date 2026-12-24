@@ -161,7 +161,10 @@ class EventsDatesTableHandler {
   // more category term ids (an event matches if it is in ANY of them) and/or
   // set $concerts_only to also include concert-flagged dates. When nothing is
   // selected (empty ids + false), the whole public agenda is returned.
-  function getPublicFutureDatesForFeed($category_ids = array(), $concerts_only = false) {
+  // $kind 'concerts' narrows to concert dates and is AND-combined with that
+  // group, so 'concerts' + Harmonie means Harmonie's concerts. $scope_ids, when
+  // given, keeps only events in one of those categories, whatever else is asked.
+  function getPublicFutureDatesForFeed($category_ids = array(), $concerts_only = false, $kind = '', $scope_ids = null) {
     $now = current_time('Y-m-d H:i:s');
 
     // Normalise to a list of positive, unique term ids (scalar accepted for BC).
@@ -172,6 +175,32 @@ class EventsDatesTableHandler {
     $where  = 'WHERE w.post_status = %s AND d.status = %s AND d.end_date >= %s';
     $params = array('publish', EventVisibility::STATUS_PUBLIC, $now);
 
+    if ($kind === 'concerts') {
+      $where .= ' AND d.is_concert = 1';
+    }
+
+    $term_relationships_table = $this->wpdb->prefix . 'term_relationships';
+    $term_taxonomy_table      = $this->wpdb->prefix . 'term_taxonomy';
+    $in_categories = function (array $ids) use ($term_relationships_table, $term_taxonomy_table) {
+      $placeholders = implode(', ', array_fill(0, count($ids), '%d'));
+      return "w.ID IN (
+          SELECT tr.object_id
+          FROM $term_relationships_table tr
+          INNER JOIN $term_taxonomy_table tt
+            ON tt.term_taxonomy_id = tr.term_taxonomy_id AND tt.taxonomy = 'category'
+          WHERE tt.term_id IN ($placeholders)
+      )";
+    };
+
+    if ($scope_ids !== null) {
+      $scope_ids = array_values(array_unique(array_filter(array_map('absint', (array) $scope_ids))));
+      if (!$scope_ids) {
+        return array();
+      }
+      $where .= ' AND ' . $in_categories($scope_ids);
+      $params = array_merge($params, $scope_ids);
+    }
+
     // Build the OR filter group from the concerts flag + category membership.
     // Categories use an IN (SELECT ...) subquery (not a join) so it composes
     // with the concerts condition without producing duplicate date rows.
@@ -180,16 +209,7 @@ class EventsDatesTableHandler {
       $or[] = 'd.is_concert = 1';
     }
     if ($category_ids) {
-      $term_relationships_table = $this->wpdb->prefix . 'term_relationships';
-      $term_taxonomy_table      = $this->wpdb->prefix . 'term_taxonomy';
-      $placeholders = implode(', ', array_fill(0, count($category_ids), '%d'));
-      $or[] = "w.ID IN (
-          SELECT tr.object_id
-          FROM $term_relationships_table tr
-          INNER JOIN $term_taxonomy_table tt
-            ON tt.term_taxonomy_id = tr.term_taxonomy_id AND tt.taxonomy = 'category'
-          WHERE tt.term_id IN ($placeholders)
-      )";
+      $or[] = $in_categories($category_ids);
       $params = array_merge($params, $category_ids);
     }
     if ($or) {

@@ -4,7 +4,9 @@
  * non-published events must never leak into the exported calendar.
  * ?categorie=<slug|id> (alias ?category=) filters by category.
  *
- * An event appears iff it has >=1 PUBLIC upcoming date — i.e. exactly the
+ * Only events in an orchestra category (under 'orkesten') are exported. The
+ * seeder tags the visibility catalogue with one, so within the catalogue an
+ * event appears iff it has >=1 PUBLIC upcoming date: exactly the
  * `archiveListable` condition, reused here as the source of truth.
  */
 import { test, expect } from '@wordpress/e2e-test-utils-playwright';
@@ -31,19 +33,16 @@ const countExact = (body: string, t: string) => summaries(body).filter((s) => s 
 // nc-* are category-isolated fixtures, not part of the standard matrix.
 const t = (key: string) => title(key as CatalogueKey);
 
-let catNcId = 0;
-let catPrivId = 0;
-let catNc2Id = 0;
+let catIcalAId = 0;
+let catIcalBId = 0;
 
 test.beforeAll(async () => {
     const api = await apiFor('anonymous');
-    catNcId = (await (await api.get('/wp-json/wp/v2/categories?slug=viz-nc')).json())[0]?.id;
-    catPrivId = (await (await api.get('/wp-json/wp/v2/categories?slug=viz-nc-priv')).json())[0]?.id;
-    catNc2Id = (await (await api.get('/wp-json/wp/v2/categories?slug=viz-nc2')).json())[0]?.id;
+    catIcalAId = (await (await api.get('/wp-json/wp/v2/categories?slug=viz-ical-a')).json())[0]?.id;
+    catIcalBId = (await (await api.get('/wp-json/wp/v2/categories?slug=viz-ical-b')).json())[0]?.id;
     await api.dispose();
-    expect(catNcId, 'viz-nc id').toBeTruthy();
-    expect(catPrivId, 'viz-nc-priv id').toBeTruthy();
-    expect(catNc2Id, 'viz-nc2 id').toBeTruthy();
+    expect(catIcalAId, 'viz-ical-a id').toBeTruthy();
+    expect(catIcalBId, 'viz-ical-b id').toBeTruthy();
 });
 
 test.describe('iCal feed — envelope & headers', () => {
@@ -94,7 +93,7 @@ test.describe('iCal feed — status / post-status / time matrix', () => {
 
 test.describe('iCal feed — VEVENT structure', () => {
     test('each VEVENT has UID, UTC timestamps, SUMMARY, LOCATION and URL', async () => {
-        const { body } = await feed('?categorie=viz-nc'); // small, deterministic set
+        const { body } = await feed('?categorie=viz-ical-a'); // small, deterministic set
         const blocks = body.split('BEGIN:VEVENT').slice(1).map((b) => b.split('END:VEVENT')[0]);
         expect(blocks.length).toBeGreaterThan(0);
         for (const b of blocks) {
@@ -109,34 +108,54 @@ test.describe('iCal feed — VEVENT structure', () => {
     });
 });
 
+test.describe('iCal feed — orchestra scope', () => {
+    test('a PUBLIC concert outside every orchestra is never exported', async () => {
+        for (const query of ['', '?concerten=1', '?soort=concerten', '?categorie=viz-nc', '?concerten=1&categorie=viz-nc']) {
+            const s = summaries((await feed(query)).body);
+            expect(s, query || 'bare feed').not.toContain(t('ical-no-orkest'));
+        }
+    });
+
+    test('a non-orchestra category yields an empty calendar', async () => {
+        const { status, body } = await feed('?categorie=viz-nc');
+        expect(status).toBe(200);
+        expect(body).toContain('BEGIN:VCALENDAR');
+        expect(body).not.toContain('BEGIN:VEVENT');
+    });
+
+    test('the bare feed holds orchestra events only', async () => {
+        const s = summaries((await feed()).body);
+        expect(s).toContain(t('ical-a-concert'));
+        expect(s).toContain(t('ork-a'));
+        expect(s).not.toContain(t('nc-concert')); // viz-nc only
+        expect(s).not.toContain(t('nc2-public')); // viz-nc2 only
+    });
+});
+
 test.describe('iCal feed — category filtering', () => {
     test('?categorie=<slug> returns only that category', async () => {
-        const s = summaries((await feed('?categorie=viz-nc')).body);
-        expect(s).toContain(t('nc-early'));
-        expect(s).toContain(t('nc-concert'));
-        expect(s).not.toContain(title('date-public')); // uncategorised
-        expect(s).not.toContain(title('concert'));
+        const s = summaries((await feed('?categorie=viz-ical-a')).body);
+        expect(s.sort()).toEqual([t('ical-a-early'), t('ical-a-concert')].sort());
     });
 
     test('?categorie=<numeric id> matches the slug result', async () => {
-        const bySlug = summaries((await feed('?categorie=viz-nc')).body).sort();
-        const byId = summaries((await feed(`?categorie=${catNcId}`)).body).sort();
+        const bySlug = summaries((await feed('?categorie=viz-ical-a')).body).sort();
+        const byId = summaries((await feed(`?categorie=${catIcalAId}`)).body).sort();
         expect(byId).toEqual(bySlug);
     });
 
     test('?category= alias works', async () => {
-        const s = summaries((await feed('?category=viz-nc')).body);
-        expect(s).toContain(t('nc-early'));
-        expect(s).toContain(t('nc-concert'));
+        const s = summaries((await feed('?category=viz-ical-a')).body);
+        expect(s).toContain(t('ical-a-early'));
+        expect(s).toContain(t('ical-a-concert'));
     });
 
     test('category filtering still excludes non-PUBLIC (private-only category -> empty)', async () => {
-        // viz-nc-priv contains a single PRIVATE concert; the feed must stay empty.
-        const { status, body } = await feed('?categorie=viz-nc-priv');
+        // viz-ical-priv contains a single PRIVATE concert; the feed must stay empty.
+        const { status, body } = await feed('?categorie=viz-ical-priv');
         expect(status).toBe(200);
         expect(body).toContain('BEGIN:VCALENDAR');
         expect(body).not.toContain('BEGIN:VEVENT');
-        expect(summaries(body)).not.toContain(t('nc-private'));
     });
 
     test('unknown category yields an empty calendar', async () => {
@@ -147,34 +166,33 @@ test.describe('iCal feed — category filtering', () => {
     });
 
     test('comma-separated categories are OR-combined (slugs)', async () => {
-        const s = summaries((await feed('?categorie=viz-nc,viz-nc2')).body);
-        expect(s).toContain(t('nc-early')); // viz-nc
-        expect(s).toContain(t('nc-concert')); // viz-nc
-        expect(s).toContain(t('nc2-public')); // viz-nc2
-        expect(s).not.toContain(title('date-public')); // uncategorised, excluded
+        const s = summaries((await feed('?categorie=viz-ical-a,viz-ical-b')).body);
+        expect(s).toContain(t('ical-a-early'));
+        expect(s).toContain(t('ical-a-concert'));
+        expect(s).toContain(t('ical-b-concert'));
+        expect(s).not.toContain(title('date-public')); // viz-ork-feed, not requested
     });
 
     test('comma-separated categories mix slug and numeric id', async () => {
-        const s = summaries((await feed(`?categorie=viz-nc,${catNc2Id}`)).body);
-        expect(s).toContain(t('nc-early'));
-        expect(s).toContain(t('nc2-public'));
+        const s = summaries((await feed(`?categorie=viz-ical-a,${catIcalBId}`)).body);
+        expect(s).toContain(t('ical-a-early'));
+        expect(s).toContain(t('ical-b-concert'));
     });
 
     test('unknown entries in the list are dropped, known ones still apply', async () => {
-        const s = summaries((await feed('?categorie=viz-nc2,this-does-not-exist')).body);
-        expect(s).toContain(t('nc2-public'));
-        expect(s).not.toContain(t('nc-early')); // viz-nc not requested
+        const s = summaries((await feed('?categorie=viz-ical-b,this-does-not-exist')).body);
+        expect(s).toEqual([t('ical-b-concert')]);
     });
 });
 
 test.describe('iCal feed — concerts filter', () => {
     test('?concerten=1 exports only concert-flagged dates', async () => {
         const s = summaries((await feed('?concerten=1')).body);
-        expect(s).toContain(title('concert')); // is_concert, uncategorised
-        expect(s).toContain(t('nc-concert')); // is_concert, viz-nc
-        expect(s).toContain(t('nc2-public')); // is_concert, viz-nc2
-        expect(s).not.toContain(t('nc-early')); // viz-nc but NOT a concert
-        expect(s).not.toContain(title('date-public')); // public future date, not a concert
+        expect(s).toContain(title('concert'));
+        expect(s).toContain(t('ical-a-concert'));
+        expect(s).toContain(t('ical-b-concert'));
+        expect(s).not.toContain(t('ical-a-early')); // not a concert
+        expect(s).not.toContain(title('date-public')); // not a concert
     });
 
     test('?concerts=1 alias works', async () => {
@@ -184,18 +202,48 @@ test.describe('iCal feed — concerts filter', () => {
     });
 
     test('concerts OR category are unioned', async () => {
-        // concerts OR viz-nc -> every concert PLUS the non-concert viz-nc date.
-        const s = summaries((await feed('?concerten=1&categorie=viz-nc')).body);
-        expect(s).toContain(title('concert')); // concert (uncategorised)
-        expect(s).toContain(t('nc-concert')); // concert in viz-nc
-        expect(s).toContain(t('nc-early')); // NOT a concert, but in viz-nc
-        expect(s).not.toContain(title('date-public')); // neither a concert nor in viz-nc
+        // concerts OR viz-ical-a -> every concert PLUS the non-concert viz-ical-a date.
+        const s = summaries((await feed('?concerten=1&categorie=viz-ical-a')).body);
+        expect(s).toContain(title('concert'));
+        expect(s).toContain(t('ical-b-concert'));
+        expect(s).toContain(t('ical-a-early'));
+        expect(s).not.toContain(title('date-public'));
     });
 
     test('a falsy concerten value does not restrict', async () => {
-        // ?concerten=0 alone -> no filter -> the full public agenda (concerts included).
         const s = summaries((await feed('?concerten=0')).body);
         expect(s).toContain(title('concert'));
-        expect(s).toContain(title('date-public')); // non-concert public date present
+        expect(s).toContain(title('date-public'));
+    });
+});
+
+test.describe('iCal feed — kind filter (?soort=)', () => {
+    test('?soort=concerten exports only concert-flagged dates', async () => {
+        const s = summaries((await feed('?soort=concerten')).body);
+        expect(s).toContain(title('concert'));
+        expect(s).toContain(t('ical-a-concert'));
+        expect(s).not.toContain(t('ical-a-early'));
+        expect(s).not.toContain(title('date-public'));
+    });
+
+    test('kind is AND-combined with the category filter', async () => {
+        const s = summaries((await feed('?soort=concerten&categorie=viz-ical-a')).body);
+        expect(s).toEqual([t('ical-a-concert')]);
+    });
+
+    test('kind still exports PUBLIC dates only', async () => {
+        const s = summaries((await feed('?soort=concerten&categorie=viz-ical-priv')).body);
+        expect(s).toEqual([]);
+    });
+
+    test('an unknown kind does not restrict', async () => {
+        const s = summaries((await feed('?soort=repetities')).body);
+        expect(s).toContain(title('concert'));
+        expect(s).toContain(title('date-public'));
+    });
+
+    test('the calendar name reflects the selection', async () => {
+        const { body } = await feed('?soort=concerten&categorie=viz-ical-a');
+        expect(body).toMatch(/X-WR-CALNAME:.*\(Concerts: VIZ iCal A\)/);
     });
 });
