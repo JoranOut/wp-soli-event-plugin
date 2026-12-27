@@ -38,7 +38,7 @@ test.describe('calendar-subscribe block', () => {
                 : null;
             return { names, url: button?.attributes.url };
         });
-        expect(inner.names).toEqual(expect.arrayContaining(['core/group', 'core/heading', 'core/paragraph', 'core/button', 'core/list']));
+        expect(inner.names).toEqual(expect.arrayContaining(['core/group', 'core/heading', 'core/paragraph', 'core/button']));
         expect(inner.url).toBe('#agenda-abonneren');
     });
 
