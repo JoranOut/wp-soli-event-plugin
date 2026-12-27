@@ -107,7 +107,7 @@ shows it. A site without an `orkesten` parent renders no dropdown. Spec: `e2e/ca
 ### calendar-subscribe block (`soli/calendar-subscribe`)
 
 Promo section plus subscribe dialog (`events/blocks/calendar-subscribe/`). The promo is **inner blocks**
-(core group, columns, heading, paragraphs, a benefits list and a button), inserted from a template so editors
+(core group, eyebrow, heading, lead and a button), inserted from a template so editors
 rewrite and restyle it like any other content; `save` stores only `<InnerBlocks.Content />`, PHP renders the
 rest. Any link whose hash is `#agenda-abonneren` on the same page opens the dialog (the template's button
 uses it, and `/agenda/#agenda-abonneren` opens it on load; closing drops the hash). A link inside a block opens

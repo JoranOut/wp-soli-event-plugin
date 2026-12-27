@@ -156,17 +156,9 @@ msgstr "Hoe wil je hem toevoegen?"
 msgid "You follow:"
 msgstr "Je volgt:"
 
-#: events/blocks/calendar-subscribe/index.php:230
-msgid "Copied!"
-msgstr "Gekopieerd!"
-
 #: events/blocks/calendar-subscribe/index.php:248
 msgid "Your personal calendar link"
 msgstr "Jouw persoonlijke agendalink"
-
-#: events/blocks/calendar-subscribe/index.php:252
-msgid "Done! New dates and changes now appear in your calendar automatically."
-msgstr "Gelukt! Nieuwe datums en wijzigingen verschijnen voortaan vanzelf in je agenda."
 
 #: events/blocks/calendar-subscribe/index.php:257
 #: events/blocks/create-event/src/components/first-event-wizard/first-event-wizard.js:285
@@ -884,18 +876,6 @@ msgstr "Soli in je eigen agenda"
 msgid "Choose what you want to follow: everything, only the concerts, or just your own orchestra. Your calendar app then keeps everything up to date. If a date or time changes, you see it straight away."
 msgstr "Kies wat je wilt volgen: alles, alleen de concerten of alleen je eigen orkest. Je agenda-app houdt het daarna zelf bij. Verandert er een datum of tijd? Dan zie je dat meteen."
 
-#: events/blocks/calendar-subscribe/src/index.js:31
-msgid "Always the latest dates and times"
-msgstr "Altijd de actuele datums en tijden"
-
-#: events/blocks/calendar-subscribe/src/index.js:32
-msgid "Works with iPhone, Android, Google and Outlook"
-msgstr "Werkt met iPhone, Android, Google en Outlook"
-
-#: events/blocks/calendar-subscribe/src/index.js:34
-msgid "Set up in three steps"
-msgstr "In drie stappen geregeld"
-
 #: events/blocks/calendar-subscribe/src/index.js:43
 msgid "Calendar subscribe"
 msgstr "Agenda-abonnement"
@@ -1043,6 +1023,7 @@ msgstr "Iedereen met de link kan data van dit evenement annuleren, en dat ongeda
 msgid "No published page has the \"Cancel event dates\" block yet. Add it to a page; the link appears here."
 msgstr "Nog geen gepubliceerde pagina heeft het blok \"Evenementdata annuleren\". Voeg het toe aan een pagina; de link verschijnt dan hier."
 
+#: events/blocks/calendar-subscribe/index.php:230
 #: events/blocks/create-event/src/components/cancel-link-panel/cancel-link-panel.js:89
 #: events/blocks/event-reservation-popup/src/components/reservation-tool.js:161
 msgid "Copied"
