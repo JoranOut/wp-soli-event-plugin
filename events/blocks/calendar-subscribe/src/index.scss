@@ -3,42 +3,20 @@
     --soli-cal-accent: var(--wp--preset--color--maroon, #7a1f2b);
     --soli-cal-accent-dark: var(--wp--preset--color--maroon-dark, #5a1620);
     --soli-cal-gold: var(--wp--preset--color--gold, #c9a24a);
-    --soli-cal-ink: var(--wp--preset--color--ink, #1a1a2e);
+    --soli-cal-ink: var(--wp--preset--color--ink, #2a1a33);
     --soli-cal-muted: var(--wp--preset--color--muted, #5a5a5e);
     --soli-cal-line: var(--wp--preset--color--line, #e6e2da);
     --soli-cal-soft: var(--wp--preset--color--cream, #faf6ee);
-    --soli-cal-radius: 14px;
-
-    // Benefits list in the default promo: check marks instead of bullets.
-    .soli-cal-subscribe__benefits {
-        list-style: none;
-        padding-left: 0;
-        display: grid;
-        gap: 0.75rem;
-
-        li {
-            position: relative;
-            padding-left: 2rem;
-
-            &::before {
-                content: "✓";
-                position: absolute;
-                left: 0;
-                top: 0.2em;
-                // Centre the circle on the first line; the extra 0.15em makes
-                // up for text sitting low in its line box.
-                top: calc((1lh - 1.4rem) / 2 + 0.15em);
-                width: 1.4rem;
-                height: 1.4rem;
-                border-radius: 50%;
-                background: var(--soli-cal-gold);
-                color: var(--soli-cal-ink);
-                font-size: 0.8rem;
-                line-height: 1.4rem;
-                text-align: center;
-            }
-        }
-    }
+    --soli-cal-silver: var(--wp--preset--color--silver, #b9b4bd);
+    --soli-cal-radius: var(--wp--custom--card-radius, 10px 10px 3px 10px);
+    --soli-cal-sans: var(--wp--preset--font-family--sans, Inter, system-ui, sans-serif);
+    --soli-cal-fs-label: var(--wp--preset--font-size--x-small, 12px);
+    --soli-cal-fs-small: var(--wp--preset--font-size--small, 14px);
+    --soli-cal-fs-body: var(--wp--preset--font-size--medium, 16px);
+    --soli-cal-fs-lead: var(--wp--preset--font-size--large, 18px);
+    --soli-cal-fs-title: var(--wp--preset--font-size--x-large, 22px);
+    // Status colour for the copied state; recorded in the theme's DESIGN.md.
+    --soli-cal-success: #1e5b22;
 
     &__fallback {
         padding: 1.5rem;
@@ -75,18 +53,24 @@
         margin: auto;
         padding: 0;
         border: 0;
-        border-radius: 20px;
+        border-radius: var(--soli-cal-radius);
         background: #fff;
         color: var(--soli-cal-ink);
-        box-shadow: 0 24px 64px rgba(26, 26, 46, 0.28);
+        box-shadow: 0 24px 64px rgba(42, 26, 51, 0.28);
 
         &::backdrop {
-            background: rgba(26, 26, 46, 0.55);
+            background: rgba(42, 26, 51, 0.55);
             backdrop-filter: blur(3px);
         }
 
         &[open] {
             animation: soli-cal-subscribe-in 0.22s ease-out;
+        }
+
+        // One focus ring for every control: maroon on white, cream on the header.
+        :focus-visible {
+            outline: 3px solid var(--soli-cal-accent);
+            outline-offset: 2px;
         }
     }
 
@@ -100,35 +84,40 @@
         position: relative;
         padding: 1.5rem 1.5rem 1rem;
         background: var(--soli-cal-accent);
-        color: #fff;
+        color: var(--soli-cal-soft);
+
+        :focus-visible {
+            outline-color: var(--soli-cal-soft);
+        }
     }
 
     &__step-label {
-        margin: 0 0 0.25rem;
-        font-size: 0.75rem;
+        margin: 0 0 0.35rem;
+        font-family: var(--soli-cal-sans);
+        font-size: var(--soli-cal-fs-label);
         font-weight: 600;
-        letter-spacing: 0.08em;
+        letter-spacing: var(--wp--custom--letter-spacing--label, 0.16em);
         text-transform: uppercase;
-        opacity: 0.8;
+        color: var(--soli-cal-silver);
     }
 
     &__title {
-        margin: 0 2.5rem 1rem 0;
-        font-size: 1.5rem;
+        margin: 0 3rem 1rem 0;
+        font-size: var(--soli-cal-fs-title);
         line-height: 1.2;
         color: inherit;
     }
 
     &__close {
         position: absolute;
-        top: 1rem;
-        right: 1rem;
-        width: 2.25rem;
-        height: 2.25rem;
+        top: 0.75rem;
+        right: 0.75rem;
+        width: 44px;
+        height: 44px;
         border: 0;
         border-radius: 50%;
         background: rgba(255, 255, 255, 0.15);
-        color: #fff;
+        color: inherit;
         font-size: 1.5rem;
         line-height: 1;
         cursor: pointer;
@@ -139,6 +128,7 @@
         }
     }
 
+    // Drawn rules, the one place gold appears in the dialog.
     &__progress {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -148,8 +138,7 @@
         list-style: none;
 
         li {
-            height: 4px;
-            border-radius: 2px;
+            height: 3px;
             background: rgba(255, 255, 255, 0.3);
             transition: background 0.2s;
 
@@ -172,93 +161,18 @@
 
     &__step-title {
         margin: 0 0 0.35rem;
-        font-size: 1.15rem;
+        font-size: var(--soli-cal-fs-lead);
+
+        &:focus {
+            outline: none;
+        }
     }
 
     &__step-intro,
     &__summary {
         margin: 0 0 1rem;
         color: var(--soli-cal-muted);
-        font-size: 0.95rem;
-    }
-
-    // Step 1 radio cards and step 3 method rows share the card look.
-    &__cards,
-    &__methods {
-        display: grid;
-        gap: 0.6rem;
-        margin: 1rem 0 0;
-        padding: 0;
-        list-style: none;
-    }
-
-    &__card,
-    &__method {
-        box-sizing: border-box;
-        display: flex;
-        align-items: center;
-        gap: 0.9rem;
-        width: 100%;
-        padding: 0.9rem 1rem;
-        border: 2px solid var(--soli-cal-line);
-        border-radius: var(--soli-cal-radius);
-        background: #fff;
-        color: inherit;
-        font: inherit;
-        text-align: left;
-        text-decoration: none;
-        cursor: pointer;
-        transition: border-color 0.15s, background 0.15s, transform 0.15s;
-
-        &:hover {
-            border-color: var(--soli-cal-accent);
-            transform: translateY(-1px);
-        }
-    }
-
-    &__card {
-        input {
-            position: absolute;
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        &:has(input:checked) {
-            border-color: var(--soli-cal-accent);
-            background: var(--soli-cal-soft);
-
-            .soli-cal-subscribe__icon {
-                background: var(--soli-cal-accent);
-                color: #fff;
-            }
-        }
-
-        &:has(input:focus-visible) {
-            outline: 3px solid var(--soli-cal-gold);
-            outline-offset: 2px;
-        }
-    }
-
-    &__method {
-        &:focus-visible {
-            outline: 3px solid var(--soli-cal-gold);
-            outline-offset: 2px;
-        }
-
-        &.is-copied {
-            border-color: #2e7d32;
-            background: #edf7ee;
-        }
-    }
-
-    &__icon {
-        flex: none;
-        box-sizing: content-box;
-        padding: 0.55rem;
-        border-radius: 12px;
-        background: var(--soli-cal-soft);
-        color: var(--soli-cal-accent);
-        transition: background 0.15s, color 0.15s;
+        font-size: var(--soli-cal-fs-body);
     }
 
     &__card-text {
@@ -269,13 +183,109 @@
 
         small {
             color: var(--soli-cal-muted);
-            font-size: 0.85rem;
+            font-size: var(--soli-cal-fs-small);
         }
     }
 
-    &__arrow {
+    // Step 1: two radio cards.
+    &__cards {
+        display: grid;
+        gap: 0.6rem;
+        margin: 1rem 0 0;
+    }
+
+    &__card {
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        min-height: 44px;
+        padding: 0.9rem 1rem;
+        border: 1px solid var(--soli-cal-line);
+        border-radius: var(--soli-cal-radius);
+        background: #fff;
+        cursor: pointer;
+        transition: border-color 0.15s, background 0.15s;
+
+        input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        &:hover {
+            border-color: var(--soli-cal-accent);
+        }
+
+        &:has(input:checked) {
+            border-color: var(--soli-cal-accent);
+            box-shadow: inset 0 0 0 1px var(--soli-cal-accent);
+            background: var(--soli-cal-soft);
+        }
+
+        &:has(input:focus-visible) {
+            outline: 3px solid var(--soli-cal-accent);
+            outline-offset: 2px;
+        }
+    }
+
+    &__glyph {
+        flex: none;
+        width: 24px;
+        height: 24px;
+        background: var(--soli-cal-accent);
+        -webkit-mask: var(--soli-cal-ic) center / contain no-repeat;
+        mask: var(--soli-cal-ic) center / contain no-repeat;
+    }
+
+    // Step 3: plain rows with hairlines, like the theme's index lists.
+    &__methods {
+        margin: 1rem 0 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid var(--soli-cal-line);
+
+        li {
+            border-bottom: 1px solid var(--soli-cal-line);
+        }
+    }
+
+    &__method {
+        box-sizing: border-box;
+        display: flex;
+        width: 100%;
+        min-height: 44px;
+        padding: 0.75rem 0;
+        border: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        text-decoration: none;
+        cursor: pointer;
+
+        &:hover .soli-cal-subscribe__method-title {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        &.is-copied .soli-cal-subscribe__method-title {
+            color: var(--soli-cal-success);
+        }
+    }
+
+    &__method-title {
         color: var(--soli-cal-accent);
-        font-size: 1.2rem;
+        font-weight: 600;
+    }
+
+    &__copied {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
     }
 
     // Step 2 orchestra chips.
@@ -287,11 +297,13 @@
     }
 
     &__pick {
+        box-sizing: border-box;
         display: inline-flex;
         align-items: center;
         gap: 0.4rem;
+        min-height: 44px;
         padding: 0.45rem 0.9rem;
-        border: 2px solid var(--soli-cal-line);
+        border: 1px solid var(--soli-cal-line);
         border-radius: 999px;
         cursor: pointer;
         user-select: none;
@@ -312,6 +324,11 @@
             font-weight: 600;
         }
 
+        &:has(input:focus-visible) {
+            outline: 3px solid var(--soli-cal-accent);
+            outline-offset: 2px;
+        }
+
         &[hidden] {
             display: none;
         }
@@ -325,6 +342,7 @@
         display: block;
         width: 100%;
         box-sizing: border-box;
+        min-height: 44px;
         margin-top: 0.75rem;
         padding: 0.55rem 0.75rem;
         border: 1px solid var(--soli-cal-line);
@@ -340,7 +358,7 @@
     &__url-label {
         display: block;
         margin-top: 1.25rem;
-        font-size: 0.85rem;
+        font-size: var(--soli-cal-fs-small);
         color: var(--soli-cal-muted);
 
         span {
@@ -357,23 +375,11 @@
         border-radius: 8px;
         background: var(--soli-cal-soft);
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 0.8rem;
+        font-size: var(--soli-cal-fs-small);
         color: var(--soli-cal-ink);
     }
 
-    &__success {
-        margin: 1rem 0 0;
-        padding: 0.75rem 1rem;
-        border-radius: 10px;
-        background: #edf7ee;
-        color: #1e5b22;
-        font-weight: 600;
-
-        &[hidden] {
-            display: none;
-        }
-    }
-
+    // Footer buttons follow the theme's button style.
     &__footer {
         display: flex;
         justify-content: flex-end;
@@ -382,10 +388,15 @@
         border-top: 1px solid var(--soli-cal-line);
 
         button {
-            padding: 0.7rem 1.4rem;
+            min-height: 44px;
+            padding: 12px 22px;
             border-radius: 999px;
-            font: inherit;
+            font-family: var(--soli-cal-sans);
+            font-size: var(--soli-cal-fs-label);
             font-weight: 600;
+            letter-spacing: var(--wp--custom--letter-spacing--button, 0.08em);
+            line-height: 1.5;
+            text-transform: uppercase;
             cursor: pointer;
 
             &[hidden] {
@@ -398,10 +409,12 @@
         margin-right: auto;
         border: 0;
         background: transparent;
-        color: var(--soli-cal-muted);
+        color: var(--soli-cal-accent);
 
         &:hover {
-            color: var(--soli-cal-ink);
+            color: var(--soli-cal-accent-dark);
+            text-decoration: underline;
+            text-underline-offset: 3px;
         }
     }
 
@@ -409,7 +422,7 @@
     &__done {
         border: 0;
         background: var(--soli-cal-accent);
-        color: #fff;
+        color: var(--soli-cal-soft);
 
         &:hover,
         &:focus-visible {

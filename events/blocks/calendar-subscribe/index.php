@@ -65,17 +65,13 @@ class SoliBlockCalendarSubscribe {
     }));
   }
 
-  private function icon($name) {
-    $paths = array(
-      'all'        => '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
-      'concerts'   => '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
-      'apple'      => '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',
-      'google'     => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
-      'outlook'    => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
-      'copy'       => '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>',
-      'download'   => '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
-    );
-    return '<svg class="soli-cal-subscribe__icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $paths[$name] . '</svg>';
+  /** Theme glyph (calendar, music) as a CSS mask; nothing when the theme lacks it. */
+  private function glyph($name) {
+    $file = 'assets/images/icons/' . $name . '.svg';
+    if (!file_exists(get_theme_file_path($file))) {
+      return '';
+    }
+    return '<span class="soli-cal-subscribe__glyph" aria-hidden="true" style="--soli-cal-ic:url(' . esc_url(get_theme_file_uri($file)) . ')"></span>';
   }
 
   /** Promo for blocks saved before the promo became inner blocks. */
@@ -157,7 +153,7 @@ class SoliBlockCalendarSubscribe {
               data-everything-label="<?php echo esc_attr__('All orchestras and groups', 'soli-event'); ?>">
         <div class="soli-cal-subscribe__sheet">
           <header class="soli-cal-subscribe__header">
-            <p class="soli-cal-subscribe__step-label"><?php echo esc_html(sprintf(__('Step %1$s of %2$s', 'soli-event'), 1, 3)); ?></p>
+            <p class="soli-cal-subscribe__step-label" aria-live="polite"><?php echo esc_html(sprintf(__('Step %1$s of %2$s', 'soli-event'), 1, 3)); ?></p>
             <h2 class="soli-cal-subscribe__title" id="<?php echo esc_attr($id); ?>-title"><?php echo esc_html($dialog_title); ?></h2>
             <button type="button" class="soli-cal-subscribe__close" aria-label="<?php echo esc_attr__('Close', 'soli-event'); ?>">&times;</button>
             <ol class="soli-cal-subscribe__progress" aria-hidden="true">
@@ -166,13 +162,13 @@ class SoliBlockCalendarSubscribe {
           </header>
 
           <section class="soli-cal-subscribe__step" data-step="1">
-            <h3 class="soli-cal-subscribe__step-title"><?php esc_html_e('What do you want in your calendar?', 'soli-event'); ?></h3>
-            <div class="soli-cal-subscribe__cards" role="radiogroup">
+            <h3 class="soli-cal-subscribe__step-title" id="<?php echo esc_attr($id); ?>-step1" tabindex="-1"><?php esc_html_e('What do you want in your calendar?', 'soli-event'); ?></h3>
+            <div class="soli-cal-subscribe__cards" role="radiogroup" aria-labelledby="<?php echo esc_attr($id); ?>-step1">
               <?php foreach ($kinds as $value => $labels) : ?>
                 <label class="soli-cal-subscribe__card">
                   <input type="radio" name="<?php echo esc_attr($id); ?>-kind" class="soli-cal-subscribe__kind"
                          value="<?php echo esc_attr($value); ?>" <?php checked($kind, $value); ?> />
-                  <?php echo $this->icon($value === '' ? 'all' : $value); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG ?>
+                  <?php echo $this->glyph($value === '' ? 'calendar' : 'music'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in glyph() ?>
                   <span class="soli-cal-subscribe__card-text">
                     <strong><?php echo esc_html($labels[0]); ?></strong>
                     <small><?php echo esc_html($labels[1]); ?></small>
@@ -183,8 +179,9 @@ class SoliBlockCalendarSubscribe {
           </section>
 
           <section class="soli-cal-subscribe__step" data-step="2" hidden>
-            <h3 class="soli-cal-subscribe__step-title"><?php esc_html_e('Which orchestras and groups?', 'soli-event'); ?></h3>
-            <p class="soli-cal-subscribe__step-intro"><?php esc_html_e('Pick one or more. Pick none and you get all of them.', 'soli-event'); ?></p>
+            <h3 class="soli-cal-subscribe__step-title" id="<?php echo esc_attr($id); ?>-step2" tabindex="-1"><?php esc_html_e('Which orchestras and groups?', 'soli-event'); ?></h3>
+            <p class="soli-cal-subscribe__step-intro" id="<?php echo esc_attr($id); ?>-step2-intro"><?php esc_html_e('Pick one or more. Pick none and you get all of them.', 'soli-event'); ?></p>
+            <div role="group" aria-labelledby="<?php echo esc_attr($id); ?>-step2" aria-describedby="<?php echo esc_attr($id); ?>-step2-intro">
             <label class="soli-cal-subscribe__pick soli-cal-subscribe__pick--all">
               <input type="checkbox" class="soli-cal-subscribe__all" <?php checked(empty($selected)); ?> />
               <span><?php esc_html_e('All orchestras and groups', 'soli-event'); ?></span>
@@ -203,11 +200,12 @@ class SoliBlockCalendarSubscribe {
                 </label>
               <?php endforeach; ?>
             </div>
+            </div>
             <p class="soli-cal-subscribe__no-match" hidden><?php esc_html_e('No matches found.', 'soli-event'); ?></p>
           </section>
 
           <section class="soli-cal-subscribe__step" data-step="3" hidden>
-            <h3 class="soli-cal-subscribe__step-title"><?php esc_html_e('How do you want to add it?', 'soli-event'); ?></h3>
+            <h3 class="soli-cal-subscribe__step-title" tabindex="-1"><?php esc_html_e('How do you want to add it?', 'soli-event'); ?></h3>
             <p class="soli-cal-subscribe__summary"><?php esc_html_e('You follow:', 'soli-event'); ?> <strong class="soli-cal-subscribe__summary-value"></strong></p>
             <ul class="soli-cal-subscribe__methods">
               <?php foreach ($methods as $method => $m) :
@@ -215,19 +213,17 @@ class SoliBlockCalendarSubscribe {
                 <li>
                   <?php if ($tag === 'button') : ?>
                     <button type="button" class="soli-cal-subscribe__method" data-method="<?php echo esc_attr($method); ?>"
-                            data-copied-label="<?php echo esc_attr__('Copied!', 'soli-event'); ?>">
+                            data-copied-label="<?php echo esc_attr__('Copied', 'soli-event'); ?>">
                   <?php else : ?>
                     <a class="soli-cal-subscribe__method" data-method="<?php echo esc_attr($method); ?>"
                        href="<?php echo esc_url($hrefs[$method], array('http', 'https', 'webcal')); ?>"
                        <?php echo $method === 'download' ? 'download' : ''; ?>
                        <?php echo in_array($method, array('google', 'outlook'), true) ? 'target="_blank" rel="noopener"' : ''; ?>>
                   <?php endif; ?>
-                    <?php echo $this->icon($method); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG ?>
                     <span class="soli-cal-subscribe__card-text">
                       <strong class="soli-cal-subscribe__method-title"><?php echo esc_html($title); ?></strong>
                       <small><?php echo esc_html($subtitle); ?></small>
                     </span>
-                    <span class="soli-cal-subscribe__arrow" aria-hidden="true">&rarr;</span>
                   <?php echo $tag === 'button' ? '</button>' : '</a>'; ?>
                 </li>
               <?php endforeach; ?>
@@ -236,14 +232,12 @@ class SoliBlockCalendarSubscribe {
               <span><?php esc_html_e('Your personal calendar link', 'soli-event'); ?></span>
               <input type="text" class="soli-cal-subscribe__url" readonly value="<?php echo esc_attr($url); ?>" />
             </label>
-            <p class="soli-cal-subscribe__success" role="status" hidden>
-              <?php esc_html_e('Done! New dates and changes now appear in your calendar automatically.', 'soli-event'); ?>
-            </p>
+            <p class="soli-cal-subscribe__copied" role="status"></p>
           </section>
 
           <footer class="soli-cal-subscribe__footer">
             <button type="button" class="soli-cal-subscribe__back" hidden>&larr; <?php esc_html_e('Back', 'soli-event'); ?></button>
-            <button type="button" class="soli-cal-subscribe__next"><?php esc_html_e('Next', 'soli-event'); ?> &rarr;</button>
+            <button type="button" class="soli-cal-subscribe__next"><?php esc_html_e('Next', 'soli-event'); ?></button>
             <button type="button" class="soli-cal-subscribe__done" hidden><?php esc_html_e('Close', 'soli-event'); ?></button>
           </footer>
         </div>

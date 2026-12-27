@@ -158,16 +158,8 @@ msgstr ""
 msgid "You follow:"
 msgstr ""
 
-#: events/blocks/calendar-subscribe/index.php:230
-msgid "Copied!"
-msgstr ""
-
 #: events/blocks/calendar-subscribe/index.php:248
 msgid "Your personal calendar link"
-msgstr ""
-
-#: events/blocks/calendar-subscribe/index.php:252
-msgid "Done! New dates and changes now appear in your calendar automatically."
 msgstr ""
 
 #: events/blocks/calendar-subscribe/index.php:257
@@ -895,18 +887,6 @@ msgstr ""
 msgid "Choose what you want to follow: everything, only the concerts, or just your own orchestra. Your calendar app then keeps everything up to date. If a date or time changes, you see it straight away."
 msgstr ""
 
-#: events/blocks/calendar-subscribe/src/index.js:31
-msgid "Always the latest dates and times"
-msgstr ""
-
-#: events/blocks/calendar-subscribe/src/index.js:32
-msgid "Works with iPhone, Android, Google and Outlook"
-msgstr ""
-
-#: events/blocks/calendar-subscribe/src/index.js:34
-msgid "Set up in three steps"
-msgstr ""
-
 #: events/blocks/calendar-subscribe/src/index.js:43
 msgid "Calendar subscribe"
 msgstr ""
@@ -1054,6 +1034,7 @@ msgstr ""
 msgid "No published page has the \"Cancel event dates\" block yet. Add it to a page; the link appears here."
 msgstr ""
 
+#: events/blocks/calendar-subscribe/index.php:230
 #: events/blocks/create-event/src/components/cancel-link-panel/cancel-link-panel.js:89
 #: events/blocks/event-reservation-popup/src/components/reservation-tool.js:161
 msgid "Copied"

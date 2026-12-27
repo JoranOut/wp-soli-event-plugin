@@ -88,7 +88,7 @@ function initBlock(root) {
     const back = dialog.querySelector('.soli-cal-subscribe__back');
     const next = dialog.querySelector('.soli-cal-subscribe__next');
     const done = dialog.querySelector('.soli-cal-subscribe__done');
-    const success = dialog.querySelector('.soli-cal-subscribe__success');
+    const copied = dialog.querySelector('.soli-cal-subscribe__copied');
     const all = dialog.querySelector('.soli-cal-subscribe__all');
     const cats = dialog.querySelectorAll('.soli-cal-subscribe__cat');
     let current = 1;
@@ -108,7 +108,6 @@ function initBlock(root) {
         back.hidden = current === 1;
         next.hidden = current === STEPS;
         done.hidden = current !== STEPS;
-        if (success) success.hidden = true;
         sync(root);
     }
 
@@ -130,8 +129,14 @@ function initBlock(root) {
     dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
     dialog.querySelector('.soli-cal-subscribe__close').addEventListener('click', () => dialog.close());
     done.addEventListener('click', () => dialog.close());
-    back.addEventListener('click', () => show(current - 1));
-    next.addEventListener('click', () => show(current + 1));
+    // Moving focus to the new heading tells screen readers the step changed.
+    function go(step) {
+        show(step);
+        const heading = dialog.querySelector('.soli-cal-subscribe__step[data-step="' + current + '"] .soli-cal-subscribe__step-title');
+        if (heading) heading.focus();
+    }
+    back.addEventListener('click', () => go(current - 1));
+    next.addEventListener('click', () => go(current + 1));
 
     dialog.querySelectorAll('.soli-cal-subscribe__kind').forEach((input) => {
         input.addEventListener('change', () => sync(root));
@@ -175,18 +180,15 @@ function initBlock(root) {
                 copyText(root.dataset.currentUrl || '').then(() => {
                     title.textContent = el.dataset.copiedLabel || original;
                     el.classList.add('is-copied');
+                    if (copied) copied.textContent = el.dataset.copiedLabel || '';
                     const input = dialog.querySelector('.soli-cal-subscribe__url');
                     if (input) input.select();
                     window.setTimeout(() => {
                         title.textContent = original;
                         el.classList.remove('is-copied');
+                        if (copied) copied.textContent = '';
                     }, 2000);
                 });
-                return;
-            }
-            if (method !== 'download' && success) {
-                success.hidden = false;
-                success.scrollIntoView({ block: 'nearest' });
             }
         });
     });
