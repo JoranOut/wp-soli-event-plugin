@@ -67,9 +67,11 @@
   }
 
   &__directions {
-    display: inline-block;
-    margin-top: 10px;
-    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 2px;
+    font-size: var(--wp--preset--font-size--small, 14px);
     font-weight: 600;
     color: var(--selm-maroon);
     text-decoration: none;
@@ -77,6 +79,14 @@
     &:hover {
       text-decoration: underline;
     }
+  }
+
+  // Leaflet sets 30px through .leaflet-touch .leaflet-bar a in a later stylesheet, hence the extra class.
+  .leaflet-container .leaflet-control-zoom a {
+    width: 44px;
+    height: 44px;
+    line-height: 44px;
+    font-size: 20px;
   }
 
   &__pin {

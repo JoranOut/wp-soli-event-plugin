@@ -4,8 +4,8 @@
 // robust serif/sans fallbacks keep the layout intact if they are absent.
 .soli-concert-hero {
   --sch-cream: #faf6ee;
-  --sch-gold: #c9a24a;
-  --sch-ink: #1a1a2e;
+  --sch-silver: #b9b4bd;
+  --sch-ink: #2a1a33;
   --sch-line: #e6e2da;
   --sch-maroon: #7a1f2b;
   --sch-muted: #5a5a5e;
@@ -73,10 +73,10 @@
   &__eyebrow {
     margin: 0 0 20px;
     font-family: var(--sch-font-sans);
-    font-size: 12px;
+    font-size: var(--wp--preset--font-size--x-small, 12px);
     text-transform: uppercase;
     letter-spacing: 0.28em;
-    color: var(--sch-gold);
+    color: var(--wp--preset--color--silver, var(--sch-silver));
   }
 
   // Own container so the title scales with the space left next to the card.
@@ -96,8 +96,7 @@
     color: var(--sch-cream);
   }
 
-  // Two-tone title: leading words in paper, the last word italic + gold
-  // (matches the mock-up). Preset colours come from the theme, with the
+  // Two-tone title: leading words in paper, the last word italic in cream. Preset colours come from the theme, with the
   // block's own tokens as a fallback for themes that don't define them.
   &__title-lead {
     color: var(--wp--preset--color--paper, #f5efe6);
@@ -105,14 +104,14 @@
 
   &__title-accent {
     font-style: italic;
-    color: var(--wp--preset--color--gold, var(--sch-gold));
+    color: var(--wp--preset--color--cream, var(--sch-cream));
   }
 
   &__lead {
     margin: 28px 0 0;
     max-width: 52ch;
     font-family: var(--sch-font-sans);
-    font-size: 18px;
+    font-size: var(--wp--preset--font-size--large, 18px);
     line-height: 1.6;
     color: var(--sch-lead);
   }
@@ -132,7 +131,7 @@
     border-radius: 999px;
     border: 1px solid transparent;
     font-family: var(--sch-font-sans);
-    font-size: 13px;
+    font-size: var(--wp--preset--font-size--x-small, 12px);
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -140,13 +139,13 @@
     transition: background-color 0.12s, color 0.12s, border-color 0.12s;
 
     &--primary {
-      background: var(--sch-gold);
-      color: var(--sch-ink);
-      border-color: var(--sch-gold);
+      background: var(--sch-cream);
+      color: var(--sch-maroon);
+      border-color: var(--sch-cream);
 
       &:hover {
         background: transparent;
-        color: var(--sch-gold);
+        color: var(--sch-cream);
       }
     }
 
@@ -180,7 +179,7 @@
   &__card-kicker {
     margin: 0;
     font-family: var(--sch-font-sans);
-    font-size: 11px;
+    font-size: var(--wp--preset--font-size--x-small, 12px);
     text-transform: uppercase;
     letter-spacing: 0.22em;
     color: var(--sch-maroon);
@@ -189,7 +188,7 @@
   &__card-date {
     margin: 8px 0 0;
     font-family: var(--sch-font-display);
-    font-size: 24px;
+    font-size: var(--wp--preset--font-size--x-large, 22px);
     line-height: 1.1;
   }
 
@@ -205,11 +204,11 @@
     grid-template-columns: auto 1fr;
     gap: 12px 20px;
     font-family: var(--sch-font-sans);
-    font-size: 14px;
+    font-size: var(--wp--preset--font-size--small, 14px);
     align-items: flex-end;
 
     dt {
-      font-size: 11px;
+      font-size: var(--wp--preset--font-size--x-small, 12px);
       text-transform: uppercase;
       letter-spacing: 0.16em;
       color: var(--sch-muted);
@@ -229,7 +228,7 @@
     margin-top: 20px;
     padding-bottom: 2px;
     font-family: var(--sch-font-sans);
-    font-size: 12.5px;
+    font-size: var(--wp--preset--font-size--x-small, 12px);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.14em;

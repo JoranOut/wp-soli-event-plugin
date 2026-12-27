@@ -41,7 +41,7 @@ function SelectedDate(props) {
             >
                 {endDate.isBefore(today) && <p className="warning">{__('( ! ) This event has already taken place', 'soli-event')}</p>}
                 <div className="date">
-                    <img src={calendarIcon}/>
+                    <img src={calendarIcon} alt=""/>
                     <span id="start-date">{startDate.format("DD MMMM YYYY (dddd)")}</span>
                     <span id="start-time">{startDate.format("HH:mm")}</span>
                     <span> - </span>
@@ -50,7 +50,7 @@ function SelectedDate(props) {
                 </div>
             </LocalizationProvider>
             <div className="location">
-                <img src={locationIcon}/>
+                <img src={locationIcon} alt=""/>
                 <div>
                     {location &&
                         <>
