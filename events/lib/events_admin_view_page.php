@@ -42,7 +42,8 @@ function soli_events_enqueue_admin_view_assets($hook) {
 
   wp_enqueue_script('block-event-view-calendar-frontend',
     SOLI_EVENT__PLUGIN_DIR_URL . 'events/blocks/event-view-calendar/build/frontend.js',
-    array('wp-components', 'wp-element', 'wp-api-fetch'), SOLI_EVENT__PLUGIN_VERSION, true);
+    array('wp-components', 'wp-element', 'wp-api-fetch', 'wp-i18n'), SOLI_EVENT__PLUGIN_VERSION, true);
+  wp_set_script_translations('block-event-view-calendar-frontend', 'soli-event', SOLI_EVENT__PLUGIN_DIR_PATH . 'languages');
   wp_enqueue_style('block-event-view-calendar-frontend-styles',
     SOLI_EVENT__PLUGIN_DIR_URL . 'events/blocks/event-view-calendar/build/index.css',
     array(), SOLI_EVENT__PLUGIN_VERSION);
