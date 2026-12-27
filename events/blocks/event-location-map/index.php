@@ -159,7 +159,7 @@ class SoliBlockEventLocationMap {
           <?php if ($address !== '') : ?><br /><span><?php echo esc_html($address); ?></span><?php endif; ?>
         </p>
         <a class="soli-event-location-map__directions" href="<?php echo esc_url($directions); ?>"
-           target="_blank" rel="noopener noreferrer"><?php esc_html_e('Get directions', 'soli-event'); ?> →</a>
+           target="_blank" rel="noopener noreferrer"><?php esc_html_e('Get directions', 'soli-event'); ?></a>
       </div>
     </section>
     <?php return ob_get_clean();

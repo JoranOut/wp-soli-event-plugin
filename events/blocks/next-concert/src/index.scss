@@ -4,12 +4,13 @@
 .soli-next-concert {
   --snc-cream: var(--wp--preset--color--paper, #faf6ee);
   --snc-gold: var(--wp--preset--color--gold, #c9a24a);
-  --snc-ink: var(--wp--preset--color--ink, #1a1a2e);
+  --snc-ink: var(--wp--preset--color--ink, #2a1a33);
   --snc-line: var(--wp--preset--color--line, #e6e2da);
   --snc-maroon: var(--wp--preset--color--maroon, #7a1f2b);
   --snc-muted: var(--wp--preset--color--muted, #5a5a5e);
   --snc-font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --snc-font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --snc-font-serif: var(--wp--preset--font-family--serif, 'Source Serif 4', Georgia, serif);
 
   box-sizing: border-box;
   max-width: 340px;
@@ -26,7 +27,7 @@
 
   &__eyebrow {
     margin: 0;
-    font-size: 11px;
+    font-size: var(--wp--preset--font-size--x-small, 12px);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.22em;
@@ -37,7 +38,7 @@
     display: inline-block;
     margin: 10px 0 0;
     font-family: var(--snc-font-display);
-    font-size: 20px;
+    font-size: var(--wp--preset--font-size--x-large, 22px);
     line-height: 1.2;
     color: var(--snc-ink);
     text-decoration: none;
@@ -49,7 +50,8 @@
 
   &__lead {
     margin: 12px 0 0;
-    font-size: 14px;
+    font-family: var(--snc-font-serif);
+    font-size: var(--wp--preset--font-size--small, 14px);
     line-height: 1.55;
     color: var(--snc-muted);
   }
@@ -61,13 +63,14 @@
   &__btn {
     display: inline-flex;
     align-items: center;
+    min-height: 44px;
     gap: 8px;
     padding: 9px 18px;
     border-radius: 999px;
     border: 1px solid var(--snc-maroon);
     background: var(--snc-maroon);
     color: var(--snc-cream);
-    font-size: 12.5px;
+    font-size: var(--wp--preset--font-size--x-small, 12px);
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
