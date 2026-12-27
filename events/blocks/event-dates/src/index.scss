@@ -3,7 +3,7 @@
 .soli-event-dates {
   --sed-cream: var(--wp--preset--color--paper, #faf6ee);
   --sed-gold: var(--wp--preset--color--gold, #c9a24a);
-  --sed-ink: var(--wp--preset--color--ink, #1a1a2e);
+  --sed-ink: var(--wp--preset--color--ink, #2a1a33);
   --sed-line: var(--wp--preset--color--line, #e6e2da);
   --sed-maroon: var(--wp--preset--color--maroon, #7a1f2b);
   --sed-muted: var(--wp--preset--color--muted, #5a5a5e);
@@ -30,7 +30,7 @@
     h3 {
       margin: 0;
       font-family: var(--sed-font-display);
-      font-size: 18px;
+      font-size: var(--wp--preset--font-size--large, 18px);
       line-height: 1.2;
       color: var(--sed-ink);
     }
@@ -84,22 +84,22 @@
   }
 
   &__d {
-    font-size: 14.5px;
+    font-size: var(--wp--preset--font-size--small, 14px);
     font-weight: 500;
 
     em {
       margin-left: 8px;
       font-style: normal;
-      font-size: 10.5px;
+      font-size: var(--wp--preset--font-size--x-small, 12px);
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.14em;
-      color: var(--sed-gold);
+      color: var(--sed-maroon);
     }
   }
 
   &__t {
-    font-size: 13px;
+    font-size: var(--wp--preset--font-size--small, 14px);
     color: var(--sed-muted);
     white-space: nowrap;
   }
@@ -110,7 +110,7 @@
 
   &__note {
     margin: 16px 0 0;
-    font-size: 12.5px;
+    font-size: var(--wp--preset--font-size--x-small, 12px);
     line-height: 1.5;
     color: var(--sed-muted);
   }
